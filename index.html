@@ -79,7 +79,7 @@
     .ico-sm { width: 15px; height: 15px; }
     .ico-lg { width: 20px; height: 20px; }
 
-    /* Header */
+    /* Header & Pulsing Status Dot */
     .topbar {
       position: sticky; top: 0; z-index: 20; height: 56px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -87,11 +87,30 @@
       background: var(--bg);
       border-bottom: 1px solid var(--border);
     }
-    .brand-wrap { display: flex; align-items: center; gap: 9px; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
     .brand-dot {
+      position: relative;
       width: 9px; height: 9px; border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: dot-breathe 2.2s ease-in-out infinite;
+    }
+    .brand-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      opacity: 0;
+      animation: dot-ripple 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes dot-breathe {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.85; }
+    }
+    @keyframes dot-ripple {
+      0% { transform: scale(0.75); opacity: 0.75; }
+      100% { transform: scale(2.1); opacity: 0; }
     }
     .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
     .top-actions { display: flex; align-items: center; gap: 4px; }
@@ -365,7 +384,7 @@
 <body>
   <header class="topbar">
     <div class="brand-wrap">
-      <span class="brand-dot"></span>
+      <span class="brand-dot" aria-hidden="true"></span>
       <div class="brand" id="pageTitle">Daycount</div>
     </div>
     <div class="top-actions">
