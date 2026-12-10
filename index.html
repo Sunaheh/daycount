@@ -440,8 +440,8 @@
     const fmtDate = (d, style = 'short') => `${d.day} ${(style === 'long' ? MONTHS_LONG : MONTHS_SHORT)[d.month - 1]} ${d.year}`;
     const fmtMonthDay = (d, style = 'short') => `${d.day} ${(style === 'long' ? MONTHS_LONG : MONTHS_SHORT)[d.month - 1]}`;
     const isMoveable = (p) => Boolean(p.ruleId || p.floatingRule);
-    const isSpecial = (p) => p.entryType === 'special' || isMoveable(p);
-    const hasYear = (p) => isMoveable(p) ? false : (p.entryType === 'special' ? p.hasYear === true : true);
+    const isSpecial = (p) => p.entryType === 'special' || isMoveable(p) || /\banniversary\b/i.test(`${p.name || ''} ${p.notes || ''}`);
+    const hasYear = (p) => isMoveable(p) ? false : (isSpecial(p) ? p.hasYear === true : true);
 
     function parseIso(iso) {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '').trim());
@@ -508,10 +508,12 @@
     function normalizePerson(p) {
       const parts = getBirthParts(p);
       const iso = parts ? toIso(parts) : (p.birthDate || p.date || '');
+      const detectedSpecial = p.entryType === 'special' || Boolean(p.ruleId || p.floatingRule) || /\banniversary\b/i.test(`${p.name || ''} ${p.notes || ''}`);
+      const type = detectedSpecial ? 'special' : (p.entryType || (p.isPet ? 'pet' : 'person'));
       return {
         ...p,
-        entryType: p.entryType || (p.isPet ? 'pet' : 'person'),
-        hasYear: p.entryType === 'special' ? (p.hasYear !== false && Boolean(parts)) : true,
+        entryType: type,
+        hasYear: type === 'special' ? (p.hasYear !== false && Boolean(parts)) : true,
         birthDate: iso,
         year: parts ? parts.year : undefined,
         month: parts ? parts.month : undefined,
@@ -830,12 +832,12 @@
       const enriched = entries.map(p => ({ p, next: calcNext(p, asOf) }));
       const nextUp = [...enriched].sort((a, b) => a.next.daysUntil - b.next.daysUntil)[0];
       const in30 = enriched.filter(x => x.next.daysUntil <= 30).length;
-      const peopleCount = state.people.filter(p => !p.entryType || p.entryType === 'person').length;
+      const peopleCount = state.people.filter(p => !isSpecial(p) && p.entryType !== 'pet').length;
       const petCount = state.people.filter(p => p.entryType === 'pet').length;
       const specialCount = entries.filter(p => isSpecial(p)).length;
 
       let filtered = enriched.filter(({ p }) => {
-        if (state.dirFilter === 'people' && (p.entryType && p.entryType !== 'person')) return false;
+        if (state.dirFilter === 'people' && (isSpecial(p) || p.entryType === 'pet')) return false;
         if (state.dirFilter === 'pets' && p.entryType !== 'pet') return false;
         if (state.dirFilter === 'special' && !isSpecial(p)) return false;
         if (state.search.trim()) {
@@ -947,7 +949,8 @@
 
     function renderPersonCard(p, next, asOf) {
       const birth = getBirthParts(p);
-      const turnLabel = isSpecial(p)
+      const spec = isSpecial(p);
+      const turnLabel = spec
         ? (hasYear(p) && next.turningAge > 0 ? `${ordinal(next.turningAge)} yr` : next.weekday)
         : (hasYear(p) ? `Turns ${next.turningAge}` : next.weekday);
 
@@ -956,14 +959,14 @@
         originText = formatAgeSummary(p, asOf);
       } else if (birth) {
         originText = hasYear(p)
-          ? `Born ${fmtDate(birth)} · ${formatAgeSummary(p, asOf)}`
+          ? `${spec ? 'Since' : 'Born'} ${fmtDate(birth)} · ${formatAgeSummary(p, asOf)}`
           : fmtMonthDay(birth, 'long');
       }
 
       return `
         <button class="card" data-open-person="${esc(p.id)}">
           <div class="card-row">
-            <div class="age-badge ${isSpecial(p) ? 'special' : ''}">${badgeContent(p, asOf)}</div>
+            <div class="age-badge ${spec ? 'special' : ''}">${badgeContent(p, asOf)}</div>
             <div style="flex:1;min-width:0">
               <strong class="truncate" style="display:block;font-size:15px">${esc(p.name)}</strong>
               <div class="muted truncate" style="font-size:12px;margin-top:2px">
@@ -1088,7 +1091,7 @@
         resultHtml = `
           <div class="grid-3" style="margin-top:14px">
             <div class="stat-box">
-              <div class="field-label" style="margin-bottom:2px">${age.isUnborn ? 'Until Date' : 'Exact Age'}</div>
+              <div class="field-label" style="margin-bottom:2px">${age.isUnborn ? 'Until Date' : (isSpecial(selected) ? 'Elapsed' : 'Exact Age')}</div>
               <div class="mono" style="font-size:15px;font-weight:800">${age.years}y ${age.months}m ${age.days}d</div>
             </div>
             <div class="stat-box">
@@ -1102,7 +1105,7 @@
           </div>
         `;
       } else {
-        resultHtml = `<div class="muted" style="font-size:13px;margin-top:10px">Add a person or pet with a birth year to check their exact age on any date.</div>`;
+        resultHtml = `<div class="muted" style="font-size:13px;margin-top:10px">Add an entry with a year to check exact elapsed time on any date.</div>`;
       }
 
       return `
@@ -1110,11 +1113,11 @@
           <div class="box-title">Exact Age &amp; Day-Count Check</div>
           <div class="form-grid">
             <div>
-              <label class="field-label">Person / Pet</label>
+              <label class="field-label">Entry</label>
               <select class="select" id="calcPersonSelect">
-                ${trackedWithYear.length === 0 ? `<option value="">No entries with a birth year</option>` : trackedWithYear.map(p => {
+                ${trackedWithYear.length === 0 ? `<option value="">No entries with a year</option>` : trackedWithYear.map(p => {
                   const b = getBirthParts(p);
-                  return `<option value="${esc(p.id)}" ${p.id === state.calcTarget ? 'selected' : ''}>${esc(p.name)} (Born ${fmtDate(b)})</option>`;
+                  return `<option value="${esc(p.id)}" ${p.id === state.calcTarget ? 'selected' : ''}>${esc(p.name)} (${fmtDate(b)})</option>`;
                 }).join('')}
               </select>
             </div>
@@ -1131,6 +1134,22 @@
     /* ========= Modals ========= */
     function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
 
+    function bindModalCloseHandlers() {
+      const root = document.getElementById('modalRoot');
+      const backdrop = root.querySelector('.backdrop');
+      if (backdrop) {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+      }
+      root.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          closeModal();
+        });
+      });
+    }
+
     function openDetailModal(id) {
       const asOf = todayDate();
       const p = allEntries(asOf).find(x => x.id === id);
@@ -1141,16 +1160,16 @@
       const dog = p.entryType === 'pet' && age ? calcDogAge(birth, asOf) : null;
 
       document.getElementById('modalRoot').innerHTML = `
-        <div class="backdrop" data-close-modal>
-          <div class="sheet" onclick="event.stopPropagation()">
+        <div class="backdrop">
+          <div class="sheet">
             <div class="sheet-head">
               <div>
                 <div style="font-weight:800;font-size:16px">${esc(p.name)}</div>
                 <div class="muted" style="font-size:12px">
-                  ${isSpecial(p) ? 'Special Date / Holiday' : (p.entryType === 'pet' ? 'Pet' : 'Person')}
+                  ${isSpecial(p) ? 'Special Date / Anniversary' : (p.entryType === 'pet' ? 'Pet' : 'Person')}
                 </div>
               </div>
-              <button class="icon-btn" data-close-modal aria-label="Close">${ICONS.close}</button>
+              <button type="button" class="icon-btn" data-close-modal aria-label="Close">${ICONS.close}</button>
             </div>
             <div class="sheet-body">
               <div class="grid-2" style="margin-bottom:14px">
@@ -1182,10 +1201,12 @@
                 ` : ''}
                 ${birth && !isMoveable(p) ? `
                   <div class="dl-row"><span class="muted">Date</span><strong>${hasYear(p) ? fmtDate(birth, 'long') : fmtMonthDay(birth, 'long')}</strong></div>
-                  <div class="dl-row"><span class="muted">Zodiac</span><strong>${zodiacOf(birth.month, birth.day)}</strong></div>
-                  <div class="dl-row"><span class="muted">Birthstone</span><strong>${BIRTHSTONES[birth.month - 1]}</strong></div>
+                  ${!isSpecial(p) ? `
+                    <div class="dl-row"><span class="muted">Zodiac</span><strong>${zodiacOf(birth.month, birth.day)}</strong></div>
+                    <div class="dl-row"><span class="muted">Birthstone</span><strong>${BIRTHSTONES[birth.month - 1]}</strong></div>
+                  ` : ''}
                 ` : ''}
-                ${birth && hasYear(p) && !isMoveable(p) ? `
+                ${birth && hasYear(p) && !isSpecial(p) ? `
                   <div class="dl-row"><span class="muted">Chinese Zodiac</span><strong>${CHINESE[birth.year % 12]}</strong></div>
                 ` : ''}
                 ${p.notes ? `<div class="dl-row"><span class="muted">Notes</span><span>${esc(p.notes)}</span></div>` : ''}
@@ -1193,14 +1214,16 @@
             </div>
             <div class="sheet-foot">
               ${!p.isAutoHoliday ? `
-                <button class="btn btn-danger" id="deleteEntryBtn" style="margin-right:auto">Delete</button>
-                <button class="btn btn-primary" id="editEntryBtn">Edit</button>
+                <button type="button" class="btn btn-danger" id="deleteEntryBtn" style="margin-right:auto">Delete</button>
+                <button type="button" class="btn btn-primary" id="editEntryBtn">Edit</button>
               ` : `<span class="muted" style="font-size:12px;margin-right:auto">Auto VIC holiday (toggle in Options)</span>`}
-              <button class="btn" data-close-modal>Close</button>
+              <button type="button" class="btn" data-close-modal>Close</button>
             </div>
           </div>
         </div>
       `;
+
+      bindModalCloseHandlers();
 
       if (!p.isAutoHoliday) {
         document.getElementById('editEntryBtn').onclick = () => openFormModal(p);
@@ -1225,11 +1248,11 @@
       const isFloatingChecked = Boolean(existing?.floatingRule);
 
       document.getElementById('modalRoot').innerHTML = `
-        <div class="backdrop" data-close-modal>
-          <div class="sheet" onclick="event.stopPropagation()">
+        <div class="backdrop">
+          <div class="sheet">
             <div class="sheet-head">
               <div style="font-weight:800;font-size:16px">${isEdit ? 'Edit Entry' : 'Add Entry'}</div>
-              <button class="icon-btn" data-close-modal aria-label="Close">${ICONS.close}</button>
+              <button type="button" class="icon-btn" data-close-modal aria-label="Close">${ICONS.close}</button>
             </div>
             <form id="entryForm" class="sheet-body form-grid">
               <div>
@@ -1237,7 +1260,7 @@
                 <select class="select" id="fType">
                   <option value="person" ${entryType === 'person' ? 'selected' : ''}>Person</option>
                   <option value="pet" ${entryType === 'pet' ? 'selected' : ''}>Pet</option>
-                  <option value="special" ${entryType === 'special' ? 'selected' : ''}>Special Date / Holiday</option>
+                  <option value="special" ${entryType === 'special' ? 'selected' : ''}>Special Date / Anniversary / Holiday</option>
                 </select>
               </div>
 
@@ -1250,7 +1273,7 @@
 
               <div>
                 <label class="field-label">Name</label>
-                <input class="input" id="fName" required placeholder="Name or holiday..." value="${esc(existing?.name || '')}" />
+                <input class="input" id="fName" required placeholder="Name, anniversary, or holiday..." value="${esc(existing?.name || '')}" />
               </div>
 
               <input type="hidden" id="fRuleId" value="${esc(ruleId)}" />
@@ -1337,6 +1360,8 @@
           </div>
         </div>
       `;
+
+      bindModalCloseHandlers();
 
       const fType = document.getElementById('fType');
       const fKnowYear = document.getElementById('fKnowYear');
@@ -1479,11 +1504,11 @@
     function openOptionsModal() {
       const s = state.settings;
       document.getElementById('modalRoot').innerHTML = `
-        <div class="backdrop" data-close-modal>
-          <div class="sheet" onclick="event.stopPropagation()">
+        <div class="backdrop">
+          <div class="sheet">
             <div class="sheet-head">
               <div style="font-weight:800;font-size:16px">Options</div>
-              <button class="icon-btn" data-close-modal aria-label="Close">${ICONS.close}</button>
+              <button type="button" class="icon-btn" data-close-modal aria-label="Close">${ICONS.close}</button>
             </div>
             <div class="sheet-body form-grid">
               <div class="box-title" style="margin:0">Public Holidays</div>
@@ -1502,12 +1527,14 @@
               <label class="check-card"><input type="checkbox" id="optOneMonth" ${s.oneMonthBefore ? 'checked' : ''} /><div><div style="font-size:13px;font-weight:600">1 month before</div></div></label>
             </div>
             <div class="sheet-foot">
-              <button class="btn" id="resetDismissedBtn" style="margin-right:auto">Restore Dismissed</button>
-              <button class="btn btn-primary" id="saveOptionsBtn">Done</button>
+              <button type="button" class="btn" id="resetDismissedBtn" style="margin-right:auto">Restore Dismissed</button>
+              <button type="button" class="btn btn-primary" id="saveOptionsBtn">Done</button>
             </div>
           </div>
         </div>
       `;
+
+      bindModalCloseHandlers();
 
       document.getElementById('resetDismissedBtn').onclick = () => {
         state.dismissed = {};
@@ -1534,11 +1561,11 @@
     function openBackupModal() {
       const jsonStr = JSON.stringify({ people: state.people, settings: state.settings }, null, 2);
       document.getElementById('modalRoot').innerHTML = `
-        <div class="backdrop" data-close-modal>
-          <div class="sheet" onclick="event.stopPropagation()">
+        <div class="backdrop">
+          <div class="sheet">
             <div class="sheet-head">
               <div style="font-weight:800;font-size:16px">Backup &amp; Restore</div>
-              <button class="icon-btn" data-close-modal aria-label="Close">${ICONS.close}</button>
+              <button type="button" class="icon-btn" data-close-modal aria-label="Close">${ICONS.close}</button>
             </div>
             <div class="sheet-body form-grid">
               <div>
@@ -1548,12 +1575,14 @@
               <div id="backupErr" class="error-msg hidden"></div>
             </div>
             <div class="sheet-foot">
-              <button class="btn" id="copyBackupBtn" style="margin-right:auto">Copy JSON</button>
-              <button class="btn btn-primary" id="importBackupBtn">Import JSON</button>
+              <button type="button" class="btn" id="copyBackupBtn" style="margin-right:auto">Copy JSON</button>
+              <button type="button" class="btn btn-primary" id="importBackupBtn">Import JSON</button>
             </div>
           </div>
         </div>
       `;
+
+      bindModalCloseHandlers();
 
       document.getElementById('copyBackupBtn').onclick = async () => {
         try {
@@ -1588,13 +1617,13 @@
     let toastTimer = null;
     function showToast(msg) {
       const root = document.getElementById('toastRoot');
-      root.innerHTML = `<div class="toast"><span>${esc(msg)}</span><button class="btn btn-sm" onclick="this.parentElement.remove()">OK</button></div>`;
+      root.innerHTML = `<div class="toast"><span>${esc(msg)}</span><button type="button" class="btn btn-sm" onclick="this.parentElement.remove()">OK</button></div>`;
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => { root.innerHTML = ''; }, 3200);
     }
 
     document.addEventListener('click', (e) => {
-      const target = e.target.closest('[data-view], [data-filter], [data-upcoming-range], [data-milestone-range], [data-open-person], [data-dismiss], [data-close-modal], [data-action]');
+      const target = e.target.closest('[data-view], [data-filter], [data-upcoming-range], [data-milestone-range], [data-open-person], [data-dismiss], [data-action]');
       if (!target) return;
 
       if (target.dataset.view) { state.view = target.dataset.view; render(); }
@@ -1607,7 +1636,6 @@
         saveJson(K_DISMISSED, state.dismissed);
         render();
       }
-      else if (target.hasAttribute('data-close-modal')) { closeModal(); }
       else if (target.dataset.action === 'toggle-banner') { state.bannerOpen = !state.bannerOpen; render(); }
     });
 
