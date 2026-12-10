@@ -12,6 +12,7 @@
       --blue: #1d4ed8; --blue-hover: #1e40af; --blue-soft: #eff6ff; --blue-text: #1d4ed8;
       --amber: #b45309; --amber-soft: #fef3c7; --amber-border: #fde68a;
       --green: #047857; --green-soft: #ecfdf5; --red: #dc2626; --red-soft: #fef2f2;
+      --purple: #6d28d9; --purple-soft: #f5f3ff;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -22,6 +23,7 @@
       --blue: #2563eb; --blue-hover: #3b82f6; --blue-soft: rgba(30, 58, 138, 0.35); --blue-text: #60a5fa;
       --amber: #fbbf24; --amber-soft: rgba(120, 53, 15, 0.35); --amber-border: rgba(180, 83, 9, 0.5);
       --green: #34d399; --green-soft: rgba(6, 78, 59, 0.35); --red: #f87171; --red-soft: rgba(127, 29, 29, 0.35);
+      --purple: #c4b5fd; --purple-soft: rgba(91, 33, 182, 0.35);
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -67,6 +69,16 @@
     .input:focus, .select:focus, .textarea:focus { border-color: var(--blue); }
     label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
 
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.01em;
+    }
+    .badge-blue { background: var(--blue-soft); color: var(--blue-text); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+
     /* Summary Grid */
     .summary-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); background: var(--surface);
@@ -100,10 +112,12 @@
     .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .seg {
       display: inline-flex; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 11px; padding: 3px; gap: 2px;
+      border-radius: 11px; padding: 3px; gap: 2px; flex-wrap: wrap;
     }
     .seg button { padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
     .seg button.active { background: var(--text); color: var(--surface); }
+    .seg-full { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; background: var(--surface-2); }
+    .seg-full button { text-align: center; }
     .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .search-row .input { flex: 1; min-width: 190px; }
     .search-row .select { width: auto; min-width: 175px; }
@@ -122,6 +136,7 @@
       background: var(--surface-2); font-family: var(--mono); font-size: 16px; font-weight: 700;
     }
     .tile.special { background: var(--amber-soft); color: var(--amber); font-size: 20px; }
+    .tile.holiday { background: var(--purple-soft); color: var(--purple); font-size: 20px; }
     .card-metrics {
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
       margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
@@ -129,7 +144,13 @@
     .metric-label { font-size: 11px; color: var(--muted); }
     .metric-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
     .metric-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .c-green { color: var(--green); } .c-amber { color: var(--amber); } .c-blue { color: var(--blue-text); }
+    .c-green { color: var(--green); } .c-amber { color: var(--amber); } .c-blue { color: var(--blue-text); } .c-purple { color: var(--purple); }
+
+    /* Progress Bar */
+    .progress-track {
+      height: 5px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 10px;
+    }
+    .progress-fill { height: 100%; background: var(--blue); border-radius: 99px; transition: width .25s; }
 
     /* Section Boxes */
     .box {
@@ -192,6 +213,10 @@
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
       padding: 12px; text-align: center;
     }
+    .preview-box {
+      background: var(--purple-soft); border: 1px solid rgba(109, 40, 217, 0.25);
+      border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--purple);
+    }
     .check-card {
       display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px;
       border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); cursor: pointer;
@@ -203,14 +228,16 @@
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
     }
     .preset-btn:hover { border-color: var(--amber); color: var(--amber); }
-    .dl-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px; }
+    .dl-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px; border-bottom: 1px solid var(--border); }
+    .dl-row:last-child { border-bottom: none; }
     .toast {
       position: fixed; left: 16px; right: 16px; bottom: 82px; z-index: 60; max-width: 420px; margin: 0 auto;
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 14px; box-shadow: var(--shadow); display: flex; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .hidden { display: none !important; }
     .error-msg { color: var(--red); background: var(--red-soft); padding: 9px 11px; border-radius: 10px; font-size: 12px; }
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -239,7 +266,7 @@
   <div id="toastRoot"></div>
 
   <script>
-    /* ========= Storage Keys (compatible with full Daycount app) ========= */
+    /* ========= Storage Keys ========= */
     const K_PEOPLE = 'daycount.people.v1';
     const K_SETTINGS = 'daycount.reminderSettings.v1';
     const K_DISMISSED = 'daycount.dismissedReminders.v1';
@@ -248,16 +275,17 @@
     const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     const WEEKDAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const NTH_LABELS = { 1: '1st', 2: '2nd', 3: '3rd', 4: '4th', '-1': 'Last' };
     const BIRTHSTONES = ['Garnet','Amethyst','Aquamarine','Diamond','Emerald','Pearl','Ruby','Peridot','Sapphire','Opal','Topaz','Turquoise'];
     const CHINESE = ['Monkey','Rooster','Dog','Pig','Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat'];
-    const PRESETS = [
-      { label: 'Christmas', day: 25, month: 12 },
-      { label: "New Year's Day", day: 1, month: 1 },
-      { label: "Valentine's Day", day: 14, month: 2 },
-      { label: 'Halloween', day: 31, month: 10 }
-    ];
 
-    const DEFAULT_SETTINGS = { oneMonthBefore: true, oneWeekBefore: true, threeDaysBefore: true, dayOfBirthday: true };
+    const DEFAULT_SETTINGS = {
+      oneMonthBefore: true,
+      oneWeekBefore: true,
+      threeDaysBefore: true,
+      dayOfBirthday: true,
+      autoVicHolidays: true
+    };
 
     /* ========= Helpers & Date Math ========= */
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -269,11 +297,13 @@
     const toUtcMs = (d) => Date.UTC(d.year, d.month - 1, d.day);
     const diffDays = (a, b) => Math.round((toUtcMs(b) - toUtcMs(a)) / 86400000);
     const cmpDate = (a, b) => a.year - b.year || a.month - b.month || a.day - b.day;
-    const weekdayOf = (d) => WEEKDAYS[new Date(Date.UTC(d.year, d.month - 1, d.day)).getUTCDay()];
+    const dowNum = (d) => new Date(Date.UTC(d.year, d.month - 1, d.day)).getUTCDay(); // 0=Sun..6=Sat
+    const weekdayOf = (d) => WEEKDAYS[dowNum(d)];
     const fmtDate = (d, style = 'short') => `${d.day} ${(style === 'long' ? MONTHS_LONG : MONTHS_SHORT)[d.month - 1]} ${d.year}`;
     const fmtMonthDay = (d, style = 'short') => `${d.day} ${(style === 'long' ? MONTHS_LONG : MONTHS_SHORT)[d.month - 1]}`;
-    const isSpecial = (p) => p.entryType === 'special';
-    const hasYear = (p) => p.entryType === 'special' ? p.hasYear === true : true;
+    const isMoveable = (p) => Boolean(p.ruleId || p.floatingRule);
+    const isSpecial = (p) => p.entryType === 'special' || p.isAutoHoliday || isMoveable(p);
+    const hasYear = (p) => (p.isAutoHoliday || isMoveable(p)) ? false : (p.entryType === 'special' ? p.hasYear === true : true);
 
     function parseIso(iso) {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '').trim());
@@ -323,12 +353,155 @@
         remainingWeekDays: totalDays % 7, totalMonths: sp.years * 12 + sp.months, isUnborn
       };
     }
-    function birthdayInYear(birth, year) {
-      if (birth.month === 2 && birth.day === 29 && !isLeap(year)) return { date: { year, month: 2, day: 28 }, adjusted: true };
-      return { date: { year, month: birth.month, day: birth.day }, adjusted: false };
+
+    /* ========= Moveable & Victorian (AU) Holiday Rules ========= */
+    function easterSunday(year) {
+      const a = year % 19;
+      const b = Math.floor(year / 100);
+      const c = year % 100;
+      const d = Math.floor(b / 4);
+      const e = b % 4;
+      const f = Math.floor((b + 8) / 25);
+      const g = Math.floor((b - f + 1) / 3);
+      const h = (19 * a + b - d - g + 15) % 30;
+      const i = Math.floor(c / 4);
+      const k = c % 4;
+      const l = (32 + 2 * e + 2 * i - h - k) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const month = Math.floor((h + l - 7 * m + 114) / 31);
+      const day = ((h + l - 7 * m + 114) % 31) + 1;
+      return { year, month, day };
     }
-    function calcNext(birth, asOf, ignoreYear) {
-      if (!ignoreYear && cmpDate(birth, asOf) > 0) {
+
+    // Nth weekday of month (weekday: 0=Sun..6=Sat, n: 1..4 or -1 for last)
+    function floatingDateInYear(year, month, weekday, nth) {
+      if (nth === -1) {
+        const lastDay = daysInMonth(year, month);
+        const lastDow = dowNum({ year, month, day: lastDay });
+        const day = lastDay - ((lastDow - weekday + 7) % 7);
+        return { year, month, day };
+      }
+      const firstDow = dowNum({ year, month, day: 1 });
+      const day = 1 + ((weekday - firstDow + 7) % 7) + (nth - 1) * 7;
+      return { year, month, day };
+    }
+
+    function describeFloatingRule(rule) {
+      if (!rule) return '';
+      const nthStr = NTH_LABELS[String(rule.nth)] || ordinal(rule.nth);
+      return `${nthStr} ${WEEKDAYS[rule.weekday]} in ${MONTHS_LONG[rule.month - 1]}`;
+    }
+
+    function substituteMonday(d) {
+      const w = dowNum(d);
+      if (w === 6) return addDays(d, 2);
+      if (w === 0) return addDays(d, 1);
+      return d;
+    }
+
+    const HOLIDAY_RULES = {
+      'vic-new-year': {
+        name: "New Year's Day",
+        note: 'Victorian public holiday (observed Monday if on a weekend)',
+        dateForYear: (y) => substituteMonday({ year: y, month: 1, day: 1 })
+      },
+      'vic-australia-day': {
+        name: 'Australia Day',
+        note: 'National & Victorian public holiday (observed Monday if on a weekend)',
+        dateForYear: (y) => substituteMonday({ year: y, month: 1, day: 26 })
+      },
+      'vic-labour-day': {
+        name: 'Labour Day (VIC)',
+        note: 'Second Monday in March — Victorian public holiday',
+        dateForYear: (y) => floatingDateInYear(y, 3, 1, 2)
+      },
+      'vic-good-friday': {
+        name: 'Good Friday',
+        note: 'Friday before Easter Sunday — Victorian public holiday',
+        dateForYear: (y) => addDays(easterSunday(y), -2)
+      },
+      'vic-easter-sat': {
+        name: 'Easter Saturday',
+        note: 'Saturday before Easter Sunday — Victorian public holiday',
+        dateForYear: (y) => addDays(easterSunday(y), -1)
+      },
+      'vic-easter-sun': {
+        name: 'Easter Sunday',
+        note: 'Moveable Christian & Victorian public holiday',
+        dateForYear: (y) => easterSunday(y)
+      },
+      'vic-easter-mon': {
+        name: 'Easter Monday',
+        note: 'Monday after Easter Sunday — Victorian public holiday',
+        dateForYear: (y) => addDays(easterSunday(y), 1)
+      },
+      'vic-anzac-day': {
+        name: 'ANZAC Day',
+        note: '25 April — National & Victorian public holiday',
+        dateForYear: (y) => ({ year: y, month: 4, day: 25 })
+      },
+      'vic-kings-bday': {
+        name: "King's Birthday (VIC)",
+        note: 'Second Monday in June — Victorian public holiday',
+        dateForYear: (y) => floatingDateInYear(y, 6, 1, 2)
+      },
+      'vic-afl-gf-eve': {
+        name: 'Friday before AFL Grand Final',
+        note: 'Last Friday in September — Victorian public holiday',
+        dateForYear: (y) => floatingDateInYear(y, 9, 5, -1)
+      },
+      'vic-melb-cup': {
+        name: 'Melbourne Cup Day',
+        note: 'First Tuesday in November — Victorian public holiday',
+        dateForYear: (y) => floatingDateInYear(y, 11, 2, 1)
+      },
+      'vic-christmas': {
+        name: 'Christmas Day',
+        note: '25 December — Victorian public holiday',
+        dateForYear: (y) => ({ year: y, month: 12, day: 25 })
+      },
+      'vic-boxing-day': {
+        name: 'Boxing Day',
+        note: '26 December — Victorian public holiday (observed Mon/Tue if weekend)',
+        dateForYear: (y) => {
+          const w = dowNum({ year: y, month: 12, day: 26 });
+          if (w === 6) return { year: y, month: 12, day: 28 };
+          if (w === 0) return { year: y, month: 12, day: 28 };
+          if (w === 1) return { year: y, month: 12, day: 27 };
+          return { year: y, month: 12, day: 26 };
+        }
+      }
+    };
+
+    const PRESETS = [
+      { label: "Mother's Day (AU)", floatingRule: { nth: 2, weekday: 0, month: 5 } },
+      { label: "Father's Day (AU)", floatingRule: { nth: 1, weekday: 0, month: 9 } },
+      { label: 'Good Friday', ruleId: 'vic-good-friday' },
+      { label: 'Easter Sunday', ruleId: 'vic-easter-sun' },
+      { label: 'Melbourne Cup', ruleId: 'vic-melb-cup' },
+      { label: 'Labour Day (VIC)', ruleId: 'vic-labour-day' },
+      { label: "King's Birthday", ruleId: 'vic-kings-bday' }
+    ];
+
+    function resolveDateInYear(p, year) {
+      if (p.floatingRule) {
+        const { nth, weekday, month } = p.floatingRule;
+        return { date: floatingDateInYear(year, month, weekday, nth), adjusted: false };
+      }
+      if (p.ruleId && HOLIDAY_RULES[p.ruleId]) {
+        return { date: HOLIDAY_RULES[p.ruleId].dateForYear(year), adjusted: false };
+      }
+      if (p.month === 2 && p.day === 29 && !isLeap(year)) {
+        return { date: { year, month: 2, day: 28 }, adjusted: true };
+      }
+      return { date: { year, month: p.month, day: p.day }, adjusted: false };
+    }
+
+    function calcNext(p, asOf) {
+      const ignoreYear = !hasYear(p);
+      const birth = { year: p.year || asOf.year, month: p.month, day: p.day };
+
+      if (!ignoreYear && !isMoveable(p) && cmpDate(birth, asOf) > 0) {
         const sp = spanBetween(asOf, birth);
         return {
           date: birth, iso: toIso(birth), weekday: weekdayOf(birth),
@@ -336,32 +509,37 @@
           remDays: sp.days, turningAge: 0, isToday: false, adjusted: false, progress: 0
         };
       }
+
       let targetYear = asOf.year;
-      let cand = birthdayInYear(birth, targetYear);
+      let cand = resolveDateInYear(p, targetYear);
       if (cmpDate(cand.date, asOf) < 0) {
         targetYear += 1;
-        cand = birthdayInYear(birth, targetYear);
+        cand = resolveDateInYear(p, targetYear);
       }
+
       const isToday = cmpDate(cand.date, asOf) === 0;
       const daysUntil = diffDays(asOf, cand.date);
       const sp = spanBetween(asOf, cand.date);
-      const prev = birthdayInYear(birth, targetYear - 1).date;
+      const prev = resolveDateInYear(p, targetYear - 1).date;
       const cycle = Math.max(1, diffDays(prev, cand.date));
       const progress = isToday ? 100 : Math.min(100, Math.max(0, (diffDays(prev, asOf) / cycle) * 100));
+
       return {
         date: cand.date, iso: toIso(cand.date), weekday: weekdayOf(cand.date),
         daysUntil, monthsUntil: sp.years * 12 + sp.months, remDays: sp.days,
-        turningAge: ignoreYear ? 0 : Math.max(0, targetYear - birth.year),
+        turningAge: ignoreYear ? 0 : Math.max(0, targetYear - p.year),
         isToday, adjusted: cand.adjusted, progress
       };
     }
+
     function calcDogAge(birth, asOf) {
       const age = calcAge(birth, asOf);
       if (age.isUnborn) return null;
-      const next = calcNext(birth, asOf, false);
+      const pTmp = { year: birth.year, month: birth.month, day: birth.day, entryType: 'pet' };
+      const next = calcNext(pTmp, asOf);
       const lastYr = next.isToday ? asOf.year : next.date.year - 1;
-      const lastBday = birthdayInYear(birth, lastYr).date;
-      const nextBday = birthdayInYear(birth, lastYr + 1).date;
+      const lastBday = resolveDateInYear(pTmp, lastYr).date;
+      const nextBday = resolveDateInYear(pTmp, lastYr + 1).date;
       const frac = Math.min(1, Math.max(0, diffDays(lastBday, asOf) / Math.max(1, diffDays(lastBday, nextBday))));
       const humanYears = age.years + frac;
       let dogYears = humanYears <= 1 ? humanYears * 15 : humanYears <= 2 ? 15 + (humanYears - 1) * 9 : 24 + (humanYears - 2) * 5;
@@ -369,750 +547,1015 @@
       const stage = humanYears < 1 ? 'Puppy' : humanYears < 2 ? 'Junior' : humanYears < 7 ? 'Adult' : humanYears < 11 ? 'Mature' : 'Senior';
       return { dogYears, lifeStage: stage };
     }
-    const fmtDog = (n) => Number.isInteger(n) ? String(n) : n.toFixed(1);
-    function fmtCountdown(m, d, total, isToday) {
-      if (isToday) return 'Today';
-      if (total < 31) return `${total} ${total === 1 ? 'day' : 'days'}`;
-      const p = [];
-      if (m > 0) p.push(`${m} ${m === 1 ? 'mo' : 'mos'}`);
-      if (d > 0) p.push(`${d} ${d === 1 ? 'day' : 'days'}`);
-      return p.join(', ') || `${total} days`;
-    }
-    function computeRecord(person, asOf) {
-      const birth = parseIso(person.birthDate);
-      if (!birth) return null;
-      const special = isSpecial(person);
-      const tracked = hasYear(person);
-      const age = calcAge(birth, asOf);
-      const next = calcNext(birth, asOf, special && !tracked);
-      return {
-        person, birth, special, tracked, age, next,
-        weekday: weekdayOf(birth), zodiac: zodiacOf(birth.month, birth.day),
-        birthstone: BIRTHSTONES[birth.month - 1], chinese: CHINESE[((birth.year % 12) + 12) % 12],
-        dogAge: !special && person.dogYears ? calcDogAge(birth, asOf) : null
-      };
-    }
-    function computeMilestones(person, asOf) {
-      const birth = parseIso(person.birthDate);
-      if (!birth) return [];
-      const special = isSpecial(person);
-      if (special && !hasYear(person)) return [];
-      const items = [];
-      const curAge = Math.max(0, asOf.year - birth.year);
-      const yrTargets = special ? [1, 5, 10, 15, 20, 25, 30, 40, 50, 60, 75] : [1, 5, 10, 16, 18, 21, 25, 30, 40, 50, 60, 65, 70, 75, 80, 90, 100];
-      for (const y of yrTargets) {
-        if (y < curAge - 1) continue;
-        const d = birthdayInYear(birth, birth.year + y).date;
-        const du = diffDays(asOf, d);
-        if (du >= 0 && du <= 3650) {
-          items.push({ person, label: special ? `${ordinal(y)} anniversary` : `${ordinal(y)} birthday`, date: d, daysUntil: du });
-        }
-      }
-      for (const days of [1000, 5000, 10000, 15000, 20000, 25000, 30000]) {
-        const d = addDays(birth, days);
-        const du = diffDays(asOf, d);
-        if (du >= 0 && du <= 3650) {
-          items.push({ person, label: special ? `${days.toLocaleString()} days since` : `${days.toLocaleString()} days lived`, date: d, daysUntil: du });
-        }
-      }
-      return items.sort((a, b) => a.daysUntil - b.daysUntil);
-    }
 
-    /* ========= State ========= */
+    /* ========= State & Persistence ========= */
     function loadJson(key, fallback) {
-      try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch { return fallback; }
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
     }
+    const saveJson = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
+
     const state = {
-      theme: localStorage.getItem(K_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
-      people: loadJson(K_PEOPLE, [
-        { id: 'p-1', name: 'Hannah Brooks', birthDate: '1994-06-18', notes: 'Sister', createdAt: Date.now() },
-        { id: 'p-2', name: 'Marcus Patel', birthDate: '1988-11-04', notes: 'Best friend', createdAt: Date.now() }
-      ]),
+      people: loadJson(K_PEOPLE, []),
       settings: { ...DEFAULT_SETTINGS, ...loadJson(K_SETTINGS, {}) },
-      dismissed: loadJson(K_DISMISSED, []),
+      dismissed: loadJson(K_DISMISSED, {}),
+      theme: localStorage.getItem(K_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
       view: 'everyone',
-      filter: 'all',
+      dirFilter: 'all',
       search: '',
-      sort: 'upcoming',
-      asOfIso: toIso(todayDate()),
-      quickDob: '1994-06-18',
-      quickName: '',
-      quickDog: false,
-      modal: null,
-      toastTimer: null
+      sort: 'next',
+      upcomingRange: 30,
+      milestoneRange: 365,
+      calcTarget: '',
+      calcDate: toIso(todayDate()),
+      bannerOpen: true
     };
 
-    function persist() {
-      try {
-        localStorage.setItem(K_PEOPLE, JSON.stringify(state.people));
-        localStorage.setItem(K_SETTINGS, JSON.stringify(state.settings));
-        localStorage.setItem(K_DISMISSED, JSON.stringify(state.dismissed));
-        localStorage.setItem(K_THEME, state.theme);
-      } catch {}
-    }
     function applyTheme() {
       document.documentElement.classList.toggle('dark', state.theme === 'dark');
       document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
     }
-    function showToast(title, body) {
-      clearTimeout(state.toastTimer);
-      document.getElementById('toastRoot').innerHTML = `
-        <div class="toast">
-          <div><div style="font-size:13px;font-weight:700">${esc(title)}</div><div class="muted" style="font-size:12px;margin-top:2px">${esc(body)}</div></div>
-          <button class="icon-btn" onclick="document.getElementById('toastRoot').innerHTML=''">✕</button>
-        </div>`;
-      state.toastTimer = setTimeout(() => { document.getElementById('toastRoot').innerHTML = ''; }, 4500);
+
+    function getAutoHolidayEntries(asOf) {
+      if (!state.settings.autoVicHolidays) return [];
+      return Object.entries(HOLIDAY_RULES).map(([ruleId, rule]) => {
+        const d = rule.dateForYear(asOf.year);
+        return {
+          id: 'auto_' + ruleId,
+          name: rule.name,
+          entryType: 'special',
+          hasYear: false,
+          isAutoHoliday: true,
+          ruleId,
+          year: d.year,
+          month: d.month,
+          day: d.day,
+          notes: rule.note
+        };
+      });
     }
 
-    /* ========= Reminders ========= */
-    function getAlerts(records) {
-      const dismissedSet = new Set(state.dismissed);
-      const alerts = [];
-      for (const r of records) {
-        if (!r.special && r.age.isUnborn) continue;
-        const d = r.next.daysUntil;
-        const oneMonthDays = diffDays(addMonthsClamped(r.next.date, -1), r.next.date);
-        let type = null, label = '';
-        if (r.next.isToday && state.settings.dayOfBirthday) { type = 'day-of'; label = r.special ? 'Today' : 'Birthday today'; }
-        else if (d > 0 && d <= 3 && state.settings.threeDaysBefore) { type = '3-days'; label = '3-day reminder'; }
-        else if (d > 3 && d <= 7 && state.settings.oneWeekBefore) { type = '1-week'; label = '1-week reminder'; }
-        else if (d > 7 && d <= oneMonthDays && state.settings.oneMonthBefore) { type = '1-month'; label = '1-month reminder'; }
-        if (!type) continue;
-        const key = `${r.person.id}:${r.next.iso}:${type}`;
-        const msg = r.special
-          ? (r.next.isToday ? `${r.person.name} is today (${fmtDate(r.next.date, 'short')}).` : `${r.person.name} is in ${d} ${d === 1 ? 'day' : 'days'} (${fmtDate(r.next.date, 'short')}).`)
-          : (r.next.isToday ? `${r.person.name} turns ${r.next.turningAge} today.` : `${r.person.name} turns ${r.next.turningAge} in ${d} ${d === 1 ? 'day' : 'days'} (${fmtDate(r.next.date, 'short')}).`);
-        alerts.push({ key, record: r, label, msg, dismissed: dismissedSet.has(key) });
+    function allEntries(asOf = todayDate()) {
+      return [...state.people, ...getAutoHolidayEntries(asOf)];
+    }
+
+    /* ========= Reminders & Milestones Engine ========= */
+    function computeReminders(asOf = todayDate()) {
+      const list = [];
+      const entries = allEntries(asOf);
+      for (const p of entries) {
+        const next = calcNext(p, asOf);
+        const occKey = `${p.id}:${next.iso}`;
+        const triggers = [
+          { enabled: state.settings.dayOfBirthday, days: 0, label: 'Today!' },
+          { enabled: state.settings.threeDaysBefore, days: 3, label: 'In 3 days' },
+          { enabled: state.settings.oneWeekBefore, days: 7, label: 'In 1 week' },
+          { enabled: state.settings.oneMonthBefore, days: diffDays(asOf, addMonthsClamped(next.date, -1)) === 0 ? next.daysUntil : -1, label: 'In 1 month' }
+        ];
+        for (const t of triggers) {
+          if (!t.enabled || t.days < 0) continue;
+          if (next.daysUntil === t.days) {
+            const rid = `${occKey}:${t.label}`;
+            if (!state.dismissed[rid]) {
+              list.push({ rid, person: p, next, label: t.label });
+            }
+            break;
+          }
+        }
       }
-      return alerts.sort((a, b) => a.record.next.daysUntil - b.record.next.daysUntil);
+      return list.sort((a, b) => a.next.daysUntil - b.next.daysUntil || a.person.name.localeCompare(b.person.name));
     }
 
-    /* ========= Rendering ========= */
+    function computeMilestones(asOf = todayDate(), maxDays = 365) {
+      const items = [];
+      const endLimit = addDays(asOf, maxDays);
+      for (const p of allEntries(asOf)) {
+        const next = calcNext(p, asOf);
+        if (next.daysUntil <= maxDays) {
+          const isRound = hasYear(p) && next.turningAge > 0 && (next.turningAge % 10 === 0 || next.turningAge === 18 || next.turningAge === 21);
+          const title = isSpecial(p)
+            ? (hasYear(p) && next.turningAge > 0 ? `${ordinal(next.turningAge)} Anniversary` : 'Annual Observance')
+            : (hasYear(p) ? `Turns ${next.turningAge}` : 'Birthday');
+          items.push({
+            person: p,
+            date: next.date,
+            daysUntil: next.daysUntil,
+            title,
+            tag: isRound ? 'Milestone Age' : (p.isAutoHoliday ? 'VIC Holiday' : 'Upcoming')
+          });
+        }
+        if (hasYear(p) && !isMoveable(p)) {
+          const birth = { year: p.year, month: p.month, day: p.day };
+          const lived = diffDays(birth, asOf);
+          const dayMarks = [100, 500, 1000, 2500, 5000, 7500, 10000, 12500, 15000, 20000, 25000, 30000];
+          for (const dm of dayMarks) {
+            if (dm >= lived) {
+              const target = addDays(birth, dm);
+              if (cmpDate(target, endLimit) <= 0) {
+                items.push({
+                  person: p,
+                  date: target,
+                  daysUntil: diffDays(asOf, target),
+                  title: `${dm.toLocaleString()} Days Old`,
+                  tag: 'Day Milestone'
+                });
+              }
+            }
+          }
+        }
+      }
+      return items.sort((a, b) => a.daysUntil - b.daysUntil || a.person.name.localeCompare(b.person.name));
+    }
+
+    /* ========= Formatting Helpers ========= */
+    function formatAgeSummary(p, asOf) {
+      if (p.floatingRule) return describeFloatingRule(p.floatingRule);
+      if (p.ruleId) return 'Moveable yearly date';
+      if (!hasYear(p)) return 'Annual date';
+      const birth = { year: p.year, month: p.month, day: p.day };
+      const age = calcAge(birth, asOf);
+      if (age.isUnborn) return `In ${age.totalDays}d`;
+      if (age.years === 0) return `${age.months}m ${age.days}d`;
+      return `${age.years}y ${age.months}m`;
+    }
+
+    function formatCountdown(next) {
+      if (next.isToday) return 'Today!';
+      if (next.daysUntil === 1) return 'Tomorrow';
+      return `In ${next.daysUntil} days`;
+    }
+
+    function tileText(p, asOf) {
+      if (p.isAutoHoliday) return '🇦🇺';
+      if (isMoveable(p)) return '🗓️';
+      if (isSpecial(p)) return '★';
+      if (p.entryType === 'pet') return '🐾';
+      const age = calcAge({ year: p.year, month: p.month, day: p.day }, asOf);
+      return age.isUnborn ? '⏳' : String(age.years);
+    }
+
+    /* ========= Views Rendering ========= */
     function render() {
-      applyTheme();
-      const asOf = parseIso(state.asOfIso) || todayDate();
-      const records = state.people.map((p) => computeRecord(p, asOf)).filter(Boolean);
-      const alerts = getAlerts(records);
-      const unread = alerts.filter((a) => !a.dismissed);
+      const asOf = todayDate();
+      const entries = allEntries(asOf);
+      const reminders = computeReminders(asOf);
 
+      document.querySelectorAll('#bottomNav button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === state.view);
+      });
       const badge = document.getElementById('navAlertBadge');
-      badge.textContent = unread.length > 9 ? '9+' : String(unread.length);
-      badge.classList.toggle('hidden', unread.length === 0);
+      badge.textContent = reminders.length > 0 ? String(reminders.length) : '';
+      badge.classList.toggle('hidden', reminders.length === 0);
 
-      document.querySelectorAll('#bottomNav button').forEach((b) => b.classList.toggle('active', b.dataset.view === state.view));
-      const titles = { everyone: 'Daycount', upcoming: 'Upcoming', reminders: 'Reminders', milestones: 'Milestones', calculator: 'Quick check' };
-      document.getElementById('pageTitle').textContent = titles[state.view];
+      const titles = {
+        everyone: 'Daycount',
+        upcoming: 'Upcoming Dates',
+        reminders: 'Alerts & Reminders',
+        milestones: 'Milestones',
+        calculator: 'Date & Age Check'
+      };
+      document.getElementById('pageTitle').textContent = titles[state.view] || 'Daycount';
 
       const app = document.getElementById('app');
-      if (state.view === 'everyone') app.innerHTML = renderDirectory(records, unread, asOf);
-      else if (state.view === 'upcoming') app.innerHTML = renderUpcoming(records);
-      else if (state.view === 'reminders') app.innerHTML = renderReminders(records, alerts);
+      if (state.view === 'everyone') app.innerHTML = renderDirectory(entries, reminders, asOf);
+      else if (state.view === 'upcoming') app.innerHTML = renderUpcoming(entries, asOf);
+      else if (state.view === 'reminders') app.innerHTML = renderReminders(reminders, asOf);
       else if (state.view === 'milestones') app.innerHTML = renderMilestones(asOf);
-      else app.innerHTML = renderQuickCheck(asOf);
-
-      bindViewEvents(records, asOf);
-      renderModal(records, asOf);
+      else if (state.view === 'calculator') app.innerHTML = renderCalculator(entries, asOf);
     }
 
-    function renderBanner(unread) {
-      if (!unread.length) return '';
-      return `
-        <div class="banner">
-          <div class="banner-head">
-            <div class="banner-title">🔔 ${unread.length} upcoming ${unread.length === 1 ? 'reminder' : 'reminders'}</div>
-            <button class="btn btn-sm" data-action="dismiss-all">Dismiss all</button>
-          </div>
-          ${unread.slice(0, 3).map((a) => `
-            <div class="banner-item">
-              <div style="cursor:pointer" data-open-id="${esc(a.record.person.id)}">
-                <strong>${esc(a.record.person.name)}</strong> <span class="muted">· ${esc(a.label)}</span>
-                <div class="muted" style="font-size:12px">${esc(a.msg)}</div>
-              </div>
-              <button class="icon-btn" data-dismiss="${esc(a.key)}" title="Dismiss">✕</button>
-            </div>`).join('')}
-        </div>`;
-    }
+    function renderDirectory(entries, reminders, asOf) {
+      const enriched = entries.map(p => ({ p, next: calcNext(p, asOf) }));
+      const nextUp = [...enriched].sort((a, b) => a.next.daysUntil - b.next.daysUntil)[0];
+      const in30 = enriched.filter(x => x.next.daysUntil <= 30).length;
+      const peopleCount = state.people.filter(p => !p.entryType || p.entryType === 'person').length;
+      const petCount = state.people.filter(p => p.entryType === 'pet').length;
 
-    function renderDirectory(records, unread, asOf) {
-      const peopleOnly = records.filter((r) => !r.special);
-      const specialCount = records.length - peopleOnly.length;
-      const bornPeople = peopleOnly.filter((r) => !r.age.isUnborn);
-      const avgTot = bornPeople.length ? Math.round(bornPeople.reduce((s, r) => s + r.age.totalMonths, 0) / bornPeople.length) : 0;
-      const nextUp = [...records].sort((a, b) => a.next.daysUntil - b.next.daysUntil)[0] || null;
-      const within30 = records.filter((r) => r.next.daysUntil <= 30).length;
-
-      const q = state.search.trim().toLowerCase();
-      const filtered = records.filter((r) => {
-        if (state.filter === 'people' && r.special) return false;
-        if (state.filter === 'special' && !r.special) return false;
-        if (!q) return true;
-        return r.person.name.toLowerCase().includes(q) || (r.person.notes || '').toLowerCase().includes(q) || (r.special && 'special date'.includes(q));
-      }).sort((a, b) => {
-        if (state.sort === 'upcoming') return a.next.daysUntil - b.next.daysUntil || a.person.name.localeCompare(b.person.name);
-        if (state.sort === 'name-asc') return a.person.name.localeCompare(b.person.name);
-        if (a.tracked !== b.tracked) return a.tracked ? -1 : 1;
-        const av = a.age.isUnborn ? -a.age.totalDays : a.age.totalDays;
-        const bv = b.age.isUnborn ? -b.age.totalDays : b.age.totalDays;
-        return state.sort === 'age-desc' ? bv - av : av - bv;
+      let filtered = enriched.filter(({ p }) => {
+        if (state.dirFilter === 'people' && (p.entryType && p.entryType !== 'person')) return false;
+        if (state.dirFilter === 'pets' && p.entryType !== 'pet') return false;
+        if (state.dirFilter === 'special' && (!isSpecial(p) || p.isAutoHoliday)) return false;
+        if (state.dirFilter === 'holidays' && !p.isAutoHoliday) return false;
+        if (state.search.trim()) {
+          const q = state.search.toLowerCase();
+          if (!p.name.toLowerCase().includes(q) && !(p.notes || '').toLowerCase().includes(q)) return false;
+        }
+        return true;
       });
 
-      const nextSub = !nextUp ? '' : nextUp.next.isToday ? 'Today' : nextUp.special
-        ? (nextUp.tracked ? (nextUp.age.isUnborn ? `${nextUp.next.daysUntil}d · Upcoming` : `${nextUp.next.daysUntil}d · ${ordinal(nextUp.next.turningAge)} yr`) : `${nextUp.next.daysUntil}d · Annual`)
-        : `${nextUp.next.daysUntil} ${nextUp.next.daysUntil === 1 ? 'day' : 'days'} · Turns ${nextUp.next.turningAge}`;
+      filtered.sort((a, b) => {
+        if (state.sort === 'name') return a.p.name.localeCompare(b.p.name);
+        if (state.sort === 'age-desc' || state.sort === 'age-asc') {
+          const ay = hasYear(a.p) ? a.p.year : 9999;
+          const by = hasYear(b.p) ? b.p.year : 9999;
+          return state.sort === 'age-desc' ? ay - by : by - ay;
+        }
+        return a.next.daysUntil - b.next.daysUntil || a.p.name.localeCompare(b.p.name);
+      });
 
       return `
-        ${renderBanner(unread)}
-        <section class="summary-grid">
+        <div class="summary-grid">
           <div class="summary-cell">
-            <div class="summary-label">${nextUp && nextUp.special ? 'Next special date' : 'Next birthday'}</div>
-            ${nextUp ? `<div class="summary-val truncate" style="font-size:17px;cursor:pointer" data-open-id="${esc(nextUp.person.id)}">${esc(nextUp.person.name)}</div><div class="summary-sub mono">${esc(nextSub)}</div>` : '<div class="summary-val mono">—</div>'}
+            <div class="summary-label">Next Up</div>
+            <div class="summary-val truncate">${nextUp ? esc(nextUp.p.name) : '—'}</div>
+            <div class="summary-sub">${nextUp ? `${formatCountdown(nextUp.next)} (${fmtMonthDay(nextUp.next.date)})` : 'Add someone to start'}</div>
           </div>
           <div class="summary-cell">
-            <div class="summary-label">Within 30 days</div>
-            <div class="summary-val mono">${within30}</div>
-            <div class="summary-sub c-blue" style="cursor:pointer" data-go-view="reminders">${unread.length ? `${unread.length} active ${unread.length === 1 ? 'alert' : 'alerts'}` : 'View alerts'}</div>
+            <div class="summary-label">Next 30 Days</div>
+            <div class="summary-val mono">${in30}</div>
+            <div class="summary-sub">Upcoming events</div>
           </div>
           <div class="summary-cell">
-            <div class="summary-label">People tracked</div>
-            <div class="summary-val mono">${peopleOnly.length}</div>
-            <div class="summary-sub">${specialCount > 0 ? `+ ${specialCount} special ${specialCount === 1 ? 'date' : 'dates'}` : fmtDate(asOf, 'short')}</div>
+            <div class="summary-label">Tracked</div>
+            <div class="summary-val mono">${state.people.length}</div>
+            <div class="summary-sub">${peopleCount} people · ${petCount} pets</div>
           </div>
           <div class="summary-cell">
-            <div class="summary-label">Average age</div>
-            <div class="summary-val mono">${bornPeople.length ? `${Math.floor(avgTot / 12)}y ${avgTot % 12}m` : '—'}</div>
-            <div class="summary-sub">${specialCount > 0 ? 'People only' : 'Across list'}</div>
+            <div class="summary-label">VIC Holidays</div>
+            <div class="summary-val mono">${state.settings.autoVicHolidays ? Object.keys(HOLIDAY_RULES).length : 'Off'}</div>
+            <div class="summary-sub">${state.settings.autoVicHolidays ? 'Auto-updated yearly' : 'Enable in Options'}</div>
           </div>
-        </section>
+        </div>
+
+        ${reminders.length > 0 ? `
+          <div class="banner">
+            <div class="banner-head">
+              <div class="banner-title">🔔 ${reminders.length} Active Alert${reminders.length > 1 ? 's' : ''}</div>
+              <button class="btn btn-sm btn-amber" data-action="toggle-banner">${state.bannerOpen ? 'Hide' : 'Show'}</button>
+            </div>
+            ${state.bannerOpen ? reminders.slice(0, 4).map(r => `
+              <div class="banner-item">
+                <div>
+                  <strong>${esc(r.person.name)}</strong> · <span class="c-amber">${esc(r.label)}</span>
+                  <div class="muted" style="font-size:12px">${r.next.weekday}, ${fmtDate(r.next.date)}</div>
+                </div>
+                <button class="btn btn-sm" data-dismiss="${esc(r.rid)}">Dismiss</button>
+              </div>
+            `).join('') : ''}
+          </div>
+        ` : ''}
 
         <div class="controls">
-          ${specialCount > 0 ? `
-            <div class="seg">
-              <button class="${state.filter === 'all' ? 'active' : ''}" data-filter="all">All (${records.length})</button>
-              <button class="${state.filter === 'people' ? 'active' : ''}" data-filter="people">People (${peopleOnly.length})</button>
-              <button class="${state.filter === 'special' ? 'active' : ''}" data-filter="special">Special (${specialCount})</button>
-            </div>` : ''}
-          <button class="btn btn-sm btn-amber" data-add-type="special">✨ Add special date</button>
+          <div class="seg">
+            <button class="${state.dirFilter === 'all' ? 'active' : ''}" data-filter="all">All (${entries.length})</button>
+            <button class="${state.dirFilter === 'people' ? 'active' : ''}" data-filter="people">People</button>
+            <button class="${state.dirFilter === 'pets' ? 'active' : ''}" data-filter="pets">Pets</button>
+            <button class="${state.dirFilter === 'special' ? 'active' : ''}" data-filter="special">Special</button>
+            <button class="${state.dirFilter === 'holidays' ? 'active' : ''}" data-filter="holidays">VIC Holidays</button>
+          </div>
         </div>
 
         <div class="search-row">
-          <input class="input" id="searchInput" type="search" placeholder="Search people or special dates..." value="${esc(state.search)}" />
+          <input class="input" id="searchInput" type="search" placeholder="Search name or notes..." value="${esc(state.search)}" />
           <select class="select" id="sortSelect">
-            <option value="upcoming" ${state.sort === 'upcoming' ? 'selected' : ''}>Next date soonest</option>
-            <option value="name-asc" ${state.sort === 'name-asc' ? 'selected' : ''}>Name (A–Z)</option>
-            <option value="age-desc" ${state.sort === 'age-desc' ? 'selected' : ''}>Oldest first</option>
-            <option value="age-asc" ${state.sort === 'age-asc' ? 'selected' : ''}>Youngest first</option>
+            <option value="next" ${state.sort === 'next' ? 'selected' : ''}>Sort: Soonest</option>
+            <option value="name" ${state.sort === 'name' ? 'selected' : ''}>Sort: Name A–Z</option>
+            <option value="age-desc" ${state.sort === 'age-desc' ? 'selected' : ''}>Sort: Oldest first</option>
+            <option value="age-asc" ${state.sort === 'age-asc' ? 'selected' : ''}>Sort: Youngest first</option>
           </select>
         </div>
 
         ${filtered.length === 0 ? `
-          <div class="box" style="text-align:center;padding:36px 18px">
-            <div style="font-weight:700;margin-bottom:6px">No matching dates</div>
-            <div class="muted" style="font-size:13px;margin-bottom:14px">Add people or special dates like Christmas, New Year's Day, and anniversaries.</div>
-            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-              <button class="btn btn-amber" data-add-type="special">✨ Add special date</button>
-              <button class="btn btn-primary" data-add-type="person">＋ Add person</button>
-            </div>
-          </div>` : `
+          <div class="box empty-state">
+            <div style="font-size:28px;margin-bottom:6px">📅</div>
+            <div><strong>No matching entries</strong></div>
+            <div style="font-size:13px;margin-top:4px">Tap <strong>＋ Add</strong> below to add a birthday, pet, or custom floating holiday.</div>
+          </div>
+        ` : `
           <div class="card-list">
-            ${filtered.map((r) => {
-              const dateText = r.tracked ? fmtDate(r.birth, 'short') : fmtMonthDay(r.birth, 'short');
-              const dClass = r.next.isToday ? 'c-green' : r.next.daysUntil <= 3 ? 'c-amber' : r.next.daysUntil <= 7 ? 'c-blue' : '';
-              const col1Sub = r.special
-                ? (!r.tracked ? 'Annual event' : r.age.isUnborn ? 'Upcoming event' : r.next.isToday ? `${ordinal(r.next.turningAge)} year today` : `${ordinal(r.next.turningAge)} year`)
-                : (r.next.isToday ? `Turns ${r.next.turningAge} today` : `Turning ${r.next.turningAge}`);
-              const col2Label = r.special ? (!r.tracked ? 'Schedule' : r.age.isUnborn ? 'Countdown' : 'Time since') : 'Exact age';
-              const col2Main = r.special && !r.tracked ? 'Annual' : r.age.isUnborn ? `In ${r.age.months}m ${r.age.days}d` : `${r.age.years}y · ${r.age.months}m · ${r.age.days}d`;
-              const col2Sub = r.special && !r.tracked
-                ? `Every ${fmtMonthDay(r.birth, 'short')}`
-                : r.age.isUnborn ? `${r.age.totalDays.toLocaleString()} days away`
-                : r.dogAge ? `${fmtDog(r.dogAge.dogYears)} dog yrs · ${r.age.totalDays.toLocaleString()} d`
-                : `${r.age.totalDays.toLocaleString()} ${r.special ? 'days since' : 'days'}`;
-              return `
-                <button class="card" data-open-id="${esc(r.person.id)}">
-                  <div class="card-top">
-                    <div class="tile ${r.special ? 'special' : ''}">${r.special ? '✨' : r.age.isUnborn ? '—' : r.age.years}</div>
-                    <div style="min-width:0;flex:1">
-                      <div style="font-size:15px;font-weight:700" class="truncate">${esc(r.person.name)}</div>
-                      <div class="muted truncate" style="font-size:12px">
-                        <span class="mono">${esc(dateText)}</span>${r.special ? ' · <span class="c-amber">Special date</span>' : ''}
-                      </div>
-                    </div>
-                    <span class="muted">›</span>
-                  </div>
-                  <div class="card-metrics">
-                    <div>
-                      <div class="metric-label">${r.special ? 'Days until' : 'Days until birthday'}</div>
-                      <div class="metric-val mono ${dClass}">${r.next.isToday ? 'Today' : `${r.next.daysUntil.toLocaleString()} ${r.next.daysUntil === 1 ? 'day' : 'days'}`}</div>
-                      <div class="metric-sub mono">${esc(col1Sub)}</div>
-                    </div>
-                    <div style="text-align:right">
-                      <div class="metric-label">${col2Label}</div>
-                      <div class="metric-val mono">${esc(col2Main)}</div>
-                      <div class="metric-sub mono">${esc(col2Sub)}</div>
-                    </div>
-                  </div>
-                </button>`;
-            }).join('')}
-          </div>`}`;
+            ${filtered.map(({ p, next }) => renderPersonCard(p, next, asOf)).join('')}
+          </div>
+        `}
+      `;
     }
 
-    function renderUpcoming(records) {
-      const sorted = [...records].sort((a, b) => a.next.daysUntil - b.next.daysUntil);
-      const soon = sorted.filter((r) => r.next.daysUntil <= 90);
-      const later = sorted.filter((r) => r.next.daysUntil > 90);
-      const listHtml = (arr) => arr.map((r) => `
-        <button class="row-item" data-open-id="${esc(r.person.id)}">
-          <div style="display:flex;align-items:center;gap:11px;min-width:0">
-            <div class="tile ${r.special ? 'special' : ''}" style="width:40px;height:40px;font-size:${r.special ? '17px' : '14px'}">${r.special ? '✨' : r.age.isUnborn ? '—' : r.age.years}</div>
-            <div style="min-width:0">
-              <div style="font-weight:700;font-size:14px" class="truncate">${esc(r.person.name)}</div>
-              <div class="muted" style="font-size:12px">${r.next.weekday}, ${fmtDate(r.next.date, 'short')}</div>
-            </div>
-          </div>
-          <div style="text-align:right;flex-shrink:0">
-            <div class="mono ${r.next.isToday ? 'c-green' : r.next.daysUntil <= 7 ? 'c-amber' : ''}" style="font-weight:700;font-size:14px">
-              ${r.next.isToday ? 'Today' : `${r.next.daysUntil} ${r.next.daysUntil === 1 ? 'day' : 'days'}`}
-            </div>
-            <div class="muted mono" style="font-size:11px">
-              ${r.special ? (r.tracked && !r.age.isUnborn ? `${ordinal(r.next.turningAge)} year` : 'Special date') : `Turning ${r.next.turningAge}`}
-            </div>
-          </div>
-        </button>`).join('');
-      return `
-        <div class="box"><div class="box-title">Next 90 days (${soon.length})</div>${soon.length ? listHtml(soon) : '<div class="muted" style="font-size:13px">Nothing in the next 90 days.</div>'}</div>
-        ${later.length ? `<div class="box"><div class="box-title">Later this year (${later.length})</div>${listHtml(later)}</div>` : ''}`;
-    }
+    function renderPersonCard(p, next, asOf) {
+      const tileCls = (p.isAutoHoliday || isMoveable(p)) ? 'tile holiday' : (isSpecial(p) ? 'tile special' : 'tile');
+      const rightLabel = isSpecial(p)
+        ? (hasYear(p) && next.turningAge > 0 ? `${ordinal(next.turningAge)} anniversary` : next.weekday)
+        : (hasYear(p) ? `Turning ${next.turningAge}` : next.weekday);
 
-    function renderReminders(records, alerts) {
-      const s = state.settings;
-      const toggle = (k, title, sub) => `
-        <label class="check-card" style="margin-bottom:8px">
-          <input type="checkbox" data-setting="${k}" ${s[k] ? 'checked' : ''} />
-          <div><div style="font-size:13px;font-weight:600">${title}</div><div class="muted" style="font-size:12px">${sub}</div></div>
-        </label>`;
+      const subtitle = isMoveable(p)
+        ? `${next.weekday}, ${fmtDate(next.date)}`
+        : (hasYear(p) ? `Born ${fmtDate({ year: p.year, month: p.month, day: p.day })}` : fmtMonthDay({ month: p.month, day: p.day }, 'long'));
+
       return `
-        <div class="box">
-          <div class="box-title">Reminder timing</div>
-          ${toggle('oneMonthBefore', '1 month before', 'Alert 1 calendar month ahead')}
-          ${toggle('oneWeekBefore', '1 week before', 'Alert 7 days ahead')}
-          ${toggle('threeDaysBefore', '3 days before', 'Alert 3 days ahead')}
-          ${toggle('dayOfBirthday', 'On the day', 'Alert on the birthday or special date')}
-        </div>
-        <div class="box">
-          <div class="box-title">Active alerts (${alerts.length})</div>
-          ${alerts.length ? alerts.map((a) => `
-            <div class="row-item">
-              <div style="cursor:pointer" data-open-id="${esc(a.record.person.id)}">
-                <div style="font-weight:700;font-size:14px">${esc(a.record.person.name)} <span class="c-amber" style="font-size:12px">· ${esc(a.label)}</span></div>
-                <div class="muted" style="font-size:12px">${esc(a.msg)}</div>
+        <button class="card" data-open-person="${esc(p.id)}">
+          <div class="card-top">
+            <div class="${tileCls}">${tileText(p, asOf)}</div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <strong class="truncate" style="font-size:15px">${esc(p.name)}</strong>
+                ${p.isAutoHoliday ? `<span class="badge badge-purple">VIC Holiday</span>` : ''}
+                ${!p.isAutoHoliday && isMoveable(p) ? `<span class="badge badge-purple">Moveable</span>` : ''}
+                ${p.entryType === 'pet' ? `<span class="badge badge-green">Pet</span>` : ''}
+                ${p.entryType === 'special' && !p.isAutoHoliday && !isMoveable(p) ? `<span class="badge badge-amber">Special</span>` : ''}
               </div>
-              <button class="btn btn-sm" data-toggle-dismiss="${esc(a.key)}">${a.dismissed ? 'Restore' : 'Dismiss'}</button>
-            </div>`).join('') : '<div class="muted" style="font-size:13px">No active alerts right now.</div>'}
-        </div>`;
+              <div class="muted truncate" style="font-size:12px;margin-top:2px">
+                ${subtitle}${p.notes ? ` · ${esc(p.notes)}` : ''}
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0">
+              <div class="mono ${next.isToday ? 'c-green' : (next.daysUntil <= 7 ? 'c-amber' : 'c-blue')}" style="font-size:13px;font-weight:700">
+                ${formatCountdown(next)}
+              </div>
+              <div class="muted" style="font-size:11px;margin-top:2px">${rightLabel}</div>
+            </div>
+          </div>
+
+          <div class="card-metrics">
+            <div>
+              <div class="metric-label">${isMoveable(p) ? 'Rule' : 'Current Age / Span'}</div>
+              <div class="metric-val ${isMoveable(p) ? '' : 'mono'}" style="font-size:13px">${formatAgeSummary(p, asOf)}</div>
+            </div>
+            <div>
+              <div class="metric-label">Next Occurrence</div>
+              <div class="metric-val">${fmtDate(next.date)}</div>
+              <div class="metric-sub">${next.weekday}${next.adjusted ? ' (Feb 28)' : ''}</div>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${next.progress.toFixed(1)}%"></div>
+          </div>
+        </button>
+      `;
+    }
+
+    function renderUpcoming(entries, asOf) {
+      const items = entries
+        .map(p => ({ p, next: calcNext(p, asOf) }))
+        .filter(x => x.next.daysUntil <= state.upcomingRange)
+        .sort((a, b) => a.next.daysUntil - b.next.daysUntil || a.p.name.localeCompare(b.p.name));
+
+      return `
+        <div class="controls">
+          <div class="seg">
+            ${[7, 30, 90, 365].map(r => `
+              <button class="${state.upcomingRange === r ? 'active' : ''}" data-upcoming-range="${r}">
+                ${r === 365 ? 'Next 12 Months' : `Next ${r} Days`}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="box-title">${items.length} Event${items.length === 1 ? '' : 's'} in Range</div>
+          ${items.length === 0 ? `<div class="empty-state">Nothing scheduled in this window.</div>` : items.map(({ p, next }) => `
+            <button class="row-item" data-open-person="${esc(p.id)}">
+              <div style="min-width:0">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <strong>${esc(p.name)}</strong>
+                  ${p.isAutoHoliday ? `<span class="badge badge-purple">VIC Holiday</span>` : ''}
+                  ${!p.isAutoHoliday && isMoveable(p) ? `<span class="badge badge-purple">Moveable</span>` : ''}
+                </div>
+                <div class="muted" style="font-size:12px">${next.weekday}, ${fmtDate(next.date)}</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0">
+                <div class="mono ${next.isToday ? 'c-green' : 'c-blue'}" style="font-weight:700;font-size:13px">${formatCountdown(next)}</div>
+                <div class="muted" style="font-size:11px">${hasYear(p) && next.turningAge > 0 ? (isSpecial(p) ? `${ordinal(next.turningAge)} yr` : `Turns ${next.turningAge}`) : ''}</div>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderReminders(reminders, asOf) {
+      return `
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div class="box-title" style="margin:0">Active Alerts (${reminders.length})</div>
+            <button class="btn btn-sm" id="openOptionsInline">Alert Rules ⚙</button>
+          </div>
+          ${reminders.length === 0 ? `
+            <div class="empty-state">No active alerts for ${fmtDate(asOf)}.</div>
+          ` : reminders.map(r => `
+            <div class="row-item">
+              <div style="min-width:0">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <strong>${esc(r.person.name)}</strong>
+                  <span class="badge badge-amber">${esc(r.label)}</span>
+                </div>
+                <div class="muted" style="font-size:12px">${r.next.weekday}, ${fmtDate(r.next.date)}</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-sm" data-open-person="${esc(r.person.id)}">View</button>
+                <button class="btn btn-sm" data-dismiss="${esc(r.rid)}">Dismiss</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
     }
 
     function renderMilestones(asOf) {
-      const all = state.people.flatMap((p) => computeMilestones(p, asOf)).sort((a, b) => a.daysUntil - b.daysUntil).slice(0, 30);
+      const items = computeMilestones(asOf, state.milestoneRange);
       return `
+        <div class="controls">
+          <div class="seg">
+            ${[90, 180, 365].map(r => `
+              <button class="${state.milestoneRange === r ? 'active' : ''}" data-milestone-range="${r}">
+                Next ${r === 365 ? 'Year' : r + ' Days'}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
         <div class="box">
-          <div class="box-title">Upcoming milestones</div>
-          ${all.length ? all.map((m) => `
-            <button class="row-item" data-open-id="${esc(m.person.id)}">
-              <div>
-                <div style="font-weight:700;font-size:14px">${esc(m.person.name)} · ${esc(m.label)}</div>
-                <div class="muted" style="font-size:12px">${fmtDate(m.date, 'short')} · ${weekdayOf(m.date)}</div>
+          <div class="box-title">Upcoming Milestones (${items.length})</div>
+          ${items.length === 0 ? `<div class="empty-state">No milestones in this window.</div>` : items.map(m => `
+            <button class="row-item" data-open-person="${esc(m.person.id)}">
+              <div style="min-width:0">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <strong>${esc(m.person.name)}</strong>
+                  <span class="badge ${m.tag === 'Day Milestone' ? 'badge-green' : (m.tag === 'VIC Holiday' ? 'badge-purple' : 'badge-blue')}">${esc(m.title)}</span>
+                </div>
+                <div class="muted" style="font-size:12px">${weekdayOf(m.date)}, ${fmtDate(m.date)}</div>
               </div>
-              <div class="mono" style="font-size:13px;font-weight:700;flex-shrink:0">${m.daysUntil === 0 ? 'Today' : `in ${m.daysUntil.toLocaleString()} d`}</div>
-            </button>`).join('') : '<div class="muted" style="font-size:13px">Add people or year-tracked special dates to see milestones.</div>'}
-        </div>`;
+              <div class="mono" style="font-weight:700;font-size:13px;flex-shrink:0">
+                ${m.daysUntil === 0 ? '<span class="c-green">Today!</span>' : `In ${m.daysUntil}d`}
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      `;
     }
 
-    function renderQuickCheck(asOf) {
-      const b = parseIso(state.quickDob);
-      const age = b ? calcAge(b, asOf) : null;
-      const next = b ? calcNext(b, asOf, false) : null;
-      const dog = b && state.quickDog ? calcDogAge(b, asOf) : null;
+    function renderCalculator(entries, asOf) {
+      const trackedWithYear = entries.filter(p => hasYear(p) && !isMoveable(p));
+      if (!state.calcTarget && trackedWithYear.length > 0) state.calcTarget = trackedWithYear[0].id;
+      const selected = trackedWithYear.find(p => p.id === state.calcTarget);
+      const targetDate = parseIso(state.calcDate) || asOf;
+
+      let resultHtml = '';
+      if (selected) {
+        const birth = { year: selected.year, month: selected.month, day: selected.day };
+        const age = calcAge(birth, targetDate);
+        resultHtml = `
+          <div class="grid-3" style="margin-top:14px">
+            <div class="stat-box">
+              <div class="metric-label">${age.isUnborn ? 'Until Date' : 'Exact Age'}</div>
+              <div class="metric-val mono">${age.years}y ${age.months}m ${age.days}d</div>
+            </div>
+            <div class="stat-box">
+              <div class="metric-label">Total Weeks</div>
+              <div class="metric-val mono">${age.totalWeeks.toLocaleString()}w ${age.remainingWeekDays}d</div>
+            </div>
+            <div class="stat-box">
+              <div class="metric-label">Total Days</div>
+              <div class="metric-val mono">${age.totalDays.toLocaleString()}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        resultHtml = `<div class="muted" style="font-size:13px;margin-top:10px">Add a person or pet with a birth year to check their exact age on any date.</div>`;
+      }
+
       return `
         <div class="box">
-          <div class="box-title">Quick age check</div>
+          <div class="box-title">Exact Age &amp; Day-Count Check</div>
           <div class="form-grid">
             <div>
-              <label class="field-label" for="qcDob">Birthdate</label>
-              <input class="input mono" id="qcDob" type="date" value="${esc(state.quickDob)}" />
+              <label class="field-label">Person / Pet</label>
+              <select class="select" id="calcPersonSelect">
+                ${trackedWithYear.length === 0 ? `<option value="">No entries with a birth year</option>` : trackedWithYear.map(p => `
+                  <option value="${esc(p.id)}" ${p.id === state.calcTarget ? 'selected' : ''}>${esc(p.name)} (Born ${fmtDate({ year: p.year, month: p.month, day: p.day })})</option>
+                `).join('')}
+              </select>
             </div>
-            <label class="check-card">
-              <input type="checkbox" id="qcDog" ${state.quickDog ? 'checked' : ''} />
-              <div><div style="font-size:13px;font-weight:600">Dog years</div><div class="muted" style="font-size:12px">Calculate age in dog years (1st yr = 15, 2nd = +9, +5/yr)</div></div>
-            </label>
-            ${age && next ? `
-              <div class="grid-3">
-                <div class="stat-box"><div class="mono" style="font-size:22px;font-weight:700">${age.years}</div><div class="muted" style="font-size:11px">Years</div></div>
-                <div class="stat-box"><div class="mono" style="font-size:22px;font-weight:700">${age.months}</div><div class="muted" style="font-size:11px">Months</div></div>
-                <div class="stat-box"><div class="mono" style="font-size:22px;font-weight:700">${age.days}</div><div class="muted" style="font-size:11px">Days</div></div>
-              </div>
-              <div style="border-top:1px solid var(--border);padding-top:8px">
-                ${dog ? `<div class="dl-row"><span class="muted">Age in dog years (${dog.lifeStage})</span><strong class="mono c-blue">${fmtDog(dog.dogYears)} dog yrs</strong></div>` : ''}
-                <div class="dl-row"><span class="muted">Next birthday</span><strong class="mono">${next.isToday ? 'Today' : `${next.daysUntil} days`} (Turns ${next.turningAge})</strong></div>
-                <div class="dl-row"><span class="muted">Total days</span><strong class="mono">${age.totalDays.toLocaleString()}</strong></div>
-                <div class="dl-row"><span class="muted">Day of week</span><strong>${weekdayOf(b)}</strong></div>
-                <div class="dl-row"><span class="muted">Zodiac &amp; stone</span><strong>${zodiacOf(b.month, b.day)} · ${CHINESE[((b.year % 12) + 12) % 12]} · ${BIRTHSTONES[b.month - 1]}</strong></div>
-              </div>
-              <div style="display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--border)">
-                <input class="input" id="qcName" placeholder="Name to save to directory..." value="${esc(state.quickName)}" />
-                <button class="btn btn-primary" id="qcSave">Save</button>
-              </div>` : ''}
+            <div>
+              <label class="field-label">On Date</label>
+              <input class="input" type="date" id="calcDateInput" value="${esc(state.calcDate)}" />
+            </div>
           </div>
-        </div>`;
+          ${resultHtml}
+        </div>
+      `;
     }
 
-    function bindViewEvents(records, asOf) {
-      const app = document.getElementById('app');
-      app.querySelectorAll('[data-open-id]').forEach((el) => el.onclick = () => { state.modal = { type: 'detail', id: el.dataset.openId }; render(); });
-      app.querySelectorAll('[data-add-type]').forEach((el) => el.onclick = () => { state.modal = { type: 'form', entryType: el.dataset.addType, person: null }; render(); });
-      app.querySelectorAll('[data-filter]').forEach((el) => el.onclick = () => { state.filter = el.dataset.filter; render(); });
-      app.querySelectorAll('[data-go-view]').forEach((el) => el.onclick = () => { state.view = el.dataset.goView; render(); });
-      app.querySelectorAll('[data-dismiss]').forEach((el) => el.onclick = (e) => { e.stopPropagation(); state.dismissed.push(el.dataset.dismiss); persist(); render(); });
-      app.querySelectorAll('[data-action="dismiss-all"]').forEach((el) => el.onclick = () => {
-        getAlerts(records).forEach((a) => { if (!state.dismissed.includes(a.key)) state.dismissed.push(a.key); });
-        persist(); render();
-      });
-      app.querySelectorAll('[data-toggle-dismiss]').forEach((el) => el.onclick = () => {
-        const k = el.dataset.toggleDismiss;
-        state.dismissed = state.dismissed.includes(k) ? state.dismissed.filter((x) => x !== k) : [...state.dismissed, k];
-        persist(); render();
-      });
-      app.querySelectorAll('[data-setting]').forEach((el) => el.onchange = () => { state.settings[el.dataset.setting] = el.checked; persist(); render(); });
+    /* ========= Modals ========= */
+    function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
 
-      const si = document.getElementById('searchInput');
-      if (si) si.oninput = () => { state.search = si.value; const pos = si.selectionStart; render(); const n = document.getElementById('searchInput'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } };
-      const ss = document.getElementById('sortSelect');
-      if (ss) ss.onchange = () => { state.sort = ss.value; render(); };
+    function openDetailModal(id) {
+      const asOf = todayDate();
+      const p = allEntries(asOf).find(x => x.id === id);
+      if (!p) return;
+      const next = calcNext(p, asOf);
+      const birth = { year: p.year, month: p.month, day: p.day };
+      const age = hasYear(p) && !isMoveable(p) ? calcAge(birth, asOf) : null;
+      const dog = p.entryType === 'pet' && age ? calcDogAge(birth, asOf) : null;
 
-      const qd = document.getElementById('qcDob'); if (qd) qd.onchange = () => { state.quickDob = qd.value; render(); };
-      const qdog = document.getElementById('qcDog'); if (qdog) qdog.onchange = () => { state.quickDog = qdog.checked; render(); };
-      const qn = document.getElementById('qcName'); if (qn) qn.oninput = () => { state.quickName = qn.value; };
-      const qs = document.getElementById('qcSave');
-      if (qs) qs.onclick = () => {
-        const name = state.quickName.trim();
-        if (!name || !parseIso(state.quickDob)) return showToast('Enter a name', 'Provide a name and valid date first.');
-        state.people.unshift({ id: `p-${Date.now()}`, name, birthDate: state.quickDob, dogYears: state.quickDog || undefined, createdAt: Date.now() });
-        state.quickName = '';
-        persist(); showToast('Saved', `${name} added to your directory.`); render();
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="backdrop" data-close-modal>
+          <div class="sheet" onclick="event.stopPropagation()">
+            <div class="sheet-head">
+              <div>
+                <div style="font-weight:700;font-size:16px">${esc(p.name)}</div>
+                <div class="muted" style="font-size:12px">
+                  ${p.isAutoHoliday ? 'Victorian Public Holiday (Auto-Yearly)' : (p.floatingRule ? 'Custom Floating Holiday' : (isSpecial(p) ? 'Special Date' : (p.entryType === 'pet' ? 'Pet' : 'Person')))}
+                </div>
+              </div>
+              <button class="icon-btn" data-close-modal>✕</button>
+            </div>
+            <div class="sheet-body">
+              <div class="grid-2" style="margin-bottom:14px">
+                <div class="stat-box">
+                  <div class="metric-label">Countdown</div>
+                  <div class="metric-val mono c-blue">${formatCountdown(next)}</div>
+                  <div class="metric-sub">${next.weekday}, ${fmtDate(next.date)}</div>
+                </div>
+                <div class="stat-box">
+                  <div class="metric-label">${isMoveable(p) ? 'Schedule' : (age ? 'Total Days' : 'Annual Date')}</div>
+                  <div class="metric-val mono">${isMoveable(p) ? 'Auto-Yearly' : (age ? age.totalDays.toLocaleString() : fmtMonthDay(next.date))}</div>
+                  <div class="metric-sub">${age ? `${age.years}y ${age.months}m ${age.days}d` : next.weekday}</div>
+                </div>
+              </div>
+
+              ${dog ? `
+                <div class="box" style="background:var(--surface-2)">
+                  <div class="box-title">🐾 Dog-Year Equivalent</div>
+                  <div style="font-size:14px"><strong>${dog.dogYears} human years</strong> · Life stage: <strong>${dog.lifeStage}</strong></div>
+                </div>
+              ` : ''}
+
+              <div>
+                ${p.floatingRule ? `
+                  <div class="dl-row"><span class="muted">Recurrence Rule</span><strong>${esc(describeFloatingRule(p.floatingRule))}</strong></div>
+                ` : ''}
+                ${!isMoveable(p) ? `
+                  <div class="dl-row"><span class="muted">Date</span><strong>${hasYear(p) ? fmtDate(birth, 'long') : fmtMonthDay(birth, 'long')}</strong></div>
+                  <div class="dl-row"><span class="muted">Zodiac</span><strong>${zodiacOf(p.month, p.day)}</strong></div>
+                  <div class="dl-row"><span class="muted">Birthstone</span><strong>${BIRTHSTONES[p.month - 1]}</strong></div>
+                ` : ''}
+                ${hasYear(p) && !isMoveable(p) ? `
+                  <div class="dl-row"><span class="muted">Chinese Zodiac</span><strong>${CHINESE[p.year % 12]}</strong></div>
+                ` : ''}
+                ${p.notes ? `<div class="dl-row"><span class="muted">Notes</span><span>${esc(p.notes)}</span></div>` : ''}
+              </div>
+            </div>
+            <div class="sheet-foot">
+              ${!p.isAutoHoliday ? `
+                <button class="btn btn-danger" id="deleteEntryBtn" style="margin-right:auto">Delete</button>
+                <button class="btn btn-primary" id="editEntryBtn">Edit</button>
+              ` : `<span class="muted" style="font-size:12px;margin-right:auto">Managed automatically by VIC Holiday calendar</span>`}
+              <button class="btn" data-close-modal>Close</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (!p.isAutoHoliday) {
+        document.getElementById('editEntryBtn').onclick = () => openFormModal(p);
+        document.getElementById('deleteEntryBtn').onclick = () => {
+          state.people = state.people.filter(x => x.id !== p.id);
+          saveJson(K_PEOPLE, state.people);
+          closeModal();
+          render();
+          showToast(`Removed ${p.name}`);
+        };
+      }
+    }
+
+    function openFormModal(existing = null) {
+      const asOf = todayDate();
+      const isEdit = Boolean(existing);
+      const entryType = existing?.entryType || 'person';
+      const knowYear = existing ? hasYear(existing) : true;
+      const ruleId = existing?.ruleId || '';
+      const fr = existing?.floatingRule || { nth: 2, weekday: 0, month: 5 };
+      let specialMode = ruleId ? 'preset' : (existing?.floatingRule ? 'floating' : 'fixed');
+
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="backdrop" data-close-modal>
+          <div class="sheet" onclick="event.stopPropagation()">
+            <div class="sheet-head">
+              <div style="font-weight:700;font-size:16px">${isEdit ? 'Edit Entry' : 'Add Birthday or Holiday'}</div>
+              <button class="icon-btn" data-close-modal>✕</button>
+            </div>
+            <form id="entryForm" class="sheet-body form-grid">
+              <div>
+                <label class="field-label">Type</label>
+                <select class="select" id="fType">
+                  <option value="person" ${entryType === 'person' ? 'selected' : ''}>Person</option>
+                  <option value="pet" ${entryType === 'pet' ? 'selected' : ''}>Pet</option>
+                  <option value="special" ${entryType === 'special' ? 'selected' : ''}>Special Date / Holiday</option>
+                </select>
+              </div>
+
+              <div id="specialModeWrap" class="${entryType === 'special' ? '' : 'hidden'}">
+                <label class="field-label">Schedule Type</label>
+                <div class="seg seg-full" id="specialModeSeg">
+                  <button type="button" data-smode="fixed" class="${specialMode === 'fixed' ? 'active' : ''}">Fixed Date</button>
+                  <button type="button" data-smode="floating" class="${specialMode === 'floating' ? 'active' : ''}">Floating Rule</button>
+                  <button type="button" data-smode="preset" class="${specialMode === 'preset' ? 'active' : ''}">Presets</button>
+                </div>
+              </div>
+
+              <div id="presetWrap" class="${entryType === 'special' && specialMode === 'preset' ? '' : 'hidden'}">
+                <label class="field-label">Quick Holiday Presets</label>
+                <div class="preset-row">
+                  ${PRESETS.map((pr, idx) => `<button type="button" class="preset-btn" data-preset="${idx}">${esc(pr.label)}</button>`).join('')}
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label">Name</label>
+                <input class="input" id="fName" required placeholder="e.g. Sarah, Max, Mother's Day..." value="${esc(existing?.name || '')}" />
+              </div>
+
+              <input type="hidden" id="fRuleId" value="${esc(ruleId)}" />
+
+              <!-- Floating Nth Weekday Builder -->
+              <div id="floatingFieldsWrap" class="${entryType === 'special' && specialMode === 'floating' ? 'form-grid' : 'hidden'}">
+                <div class="grid-3">
+                  <div>
+                    <label class="field-label">Which</label>
+                    <select class="select" id="fFloatNth">
+                      <option value="1" ${fr.nth === 1 ? 'selected' : ''}>1st</option>
+                      <option value="2" ${fr.nth === 2 ? 'selected' : ''}>2nd</option>
+                      <option value="3" ${fr.nth === 3 ? 'selected' : ''}>3rd</option>
+                      <option value="4" ${fr.nth === 4 ? 'selected' : ''}>4th</option>
+                      <option value="-1" ${fr.nth === -1 ? 'selected' : ''}>Last</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label">Weekday</label>
+                    <select class="select" id="fFloatWeekday">
+                      ${WEEKDAYS.map((w, i) => `<option value="${i}" ${fr.weekday === i ? 'selected' : ''}>${w}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="field-label">Month</label>
+                    <select class="select" id="fFloatMonth">
+                      ${MONTHS_LONG.map((m, i) => `<option value="${i + 1}" ${fr.month === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div class="preview-box" id="floatPreview"></div>
+              </div>
+
+              <!-- Preset Rule Notice -->
+              <div id="ruleBadgeWrap" class="${entryType === 'special' && specialMode === 'preset' && ruleId ? '' : 'hidden'}">
+                <div class="preview-box" id="presetRulePreview">Moveable holiday rule active — recalculates automatically every year.</div>
+              </div>
+
+              <!-- Standard Fixed Date Fields -->
+              <div id="dateFieldsWrap" class="${entryType === 'special' && specialMode !== 'fixed' ? 'hidden' : 'form-grid'}">
+                <label class="check-card" id="knowYearWrap">
+                  <input type="checkbox" id="fKnowYear" ${knowYear ? 'checked' : ''} />
+                  <div>
+                    <div style="font-size:13px;font-weight:600">Include year</div>
+                    <div class="muted" style="font-size:11px">Uncheck for recurring annual dates without a start year</div>
+                  </div>
+                </label>
+
+                <div class="grid-3">
+                  <div>
+                    <label class="field-label">Day</label>
+                    <input class="input" id="fDay" type="number" min="1" max="31" value="${existing?.day || asOf.day}" />
+                  </div>
+                  <div>
+                    <label class="field-label">Month</label>
+                    <select class="select" id="fMonth">
+                      ${MONTHS_LONG.map((m, i) => `<option value="${i + 1}" ${(existing?.month || asOf.month) === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div id="yearCol" class="${knowYear ? '' : 'hidden'}">
+                    <label class="field-label">Year</label>
+                    <input class="input" id="fYear" type="number" min="1900" max="2100" value="${existing?.year || asOf.year}" />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label">Notes (optional)</label>
+                <input class="input" id="fNotes" placeholder="Gift ideas, relationship, or details..." value="${esc(existing?.notes || '')}" />
+              </div>
+
+              <div id="formError" class="error-msg hidden"></div>
+            </form>
+            <div class="sheet-foot">
+              <button type="button" class="btn" data-close-modal>Cancel</button>
+              <button type="submit" form="entryForm" class="btn btn-primary">${isEdit ? 'Save Changes' : 'Add Entry'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const fType = document.getElementById('fType');
+      const fKnowYear = document.getElementById('fKnowYear');
+      const fRuleId = document.getElementById('fRuleId');
+      const fFloatNth = document.getElementById('fFloatNth');
+      const fFloatWeekday = document.getElementById('fFloatWeekday');
+      const fFloatMonth = document.getElementById('fFloatMonth');
+
+      function updateFloatPreview() {
+        const rule = {
+          nth: +fFloatNth.value,
+          weekday: +fFloatWeekday.value,
+          month: +fFloatMonth.value
+        };
+        const nxt = calcNext({ floatingRule: rule, hasYear: false, entryType: 'special' }, asOf);
+        document.getElementById('floatPreview').innerHTML =
+          `<strong>${esc(describeFloatingRule(rule))}</strong><br>` +
+          `Next occurrence: <strong>${nxt.weekday}, ${fmtDate(nxt.date)}</strong> (${formatCountdown(nxt)})`;
+      }
+
+      function syncVisibility() {
+        const isSpec = fType.value === 'special';
+        document.getElementById('specialModeWrap').classList.toggle('hidden', !isSpec);
+
+        document.querySelectorAll('#specialModeSeg button').forEach(b => {
+          b.classList.toggle('active', b.dataset.smode === specialMode);
+        });
+
+        document.getElementById('presetWrap').classList.toggle('hidden', !(isSpec && specialMode === 'preset'));
+        document.getElementById('floatingFieldsWrap').classList.toggle('hidden', !(isSpec && specialMode === 'floating'));
+        document.getElementById('ruleBadgeWrap').classList.toggle('hidden', !(isSpec && specialMode === 'preset' && fRuleId.value));
+        document.getElementById('dateFieldsWrap').classList.toggle('hidden', isSpec && specialMode !== 'fixed');
+        document.getElementById('yearCol').classList.toggle('hidden', !fKnowYear.checked);
+
+        if (isSpec && specialMode === 'floating') updateFloatPreview();
+        if (isSpec && specialMode === 'preset' && fRuleId.value && HOLIDAY_RULES[fRuleId.value]) {
+          const nxt = calcNext({ ruleId: fRuleId.value, hasYear: false, entryType: 'special' }, asOf);
+          document.getElementById('presetRulePreview').innerHTML =
+            `<strong>${esc(HOLIDAY_RULES[fRuleId.value].name)}</strong> · Next: <strong>${nxt.weekday}, ${fmtDate(nxt.date)}</strong>`;
+        }
+      }
+
+      document.querySelectorAll('#specialModeSeg button').forEach(btn => {
+        btn.onclick = () => {
+          specialMode = btn.dataset.smode;
+          if (specialMode !== 'preset') fRuleId.value = '';
+          syncVisibility();
+        };
+      });
+
+      fType.onchange = () => {
+        if (fType.value !== 'special') {
+          specialMode = 'fixed';
+          fRuleId.value = '';
+        }
+        syncVisibility();
+      };
+      fKnowYear.onchange = syncVisibility;
+      fFloatNth.onchange = updateFloatPreview;
+      fFloatWeekday.onchange = updateFloatPreview;
+      fFloatMonth.onchange = updateFloatPreview;
+
+      document.querySelectorAll('[data-preset]').forEach(btn => {
+        btn.onclick = () => {
+          const pr = PRESETS[+btn.dataset.preset];
+          document.getElementById('fName').value = pr.label;
+          if (pr.floatingRule) {
+            fRuleId.value = '';
+            fFloatNth.value = String(pr.floatingRule.nth);
+            fFloatWeekday.value = String(pr.floatingRule.weekday);
+            fFloatMonth.value = String(pr.floatingRule.month);
+            specialMode = 'floating';
+          } else if (pr.ruleId) {
+            fRuleId.value = pr.ruleId;
+            specialMode = 'preset';
+          }
+          syncVisibility();
+        };
+      });
+
+      syncVisibility();
+
+      document.getElementById('entryForm').onsubmit = (e) => {
+        e.preventDefault();
+        const err = document.getElementById('formError');
+        const name = document.getElementById('fName').value.trim();
+        if (!name) { err.textContent = 'Please enter a name.'; err.classList.remove('hidden'); return; }
+
+        const type = fType.value;
+        const rId = type === 'special' && specialMode === 'preset' ? fRuleId.value : '';
+        const isFloat = type === 'special' && specialMode === 'floating';
+
+        if (type === 'special' && specialMode === 'preset' && !rId) {
+          err.textContent = 'Please select one of the holiday presets above.';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        let day = +document.getElementById('fDay').value;
+        let month = +document.getElementById('fMonth').value;
+        const incYear = (rId || isFloat) ? false : (type === 'special' ? fKnowYear.checked : true);
+        let year = incYear ? +document.getElementById('fYear').value : asOf.year;
+        let floatingRule = undefined;
+
+        if (isFloat) {
+          floatingRule = {
+            nth: +fFloatNth.value,
+            weekday: +fFloatWeekday.value,
+            month: +fFloatMonth.value
+          };
+          const d = floatingDateInYear(asOf.year, floatingRule.month, floatingRule.weekday, floatingRule.nth);
+          day = d.day; month = d.month; year = d.year;
+        } else if (rId && HOLIDAY_RULES[rId]) {
+          const d = HOLIDAY_RULES[rId].dateForYear(asOf.year);
+          day = d.day; month = d.month; year = d.year;
+        } else {
+          const checkYear = incYear ? year : 2024;
+          if (month < 1 || month > 12 || day < 1 || day > daysInMonth(checkYear, month)) {
+            err.textContent = 'Please enter a valid calendar date.';
+            err.classList.remove('hidden');
+            return;
+          }
+        }
+
+        const record = {
+          id: existing?.id || ('id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+          name,
+          entryType: type,
+          hasYear: incYear,
+          ruleId: rId || undefined,
+          floatingRule,
+          year,
+          month,
+          day,
+          notes: document.getElementById('fNotes').value.trim()
+        };
+
+        if (isEdit) {
+          state.people = state.people.map(x => x.id === record.id ? record : x);
+        } else {
+          state.people.push(record);
+        }
+        saveJson(K_PEOPLE, state.people);
+        closeModal();
+        render();
+        showToast(isEdit ? 'Updated entry' : `Added ${record.name}`);
       };
     }
 
-    /* ========= Modals (Details, Add/Edit, Options, Backup) ========= */
-    function renderModal(records, asOf) {
-      const root = document.getElementById('modalRoot');
-      if (!state.modal) { root.innerHTML = ''; return; }
-      const m = state.modal;
-
-      if (m.type === 'detail') {
-        const r = records.find((x) => x.person.id === m.id);
-        if (!r) { state.modal = null; root.innerHTML = ''; return; }
-        const sub = r.special ? (r.tracked ? `${fmtDate(r.birth, 'long')} · Special date` : `${fmtMonthDay(r.birth, 'long')} · Annual special date`) : fmtDate(r.birth, 'long');
-        const ms = computeMilestones(r.person, asOf).slice(0, 4);
-        root.innerHTML = `
-          <div class="backdrop" id="backdrop">
-            <div class="sheet">
-              <div class="sheet-head">
-                <div style="display:flex;align-items:center;gap:11px;min-width:0">
-                  <div class="tile ${r.special ? 'special' : ''}">${r.special ? '✨' : r.age.isUnborn ? '—' : r.age.years}</div>
-                  <div style="min-width:0"><div style="font-weight:700;font-size:17px" class="truncate">${esc(r.person.name)}</div><div class="muted" style="font-size:12px">${esc(sub)}</div></div>
-                </div>
-                <button class="icon-btn" id="closeModal">✕</button>
-              </div>
-              <div class="sheet-body">
-                <div style="display:flex;justify-content:space-between;align-items:baseline">
-                  <span class="muted" style="font-size:12px;font-weight:600">${r.special ? 'Next occurrence' : 'Next birthday'}</span>
-                  <span class="mono" style="font-size:12px;font-weight:600">${r.special ? (!r.tracked ? 'Annual event' : r.age.isUnborn ? 'Upcoming' : `${ordinal(r.next.turningAge)} year`) : `Turning ${r.next.turningAge}`}</span>
-                </div>
-                <div class="mono ${r.next.isToday ? 'c-green' : r.next.daysUntil <= 14 ? 'c-amber' : ''}" style="font-size:24px;font-weight:700;margin-top:4px">
-                  ${fmtCountdown(r.next.monthsUntil, r.next.remDays, r.next.daysUntil, r.next.isToday)}
-                </div>
-                <div class="muted" style="font-size:12px;margin-top:4px">📅 ${r.next.weekday}, ${fmtDate(r.next.date, 'long')} (${r.next.daysUntil.toLocaleString()} days)</div>
-
-                ${r.tracked ? `
-                  <div style="margin-top:16px">
-                    <div class="muted" style="font-size:12px;font-weight:600;margin-bottom:8px">${r.age.isUnborn ? (r.special ? 'Time until event' : 'Arriving in') : r.special ? 'Time since' : 'Exact age'}</div>
-                    <div class="grid-3">
-                      <div class="stat-box"><div class="mono" style="font-size:22px;font-weight:700">${r.age.years}</div><div class="muted" style="font-size:11px">Years</div></div>
-                      <div class="stat-box"><div class="mono" style="font-size:22px;font-weight:700">${r.age.months}</div><div class="muted" style="font-size:11px">Months</div></div>
-                      <div class="stat-box"><div class="mono" style="font-size:22px;font-weight:700">${r.age.days}</div><div class="muted" style="font-size:11px">Days</div></div>
-                    </div>
-                  </div>` : ''}
-
-                <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">
-                  ${r.special && !r.tracked ? `
-                    <div class="dl-row"><span class="muted">Repeats</span><strong>Every year on ${fmtMonthDay(r.birth, 'long')}</strong></div>
-                    <div class="dl-row"><span class="muted">Counts in people stats</span><span>No (excluded)</span></div>
-                  ` : `
-                    ${r.dogAge ? `<div class="dl-row"><span class="muted">Age in dog years (${r.dogAge.lifeStage})</span><strong class="mono c-blue">${fmtDog(r.dogAge.dogYears)} dog yrs</strong></div>` : ''}
-                    <div class="dl-row"><span class="muted">${r.special ? 'Total days since' : 'Total days lived'}</span><strong class="mono">${r.age.totalDays.toLocaleString()}</strong></div>
-                    <div class="dl-row"><span class="muted">Total weeks</span><strong class="mono">${r.age.totalWeeks.toLocaleString()} wks, ${r.age.remainingWeekDays} d</strong></div>
-                    <div class="dl-row"><span class="muted">Day of week</span><strong>${r.weekday}${r.person.birthTime ? ' at ' + esc(r.person.birthTime) : ''}</strong></div>
-                    ${!r.special ? `<div class="dl-row"><span class="muted">Zodiac &amp; stone</span><span>${r.zodiac} · ${r.chinese} · ${r.birthstone}</span></div>` : ''}
-                  `}
-                </div>
-
-                ${ms.length ? `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div class="muted" style="font-size:12px;font-weight:600;margin-bottom:6px">Upcoming milestones</div>${ms.map((x) => `<div class="dl-row"><span>${esc(x.label)} <span class="muted">(${fmtDate(x.date, 'short')})</span></span><strong class="mono">${x.daysUntil === 0 ? 'Today' : `in ${x.daysUntil.toLocaleString()} d`}</strong></div>`).join('')}</div>` : ''}
-                ${r.person.notes ? `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)"><div class="muted" style="font-size:12px;font-weight:600;margin-bottom:4px">Notes</div><div style="font-size:13px">${esc(r.person.notes)}</div></div>` : ''}
-              </div>
-              <div class="sheet-foot" id="detailFoot">
-                <button class="btn" style="flex:1" id="editBtn">✏️ Edit</button>
-                <button class="btn" id="delBtn" style="color:var(--red)">🗑 Remove</button>
-              </div>
+    function openOptionsModal() {
+      const s = state.settings;
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="backdrop" data-close-modal>
+          <div class="sheet" onclick="event.stopPropagation()">
+            <div class="sheet-head">
+              <div style="font-weight:700;font-size:16px">Options &amp; Holidays</div>
+              <button class="icon-btn" data-close-modal>✕</button>
             </div>
-          </div>`;
-        bindClose();
-        document.getElementById('editBtn').onclick = () => { state.modal = { type: 'form', entryType: r.special ? 'special' : 'person', person: r.person }; render(); };
-        document.getElementById('delBtn').onclick = () => {
-          document.getElementById('detailFoot').innerHTML = `
-            <span style="font-size:12px;color:var(--red);margin-right:auto">Remove ${esc(r.person.name)}?</span>
-            <button class="btn btn-sm" id="cancelDel">Cancel</button>
-            <button class="btn btn-sm btn-danger" id="confirmDel">Remove</button>`;
-          document.getElementById('cancelDel').onclick = () => render();
-          document.getElementById('confirmDel').onclick = () => {
-            state.people = state.people.filter((p) => p.id !== r.person.id);
-            state.modal = null; persist(); render();
-          };
-        };
-      }
+            <div class="sheet-body form-grid">
+              <div class="box-title" style="margin:0">Automatic Public Holidays</div>
+              <label class="check-card">
+                <input type="checkbox" id="optVicHolidays" ${s.autoVicHolidays ? 'checked' : ''} />
+                <div>
+                  <div style="font-size:13px;font-weight:600">Victoria, Australia Public Holidays</div>
+                  <div class="muted" style="font-size:11px">Automatically calculates Good Friday, Easter, Melbourne Cup, King's Birthday, Labour Day, AFL Grand Final Eve &amp; fixed holidays every year.</div>
+                </div>
+              </label>
 
-      else if (m.type === 'form') {
-        const p = m.person;
-        const special = m.entryType === 'special';
-        const parsed = p ? parseIso(p.birthDate) : null;
-        const initDay = parsed ? parsed.day : 25;
-        const initMonth = parsed ? parsed.month : 12;
-        const initYear = p && hasYear(p) && parsed ? String(parsed.year) : '';
-        root.innerHTML = `
-          <div class="backdrop" id="backdrop">
-            <form class="sheet" id="entryForm">
-              <div class="sheet-head">
-                <div style="font-weight:700;font-size:16px">${p ? (special ? 'Edit special date' : 'Edit person') : (special ? 'Add special date' : 'Add person')}</div>
-                <button type="button" class="icon-btn" id="closeModal">✕</button>
-              </div>
-              <div class="sheet-body form-grid">
-                <div class="seg" style="width:100%">
-                  <button type="button" style="flex:1" class="${!special ? 'active' : ''}" data-switch="person">👤 Person</button>
-                  <button type="button" style="flex:1" class="${special ? 'active' : ''}" data-switch="special">✨ Special date</button>
-                </div>
-                ${special ? `
-                  <div>
-                    <label class="field-label">Quick fill</label>
-                    <div class="preset-row">${PRESETS.map((pr, i) => `<button type="button" class="preset-btn" data-preset="${i}">${esc(pr.label)}</button>`).join('')}</div>
-                  </div>
-                  <div>
-                    <label class="field-label" for="fName">Occasion / Event title</label>
-                    <input class="input" id="fName" required placeholder="e.g. Christmas, Wedding anniversary" value="${esc(p ? p.name : '')}" />
-                  </div>
-                  <div class="grid-3">
-                    <div>
-                      <label class="field-label" for="fDay">Day</label>
-                      <select class="select" id="fDay">${Array.from({length:31},(_,i)=>`<option value="${i+1}" ${initDay===i+1?'selected':''}>${i+1}</option>`).join('')}</select>
-                    </div>
-                    <div>
-                      <label class="field-label" for="fMonth">Month</label>
-                      <select class="select" id="fMonth">${MONTHS_LONG.map((nm,i)=>`<option value="${i+1}" ${initMonth===i+1?'selected':''}>${nm}</option>`).join('')}</select>
-                    </div>
-                    <div>
-                      <label class="field-label" for="fYear">Year (opt.)</label>
-                      <input class="input mono" id="fYear" inputmode="numeric" maxlength="4" placeholder="Annual" value="${esc(initYear)}" />
-                    </div>
-                  </div>
-                  <div class="muted" style="font-size:12px">Leave year blank for annual holidays. Special dates won't count in People tracked or Average age.</div>
-                ` : `
-                  <div>
-                    <label class="field-label" for="fName">Full name</label>
-                    <input class="input" id="fName" required placeholder="e.g. Hannah Brooks" value="${esc(p ? p.name : '')}" />
-                  </div>
-                  <div class="grid-2">
-                    <div>
-                      <label class="field-label" for="fDob">Birthdate</label>
-                      <input class="input mono" id="fDob" type="date" required value="${esc(p && !isSpecial(p) ? p.birthDate : '')}" />
-                    </div>
-                    <div>
-                      <label class="field-label" for="fTime">Birth time (opt.)</label>
-                      <input class="input mono" id="fTime" type="time" value="${esc(p ? (p.birthTime || '') : '')}" />
-                    </div>
-                  </div>
-                  <label class="check-card">
-                    <input type="checkbox" id="fDog" ${p && p.dogYears ? 'checked' : ''} />
-                    <div><div style="font-size:13px;font-weight:600">Dog years</div><div class="muted" style="font-size:12px">Calculate age in dog years and show it with their details</div></div>
-                  </label>
-                `}
-                <div>
-                  <label class="field-label" for="fNotes">Notes (optional)</label>
-                  <textarea class="textarea" id="fNotes" rows="2" placeholder="${special ? 'Plans, traditions, gift ideas...' : 'Gift ideas or reminders...'}">${esc(p ? (p.notes || '') : '')}</textarea>
-                </div>
-                <div id="formErr"></div>
-              </div>
-              <div class="sheet-foot">
-                <button type="button" class="btn" id="cancelForm">Cancel</button>
-                <button type="submit" class="btn btn-primary">${p ? 'Save changes' : (special ? 'Add special date' : 'Add person')}</button>
-              </div>
-            </form>
-          </div>`;
-        bindClose();
-        document.getElementById('cancelForm').onclick = () => { state.modal = null; render(); };
-        root.querySelectorAll('[data-switch]').forEach((b) => b.onclick = () => { state.modal = { ...m, entryType: b.dataset.switch }; render(); });
-        root.querySelectorAll('[data-preset]').forEach((b) => b.onclick = () => {
-          const pr = PRESETS[+b.dataset.preset];
-          document.getElementById('fName').value = pr.label;
-          document.getElementById('fDay').value = String(pr.day);
-          document.getElementById('fMonth').value = String(pr.month);
-          document.getElementById('fYear').value = '';
-        });
-        document.getElementById('entryForm').onsubmit = (e) => {
-          e.preventDefault();
-          const name = document.getElementById('fName').value.trim();
-          const notes = document.getElementById('fNotes').value.trim() || undefined;
-          let birthDate = '', birthTime, dogYears, entryType, trackYr;
-          if (special) {
-            const month = +document.getElementById('fMonth').value;
-            const rawYear = document.getElementById('fYear').value.trim();
-            if (rawYear && !/^\d{4}$/.test(rawYear)) { document.getElementById('formErr').innerHTML = '<div class="error-msg">Enter a 4-digit year or leave blank.</div>'; return; }
-            const yr = rawYear ? +rawYear : 2000;
-            const day = Math.min(+document.getElementById('fDay').value, daysInMonth(yr, month));
-            birthDate = toIso({ year: yr, month, day });
-            entryType = 'special';
-            trackYr = Boolean(rawYear);
-          } else {
-            birthDate = document.getElementById('fDob').value;
-            if (!parseIso(birthDate)) { document.getElementById('formErr').innerHTML = '<div class="error-msg">Please enter a valid birthdate.</div>'; return; }
-            birthTime = document.getElementById('fTime').value || undefined;
-            dogYears = document.getElementById('fDog').checked || undefined;
-          }
-          const saved = { id: p ? p.id : `p-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, name, birthDate, birthTime, notes, dogYears, entryType, hasYear: trackYr, createdAt: p ? p.createdAt : Date.now() };
-          state.people = p ? state.people.map((x) => x.id === p.id ? saved : x) : [saved, ...state.people];
-          state.modal = null; persist(); render();
-        };
-      }
-
-      else if (m.type === 'options') {
-        root.innerHTML = `
-          <div class="backdrop" id="backdrop">
-            <div class="sheet">
-              <div class="sheet-head"><div style="font-weight:700">Options</div><button class="icon-btn" id="closeModal">✕</button></div>
-              <div class="sheet-body form-grid">
-                <div>
-                  <label class="field-label">Appearance</label>
-                  <div class="seg" style="width:100%">
-                    <button style="flex:1" class="${state.theme === 'light' ? 'active' : ''}" id="optLight">☀️ Light</button>
-                    <button style="flex:1" class="${state.theme === 'dark' ? 'active' : ''}" id="optDark">🌙 Dark</button>
-                  </div>
-                </div>
-                <div>
-                  <label class="field-label" for="optAsOf">Calculate as of date</label>
-                  <input class="input mono" id="optAsOf" type="date" value="${esc(state.asOfIso)}" />
-                  <button class="btn btn-sm" id="optReset" style="margin-top:8px">Reset to today</button>
-                </div>
-              </div>
+              <div class="box-title" style="margin:6px 0 0">In-App Alert Timing</div>
+              <label class="check-card"><input type="checkbox" id="optDayOf" ${s.dayOfBirthday ? 'checked' : ''} /><div><div style="font-size:13px;font-weight:600">On the day</div></div></label>
+              <label class="check-card"><input type="checkbox" id="optThreeDays" ${s.threeDaysBefore ? 'checked' : ''} /><div><div style="font-size:13px;font-weight:600">3 days before</div></div></label>
+              <label class="check-card"><input type="checkbox" id="optOneWeek" ${s.oneWeekBefore ? 'checked' : ''} /><div><div style="font-size:13px;font-weight:600">1 week before</div></div></label>
+              <label class="check-card"><input type="checkbox" id="optOneMonth" ${s.oneMonthBefore ? 'checked' : ''} /><div><div style="font-size:13px;font-weight:600">1 month before</div></div></label>
             </div>
-          </div>`;
-        bindClose();
-        document.getElementById('optLight').onclick = () => { state.theme = 'light'; persist(); render(); };
-        document.getElementById('optDark').onclick = () => { state.theme = 'dark'; persist(); render(); };
-        document.getElementById('optAsOf').onchange = (e) => { if (e.target.value) { state.asOfIso = e.target.value; render(); } };
-        document.getElementById('optReset').onclick = () => { state.asOfIso = toIso(todayDate()); render(); };
-      }
-
-      else if (m.type === 'backup') {
-        const exportArr = [...state.people, { __daycountMeta: true, app: 'Daycount', version: 2, reminderSettings: state.settings, dismissedReminders: state.dismissed, theme: state.theme }];
-        const jsonStr = JSON.stringify(exportArr, null, 2);
-        root.innerHTML = `
-          <div class="backdrop" id="backdrop">
-            <div class="sheet">
-              <div class="sheet-head"><div style="font-weight:700">Export / Import Backup</div><button class="icon-btn" id="closeModal">✕</button></div>
-              <div class="sheet-body form-grid">
-                <div>
-                  <div style="font-size:13px;font-weight:700;margin-bottom:6px">Export (${state.people.length} saved)</div>
-                  <div style="display:flex;gap:8px;flex-wrap:wrap">
-                    <button class="btn btn-primary" id="dlJson">⬇ Download JSON</button>
-                    <button class="btn" id="copyJson">📋 Copy JSON</button>
-                  </div>
-                </div>
-                <div style="border-top:1px solid var(--border);padding-top:12px">
-                  <div style="font-size:13px;font-weight:700;margin-bottom:6px">Import JSON or CSV</div>
-                  <input type="file" id="importFile" accept=".json,.csv,.txt" style="margin-bottom:8px;font-size:13px" />
-                  <textarea class="textarea mono" id="importText" rows="4" placeholder='Paste Daycount backup JSON or CSV ("Name,1994-06-18")...'></textarea>
-                  <div id="impErr" style="margin-top:6px"></div>
-                  <div style="display:flex;gap:8px;margin-top:8px">
-                    <button class="btn btn-primary" id="impMerge">Merge</button>
-                    <button class="btn" id="impReplace">Replace all</button>
-                  </div>
-                </div>
-              </div>
+            <div class="sheet-foot">
+              <button class="btn" id="resetDismissedBtn" style="margin-right:auto">Restore Dismissed</button>
+              <button class="btn btn-primary" id="saveOptionsBtn">Done</button>
             </div>
-          </div>`;
-        bindClose();
-        document.getElementById('dlJson').onclick = () => {
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(new Blob([jsonStr], { type: 'application/json' }));
-          a.download = `daycount-backup-${toIso(todayDate())}.json`;
-          a.click();
-          showToast('Backup downloaded', `Saved ${state.people.length} entries.`);
+          </div>
+        </div>
+      `;
+
+      document.getElementById('resetDismissedBtn').onclick = () => {
+        state.dismissed = {};
+        saveJson(K_DISMISSED, state.dismissed);
+        render();
+        showToast('Dismissed alerts restored');
+      };
+
+      document.getElementById('saveOptionsBtn').onclick = () => {
+        state.settings = {
+          autoVicHolidays: document.getElementById('optVicHolidays').checked,
+          dayOfBirthday: document.getElementById('optDayOf').checked,
+          threeDaysBefore: document.getElementById('optThreeDays').checked,
+          oneWeekBefore: document.getElementById('optOneWeek').checked,
+          oneMonthBefore: document.getElementById('optOneMonth').checked
         };
-        document.getElementById('copyJson').onclick = async () => {
-          try { await navigator.clipboard.writeText(jsonStr); showToast('Copied', 'Backup JSON copied to clipboard.'); }
-          catch { showToast('Copy failed', 'Use Download JSON instead.'); }
-        };
-        document.getElementById('importFile').onchange = async (e) => {
-          const f = e.target.files[0]; if (f) document.getElementById('importText').value = await f.text();
-        };
-        const runImport = (replace) => {
-          const raw = document.getElementById('importText').value.trim();
-          if (!raw) return;
-          let items = [], meta = null;
-          try {
-            const parsed = JSON.parse(raw);
-            const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.people) ? parsed.people : null);
-            if (!arr) throw new Error();
-            for (const x of arr) {
-              if (x && x.__daycountMeta) { meta = x; continue; }
-              if (x && typeof x.name === 'string' && parseIso(x.birthDate)) {
-                const sp = x.entryType === 'special';
-                items.push({ id: x.id || `p-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, name: x.name.trim(), birthDate: x.birthDate, birthTime: !sp ? x.birthTime : undefined, notes: x.notes, dogYears: !sp && x.dogYears ? true : undefined, entryType: sp ? 'special' : undefined, hasYear: sp ? x.hasYear === true : undefined, createdAt: x.createdAt || Date.now() });
-              }
-            }
-          } catch {
-            // Try simple CSV: Name,YYYY-MM-DD
-            raw.split(/\r?\n/).forEach((line) => {
-              const parts = line.split(',').map((s) => s.trim().replace(/^"|"$/g, ''));
-              if (parts.length >= 2 && parts[0] && parseIso(parts[1])) {
-                items.push({ id: `p-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, name: parts[0], birthDate: parts[1], createdAt: Date.now() });
-              }
-            });
-          }
-          if (!items.length) { document.getElementById('impErr').innerHTML = '<div class="error-msg">Could not find valid entries in JSON or CSV.</div>'; return; }
-          if (replace) state.people = items;
-          else {
-            const existing = new Set(state.people.map((x) => `${x.name.toLowerCase()}|${x.birthDate}`));
-            items.forEach((it) => { if (!existing.has(`${it.name.toLowerCase()}|${it.birthDate}`)) state.people.unshift(it); });
-          }
-          if (meta && meta.reminderSettings) state.settings = { ...state.settings, ...meta.reminderSettings };
-          if (meta && (meta.theme === 'dark' || meta.theme === 'light')) state.theme = meta.theme;
-          state.modal = null; persist(); showToast('Import complete', `Loaded ${items.length} entries.`); render();
-        };
-        document.getElementById('impMerge').onclick = () => runImport(false);
-        document.getElementById('impReplace').onclick = () => runImport(true);
-      }
+        saveJson(K_SETTINGS, state.settings);
+        closeModal();
+        render();
+        showToast('Preferences saved');
+      };
     }
 
-    function bindClose() {
-      const close = () => { state.modal = null; render(); };
-      document.getElementById('closeModal').onclick = close;
-      document.getElementById('backdrop').onclick = (e) => { if (e.target.id === 'backdrop') close(); };
+    function openBackupModal() {
+      const jsonStr = JSON.stringify({ people: state.people, settings: state.settings }, null, 2);
+      document.getElementById('modalRoot').innerHTML = `
+        <div class="backdrop" data-close-modal>
+          <div class="sheet" onclick="event.stopPropagation()">
+            <div class="sheet-head">
+              <div style="font-weight:700;font-size:16px">Backup &amp; Restore</div>
+              <button class="icon-btn" data-close-modal>✕</button>
+            </div>
+            <div class="sheet-body form-grid">
+              <div>
+                <label class="field-label">Export / Paste JSON Data</label>
+                <textarea class="textarea mono" id="backupText" rows="8" style="font-size:12px">${esc(jsonStr)}</textarea>
+              </div>
+              <div id="backupErr" class="error-msg hidden"></div>
+            </div>
+            <div class="sheet-foot">
+              <button class="btn" id="copyBackupBtn" style="margin-right:auto">Copy JSON</button>
+              <button class="btn btn-primary" id="importBackupBtn">Import JSON</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('copyBackupBtn').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById('backupText').value);
+          showToast('Copied to clipboard');
+        } catch {
+          showToast('Select all and copy manually');
+        }
+      };
+
+      document.getElementById('importBackupBtn').onclick = () => {
+        try {
+          const parsed = JSON.parse(document.getElementById('backupText').value);
+          if (!Array.isArray(parsed.people)) throw new Error('Invalid backup format: missing people array.');
+          state.people = parsed.people;
+          if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+          saveJson(K_PEOPLE, state.people);
+          saveJson(K_SETTINGS, state.settings);
+          closeModal();
+          render();
+          showToast(`Imported ${state.people.length} entries`);
+        } catch (err) {
+          const el = document.getElementById('backupErr');
+          el.textContent = err.message;
+          el.classList.remove('hidden');
+        }
+      };
     }
 
-    /* ========= Global Listeners ========= */
-    document.getElementById('themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; persist(); render(); };
-    document.getElementById('optionsBtn').onclick = () => { state.modal = { type: 'options' }; render(); };
-    document.getElementById('backupBtn').onclick = () => { state.modal = { type: 'backup' }; render(); };
-    document.getElementById('fabBtn').onclick = () => { state.modal = { type: 'form', entryType: state.filter === 'special' ? 'special' : 'person', person: null }; render(); };
-    document.querySelectorAll('#bottomNav button').forEach((b) => b.onclick = () => { state.view = b.dataset.view; render(); });
+    /* ========= Toast & Events ========= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const root = document.getElementById('toastRoot');
+      root.innerHTML = `<div class="toast"><span>${esc(msg)}</span><button class="btn btn-sm" onclick="this.parentElement.remove()">OK</button></div>`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { root.innerHTML = ''; }, 3200);
+    }
 
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-view], [data-filter], [data-upcoming-range], [data-milestone-range], [data-open-person], [data-dismiss], [data-close-modal], [data-action]');
+      if (!target) return;
+
+      if (target.dataset.view) { state.view = target.dataset.view; render(); }
+      else if (target.dataset.filter) { state.dirFilter = target.dataset.filter; render(); }
+      else if (target.dataset.upcomingRange) { state.upcomingRange = +target.dataset.upcomingRange; render(); }
+      else if (target.dataset.milestoneRange) { state.milestoneRange = +target.dataset.milestoneRange; render(); }
+      else if (target.dataset.openPerson) { openDetailModal(target.dataset.openPerson); }
+      else if (target.dataset.dismiss) {
+        state.dismissed[target.dataset.dismiss] = true;
+        saveJson(K_DISMISSED, state.dismissed);
+        render();
+      }
+      else if (target.hasAttribute('data-close-modal')) { closeModal(); }
+      else if (target.dataset.action === 'toggle-banner') { state.bannerOpen = !state.bannerOpen; render(); }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.id === 'searchInput') {
+        state.search = e.target.value;
+        const pos = e.target.selectionStart;
+        render();
+        const inp = document.getElementById('searchInput');
+        if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+      } else if (e.target.id === 'calcDateInput') {
+        state.calcDate = e.target.value;
+        render();
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      if (e.target.id === 'sortSelect') { state.sort = e.target.value; render(); }
+      else if (e.target.id === 'calcPersonSelect') { state.calcTarget = e.target.value; render(); }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.id === 'openOptionsInline') openOptionsModal();
+    });
+
+    document.getElementById('themeBtn').onclick = () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem(K_THEME, state.theme);
+      applyTheme();
+    };
+    document.getElementById('fabBtn').onclick = () => openFormModal();
+    document.getElementById('optionsBtn').onclick = () => openOptionsModal();
+    document.getElementById('backupBtn').onclick = () => openBackupModal();
+
+    applyTheme();
     render();
   </script>
 </body>
