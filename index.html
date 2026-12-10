@@ -3,29 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="theme-color" content="#000000" />
   <title>Daycount — Age &amp; Birthday Tracker</title>
   <style>
     :root {
-      --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9; --border: #e2e8f0;
-      --text: #0f172a; --muted: #64748b; --muted-2: #94a3b8;
-      --blue: #1d4ed8; --blue-hover: #1e40af; --blue-soft: #eff6ff; --blue-text: #1d4ed8;
-      --amber: #b45309; --amber-soft: #fef3c7; --amber-border: #fde68a;
-      --green: #047857; --green-soft: #ecfdf5; --red: #dc2626; --red-soft: #fef2f2;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+      --bg: #f4f4f5;
+      --surface: #ffffff;
+      --surface-2: #f4f4f5;
+      --surface-3: #e4e4e7;
+      --border: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text: #09090b;
+      --muted: #71717a;
+      --muted-2: #a1a1aa;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: rgba(234, 88, 12, 0.10);
+      --accent-border: rgba(234, 88, 12, 0.28);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.12);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.12);
+      --dock-bg: rgba(255, 255, 255, 0.86);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
     }
+
     html.dark {
-      --bg: #020617; --surface: #0f172a; --surface-2: #1e293b; --border: #1e293b;
-      --text: #f1f5f9; --muted: #94a3b8; --muted-2: #64748b;
-      --blue: #2563eb; --blue-hover: #3b82f6; --blue-soft: rgba(30, 58, 138, 0.35); --blue-text: #60a5fa;
-      --amber: #fbbf24; --amber-soft: rgba(120, 53, 15, 0.35); --amber-border: rgba(180, 83, 9, 0.5);
-      --green: #34d399; --green-soft: rgba(6, 78, 59, 0.35); --red: #f87171; --red-soft: rgba(127, 29, 29, 0.35);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      --bg: #000000;
+      --surface: #0d0d0f;
+      --surface-2: #161619;
+      --surface-3: #202024;
+      --border: #222226;
+      --border-strong: #323238;
+      --text: #fafafa;
+      --muted: #8e8e93;
+      --muted-2: #52525b;
+      --accent: #f97316;
+      --accent-hover: #fb923c;
+      --accent-soft: rgba(249, 115, 22, 0.14);
+      --accent-border: rgba(249, 115, 22, 0.32);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --dock-bg: rgba(18, 18, 20, 0.86);
+      --shadow: 0 20px 44px rgba(0, 0, 0, 0.85);
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100dvh; line-height: 1.4; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
     button, input, select, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; border: none; background: none; }
     .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
@@ -35,117 +71,171 @@
     /* Line Icons */
     .ico {
       width: 18px; height: 18px; display: inline-block; vertical-align: middle;
-      fill: none; stroke: currentColor; stroke-width: 2;
+      fill: none; stroke: currentColor; stroke-width: 1.85;
       stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
     }
     .ico-sm { width: 15px; height: 15px; }
     .ico-lg { width: 20px; height: 20px; }
 
-    /* Layout */
+    /* Header */
     .topbar {
-      position: sticky; top: 0; z-index: 20; height: 56px; display: flex; align-items: center;
-      justify-content: space-between; gap: 10px; padding: 0 16px;
-      background: var(--surface); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20; height: 56px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 0 16px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
     }
-    .brand { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
-    .top-actions { display: flex; align-items: center; gap: 6px; }
-    .main { max-width: 980px; margin: 0 auto; padding: 16px 16px 124px; }
+    .brand-wrap { display: flex; align-items: center; gap: 9px; }
+    .brand-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
+    .top-actions { display: flex; align-items: center; gap: 4px; }
+
+    .main { max-width: 760px; margin: 0 auto; padding: 16px 16px 116px; }
 
     /* Buttons & Inputs */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      height: 40px; padding: 0 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      height: 38px; padding: 0 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      white-space: nowrap; transition: transform .1s, background .15s;
+      white-space: nowrap; transition: transform .1s, border-color .15s, background .15s;
     }
-    .btn:active { transform: scale(.98); }
-    .btn-sm { height: 34px; padding: 0 11px; font-size: 12px; border-radius: 9px; }
-    .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .btn-primary:hover { background: var(--blue-hover); }
-    .btn-amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
-    .btn-danger { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn:active { transform: scale(.97); }
+    .btn:hover { border-color: var(--border-strong); }
+    .btn-sm { height: 32px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .btn-danger { background: var(--red-soft); border-color: transparent; color: var(--red); }
     .icon-btn {
-      width: 38px; height: 38px; border-radius: 50%; display: inline-flex;
+      width: 36px; height: 36px; border-radius: 10px; display: inline-flex;
       align-items: center; justify-content: center; color: var(--muted);
     }
     .icon-btn:hover { background: var(--surface-2); color: var(--text); }
+
     .input, .select, .textarea {
       width: 100%; border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      border-radius: 10px; padding: 10px 12px; font-size: 15px; outline: none;
+      border-radius: 10px; padding: 10px 12px; font-size: 14px; outline: none;
+      transition: border-color .15s;
     }
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--blue); }
-    label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    label.field-label {
+      display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin-bottom: 6px;
+    }
 
-    /* Summary Grid */
-    .summary-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); background: var(--surface);
-      border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 14px;
+    /* Hero Spotlight + Ticker */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
     }
-    @media (min-width: 640px) { .summary-grid { grid-template-columns: repeat(4, 1fr); } }
-    .summary-cell { padding: 14px 16px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); min-width: 0; }
-    .summary-cell:nth-child(2n) { border-right: none; }
-    @media (min-width: 640px) {
-      .summary-cell { border-bottom: none; border-right: 1px solid var(--border); }
-      .summary-cell:nth-child(2n) { border-right: 1px solid var(--border); }
-      .summary-cell:last-child { border-right: none; }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .hero-kicker {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent);
     }
-    .summary-label { font-size: 12px; color: var(--muted); }
-    .summary-val { font-size: 22px; font-weight: 700; margin-top: 4px; }
-    .summary-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .hero-name {
+      font-size: 24px; font-weight: 800; letter-spacing: -0.03em; margin-top: 3px;
+    }
+    .hero-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .hero-pill {
+      padding: 6px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+    .hero-pill.today { background: var(--green-soft); color: var(--green); border-color: transparent; }
+    .hero-bar {
+      height: 4px; background: var(--surface-2); border-radius: 99px;
+      overflow: hidden; margin-top: 14px;
+    }
+    .hero-bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+
+    .ticker {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      margin-top: 14px; padding-top: 12px; gap: 8px;
+    }
+    .ticker-item { min-width: 0; }
+    .ticker-val { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .ticker-lbl { font-size: 11px; color: var(--muted); margin-top: 1px; }
 
     /* Banner */
     .banner {
-      background: var(--amber-soft); border: 1px solid var(--amber-border);
-      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
     }
-    .banner-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .banner-title { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--amber); }
+    .banner-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .banner-title { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
     .banner-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 8px 0; border-top: 1px solid var(--amber-border); margin-top: 8px; font-size: 13px;
+      padding: 8px 0; border-top: 1px solid var(--border); margin-top: 8px; font-size: 13px;
     }
 
-    /* Controls & Tabs */
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    /* Segmented Filter & Search */
+    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
     .seg {
-      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      display: flex; background: var(--surface); border: 1px solid var(--border);
       border-radius: 11px; padding: 3px; gap: 2px;
     }
-    .seg button { padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
-    .seg button.active { background: var(--text); color: var(--surface); }
-    .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-    .search-row .input { flex: 1; min-width: 190px; }
-    .search-row .select { width: auto; min-width: 175px; }
+    .seg button {
+      flex: 1; padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      color: var(--muted); transition: background .15s, color .15s;
+    }
+    .seg button.active { background: var(--surface-3); color: var(--text); }
+    .search-row { display: flex; gap: 8px; }
+    .search-row .input { flex: 1; }
+    .search-row .select { width: 152px; flex-shrink: 0; }
 
-    /* Cards & Tiles */
-    .card-list { display: flex; flex-direction: column; gap: 10px; }
+    /* Ledger Cards */
+    .card-list { display: flex; flex-direction: column; gap: 8px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; text-align: left; width: 100%; display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      text-align: left;
+      width: 100%;
+      display: block;
+      transition: border-color .15s, background .15s;
     }
-    .card:hover { border-color: var(--blue); }
-    .card-top { display: flex; align-items: center; gap: 12px; }
-    .tile {
-      width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0;
+    .card:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .card-row { display: flex; align-items: center; gap: 12px; }
+    .age-badge {
+      width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      background: var(--surface-2); font-family: var(--mono); font-size: 16px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 15px; font-weight: 800; color: var(--text);
     }
-    .tile.special { background: var(--amber-soft); color: var(--amber); }
-    .card-metrics {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+    .age-badge.special { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
     }
-    .metric-label { font-size: 11px; color: var(--muted); }
-    .metric-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
-    .metric-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .c-green { color: var(--green); } .c-amber { color: var(--amber); } .c-blue { color: var(--blue-text); }
+    .c-green { color: var(--green); } .c-accent { color: var(--accent); }
 
-    /* Section Boxes */
+    /* Section Boxes & Rows */
     .box {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
       padding: 16px; margin-bottom: 14px;
     }
-    .box-title { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; margin: 0 0 10px; }
+    .box-title {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin: 0 0 12px;
+    }
     .row-item {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 11px 0; border-top: 1px solid var(--border); width: 100%; text-align: left;
@@ -153,41 +243,66 @@
     .row-item:first-of-type { border-top: none; padding-top: 2px; }
     .row-item:last-of-type { padding-bottom: 2px; }
 
-    /* Bottom Nav & FAB */
-    .fab {
-      position: fixed; right: 16px; bottom: 76px; z-index: 25; height: 50px; padding: 0 18px;
-      border-radius: 16px; background: var(--blue); color: #fff; font-weight: 700; font-size: 14px;
-      display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--shadow);
-    }
-    .bottom-nav {
+    /* Floating Pill Dock */
+    .dock-wrap {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
-      background: var(--surface); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); height: 62px; padding-bottom: env(safe-area-inset-bottom);
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--bg) 65%, transparent);
+      pointer-events: none;
     }
-    .bottom-nav button {
+    .dock {
+      max-width: 520px; margin: 0 auto;
+      background: var(--dock-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 5px;
+      display: flex; align-items: center; gap: 2px;
+      box-shadow: var(--shadow);
+      pointer-events: auto;
+    }
+    .dock button.nav-tab {
+      flex: 1; height: 46px; border-radius: 14px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; font-size: 11px; font-weight: 600; color: var(--muted); position: relative;
+      gap: 3px; font-size: 10px; font-weight: 700; color: var(--muted); position: relative;
+      transition: background .15s, color .15s;
     }
-    .bottom-nav button.active { color: var(--blue-text); }
-    .nav-ico { display: flex; align-items: center; justify-content: center; height: 20px; }
+    .dock button.nav-tab.active {
+      background: var(--surface-3);
+      color: var(--text);
+    }
+    .dock button.nav-add {
+      width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      margin-left: 3px;
+      transition: transform .1s, background .15s;
+    }
+    .dock button.nav-add:active { transform: scale(.95); }
     .nav-badge {
-      position: absolute; top: 6px; right: 20%; font-size: 10px; font-weight: 800; color: var(--amber);
+      position: absolute; top: 5px; right: 18%;
+      min-width: 14px; height: 14px; padding: 0 3px; border-radius: 99px;
+      background: var(--accent); color: #fff;
+      font-size: 9px; font-weight: 800; display: flex; align-items: center; justify-content: center;
     }
 
     /* Modals & Sheets */
     .backdrop {
-      position: fixed; inset: 0; z-index: 40; background: rgba(2, 6, 23, 0.58);
+      position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.72);
       display: flex; align-items: flex-end; justify-content: center;
     }
     @media (min-width: 640px) { .backdrop { align-items: center; padding: 16px; } }
     .sheet {
-      background: var(--surface); width: 100%; max-width: 520px; max-height: 90dvh;
-      border-radius: 22px 22px 0 0; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border);
+      width: 100%; max-width: 500px; max-height: 90dvh;
+      border-radius: 22px 22px 0 0; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: var(--shadow);
     }
     @media (min-width: 640px) { .sheet { border-radius: 18px; } }
     .sheet-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      padding: 15px 18px; border-bottom: 1px solid var(--border);
     }
     .sheet-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
     .sheet-foot {
@@ -205,18 +320,19 @@
       display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px;
       border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); cursor: pointer;
     }
-    .check-card input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); }
+    .check-card input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--accent); }
     .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .preset-btn {
       padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
     }
-    .preset-btn:hover { border-color: var(--amber); color: var(--amber); }
-    .dl-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px; }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .dl-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 13px; border-bottom: 1px solid var(--border); }
+    .dl-row:last-child { border-bottom: none; }
     .toast {
-      position: fixed; left: 16px; right: 16px; bottom: 82px; z-index: 60; max-width: 420px; margin: 0 auto;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 14px; box-shadow: var(--shadow); display: flex; justify-content: space-between; gap: 10px;
+      position: fixed; left: 16px; right: 16px; bottom: 84px; z-index: 60; max-width: 400px; margin: 0 auto;
+      background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 11px 14px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px;
     }
     .hidden { display: none !important; }
     .error-msg { color: var(--red); background: var(--red-soft); padding: 9px 11px; border-radius: 10px; font-size: 12px; }
@@ -224,7 +340,10 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand" id="pageTitle">Daycount</div>
+    <div class="brand-wrap">
+      <span class="brand-dot"></span>
+      <div class="brand" id="pageTitle">Daycount</div>
+    </div>
     <div class="top-actions">
       <button class="btn btn-sm" id="backupBtn" title="Export / Import">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
@@ -239,34 +358,34 @@
 
   <main class="main" id="app"></main>
 
-  <button class="fab" id="fabBtn">
-    <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-    <span>Add</span>
-  </button>
-
-  <nav class="bottom-nav" id="bottomNav">
-    <button data-view="everyone">
-      <span class="nav-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-      <span>Directory</span>
-    </button>
-    <button data-view="upcoming">
-      <span class="nav-ico"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-      <span>Upcoming</span>
-    </button>
-    <button data-view="reminders">
-      <span class="nav-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
-      <span>Alerts</span>
-      <span class="nav-badge hidden" id="navAlertBadge"></span>
-    </button>
-    <button data-view="milestones">
-      <span class="nav-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>
-      <span>Milestones</span>
-    </button>
-    <button data-view="calculator">
-      <span class="nav-ico"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="8" y2="18.01"/><line x1="12" y1="18" x2="12" y2="18.01"/><line x1="16" y1="18" x2="16" y2="18.01"/></svg></span>
-      <span>Check</span>
-    </button>
-  </nav>
+  <div class="dock-wrap">
+    <nav class="dock" id="bottomNav">
+      <button class="nav-tab" data-view="everyone">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Directory</span>
+      </button>
+      <button class="nav-tab" data-view="upcoming">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Upcoming</span>
+      </button>
+      <button class="nav-tab" data-view="reminders">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>Alerts</span>
+        <span class="nav-badge hidden" id="navAlertBadge"></span>
+      </button>
+      <button class="nav-tab" data-view="milestones">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        <span>Milestones</span>
+      </button>
+      <button class="nav-tab" data-view="calculator">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="8" y2="18.01"/><line x1="12" y1="18" x2="12" y2="18.01"/><line x1="16" y1="18" x2="16" y2="18.01"/></svg>
+        <span>Check</span>
+      </button>
+      <button class="nav-add" id="fabBtn" aria-label="Add Entry">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </nav>
+  </div>
 
   <div id="modalRoot"></div>
   <div id="toastRoot"></div>
@@ -277,10 +396,10 @@
       moon: '<svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
       sun: '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
       bellSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
-      star: '<svg class="ico ico-lg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
-      paw: '<svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>',
+      star: '<svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      paw: '<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>',
       pawSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>',
-      hourglass: '<svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>',
+      hourglass: '<svg class="ico" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>',
       close: '<svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
       gearSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.42 1.15.14.03.28.04.42.04H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
     };
@@ -555,7 +674,7 @@
       people: loadJson(K_PEOPLE, []).map(normalizePerson),
       settings: { ...DEFAULT_SETTINGS, ...loadJson(K_SETTINGS, {}) },
       dismissed: loadJson(K_DISMISSED, {}),
-      theme: localStorage.getItem(K_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+      theme: localStorage.getItem(K_THEME) || 'dark',
       view: 'everyone',
       dirFilter: 'all',
       search: '',
@@ -569,6 +688,7 @@
 
     function applyTheme() {
       document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', state.theme === 'dark' ? '#000000' : '#f4f4f5');
       document.getElementById('themeBtn').innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
     }
 
@@ -603,7 +723,7 @@
         const next = calcNext(p, asOf);
         const occKey = `${p.id}:${next.iso}`;
         const triggers = [
-          { enabled: state.settings.dayOfBirthday, days: 0, label: 'Today!' },
+          { enabled: state.settings.dayOfBirthday, days: 0, label: 'Today' },
           { enabled: state.settings.threeDaysBefore, days: 3, label: 'In 3 days' },
           { enabled: state.settings.oneWeekBefore, days: 7, label: 'In 1 week' },
           { enabled: state.settings.oneMonthBefore, days: diffDays(asOf, addMonthsClamped(next.date, -1)) === 0 ? next.daysUntil : -1, label: 'In 1 month' }
@@ -662,12 +782,12 @@
     }
 
     function formatCountdown(next) {
-      if (next.isToday) return 'Today!';
+      if (next.isToday) return 'Today';
       if (next.daysUntil === 1) return 'Tomorrow';
-      return `In ${next.daysUntil} days`;
+      return `${next.daysUntil}d`;
     }
 
-    function tileContent(p, asOf) {
+    function badgeContent(p, asOf) {
       if (isSpecial(p)) return ICONS.star;
       if (p.entryType === 'pet') return ICONS.paw;
       const birth = getBirthParts(p);
@@ -682,7 +802,7 @@
       const entries = allEntries(asOf);
       const reminders = computeReminders(asOf);
 
-      document.querySelectorAll('#bottomNav button').forEach(btn => {
+      document.querySelectorAll('#bottomNav button.nav-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.view === state.view);
       });
       const badge = document.getElementById('navAlertBadge');
@@ -737,40 +857,55 @@
         return a.next.daysUntil - b.next.daysUntil || a.p.name.localeCompare(b.p.name);
       });
 
+      const heroSub = nextUp
+        ? `${nextUp.next.weekday}, ${fmtDate(nextUp.next.date)}${hasYear(nextUp.p) && nextUp.next.turningAge > 0 ? ` · ${isSpecial(nextUp.p) ? ordinal(nextUp.next.turningAge) + ' yr' : 'Turns ' + nextUp.next.turningAge}` : ''}`
+        : 'Tap + in the dock to add your first entry';
+
       return `
-        <div class="summary-grid">
-          <div class="summary-cell">
-            <div class="summary-label">Next Up</div>
-            <div class="summary-val truncate">${nextUp ? esc(nextUp.p.name) : '—'}</div>
-            <div class="summary-sub">${nextUp ? `${formatCountdown(nextUp.next)} (${fmtMonthDay(nextUp.next.date)})` : 'No entries yet'}</div>
+        <div class="hero" ${nextUp ? `data-open-person="${esc(nextUp.p.id)}" style="cursor:pointer"` : ''}>
+          <div class="hero-top">
+            <div style="min-width:0">
+              <div class="hero-kicker">Next Up</div>
+              <div class="hero-name truncate">${nextUp ? esc(nextUp.p.name) : 'No entries yet'}</div>
+              <div class="hero-meta truncate">${heroSub}</div>
+            </div>
+            ${nextUp ? `
+              <div class="hero-pill mono ${nextUp.next.isToday ? 'today' : ''}">
+                ${nextUp.next.isToday ? 'TODAY' : (nextUp.next.daysUntil === 1 ? 'TOMORROW' : `IN ${nextUp.next.daysUntil}D`)}
+              </div>
+            ` : ''}
           </div>
-          <div class="summary-cell">
-            <div class="summary-label">Next 30 Days</div>
-            <div class="summary-val mono">${in30}</div>
-            <div class="summary-sub">Upcoming</div>
-          </div>
-          <div class="summary-cell">
-            <div class="summary-label">People &amp; Pets</div>
-            <div class="summary-val mono">${peopleCount + petCount}</div>
-            <div class="summary-sub">${peopleCount} people · ${petCount} pets</div>
-          </div>
-          <div class="summary-cell">
-            <div class="summary-label">Special Dates</div>
-            <div class="summary-val mono">${specialCount}</div>
-            <div class="summary-sub">${state.settings.includeVicHolidays ? 'Incl. VIC holidays' : 'Custom dates'}</div>
+          ${nextUp ? `
+            <div class="hero-bar">
+              <div class="hero-bar-fill" style="width:${nextUp.next.progress.toFixed(1)}%"></div>
+            </div>
+          ` : ''}
+          <div class="ticker">
+            <div class="ticker-item">
+              <div class="ticker-val mono">${in30}</div>
+              <div class="ticker-lbl">Next 30 days</div>
+            </div>
+            <div class="ticker-item">
+              <div class="ticker-val mono">${peopleCount + petCount}</div>
+              <div class="ticker-lbl">${peopleCount} people · ${petCount} pets</div>
+            </div>
+            <div class="ticker-item">
+              <div class="ticker-val mono">${specialCount}</div>
+              <div class="ticker-lbl">${state.settings.includeVicHolidays ? 'Special + VIC' : 'Special dates'}</div>
+            </div>
           </div>
         </div>
 
         ${reminders.length > 0 ? `
           <div class="banner">
             <div class="banner-head">
-              <div class="banner-title">${ICONS.bellSm} <span>${reminders.length} Active Alert${reminders.length > 1 ? 's' : ''}</span></div>
-              <button class="btn btn-sm btn-amber" data-action="toggle-banner">${state.bannerOpen ? 'Hide' : 'Show'}</button>
+              <div class="banner-title">${ICONS.bellSm} <span>${reminders.length} Alert${reminders.length > 1 ? 's' : ''}</span></div>
+              <button class="btn btn-sm btn-accent" data-action="toggle-banner">${state.bannerOpen ? 'Hide' : 'Show'}</button>
             </div>
             ${state.bannerOpen ? reminders.slice(0, 4).map(r => `
               <div class="banner-item">
                 <div>
-                  <strong>${esc(r.person.name)}</strong> · <span class="c-amber">${esc(r.label)}</span>
+                  <strong>${esc(r.person.name)}</strong> · <span class="c-accent">${esc(r.label)}</span>
                   <div class="muted" style="font-size:12px">${r.next.weekday}, ${fmtDate(r.next.date)}</div>
                 </div>
                 <button class="btn btn-sm" data-dismiss="${esc(r.rid)}">Dismiss</button>
@@ -779,29 +914,28 @@
           </div>
         ` : ''}
 
-        <div class="controls">
+        <div class="toolbar">
           <div class="seg">
             <button class="${state.dirFilter === 'all' ? 'active' : ''}" data-filter="all">All (${entries.length})</button>
             <button class="${state.dirFilter === 'people' ? 'active' : ''}" data-filter="people">People</button>
             <button class="${state.dirFilter === 'pets' ? 'active' : ''}" data-filter="pets">Pets</button>
             <button class="${state.dirFilter === 'special' ? 'active' : ''}" data-filter="special">Special</button>
           </div>
-        </div>
-
-        <div class="search-row">
-          <input class="input" id="searchInput" type="search" placeholder="Search name or notes..." value="${esc(state.search)}" />
-          <select class="select" id="sortSelect">
-            <option value="next" ${state.sort === 'next' ? 'selected' : ''}>Sort: Soonest</option>
-            <option value="name" ${state.sort === 'name' ? 'selected' : ''}>Sort: Name A–Z</option>
-            <option value="age-desc" ${state.sort === 'age-desc' ? 'selected' : ''}>Sort: Oldest first</option>
-            <option value="age-asc" ${state.sort === 'age-asc' ? 'selected' : ''}>Sort: Youngest first</option>
-          </select>
+          <div class="search-row">
+            <input class="input" id="searchInput" type="search" placeholder="Search..." value="${esc(state.search)}" />
+            <select class="select" id="sortSelect">
+              <option value="next" ${state.sort === 'next' ? 'selected' : ''}>Soonest</option>
+              <option value="name" ${state.sort === 'name' ? 'selected' : ''}>Name A–Z</option>
+              <option value="age-desc" ${state.sort === 'age-desc' ? 'selected' : ''}>Oldest</option>
+              <option value="age-asc" ${state.sort === 'age-asc' ? 'selected' : ''}>Youngest</option>
+            </select>
+          </div>
         </div>
 
         ${filtered.length === 0 ? `
           <div class="box" style="text-align:center;padding:36px 16px;color:var(--muted)">
             <div><strong>No matching entries</strong></div>
-            <div style="font-size:13px;margin-top:4px">Tap <strong>+ Add</strong> below to add a birthday or special date.</div>
+            <div style="font-size:13px;margin-top:4px">Tap <strong>+</strong> in the bottom dock to add one.</div>
           </div>
         ` : `
           <div class="card-list">
@@ -813,45 +947,39 @@
 
     function renderPersonCard(p, next, asOf) {
       const birth = getBirthParts(p);
-      const rightLabel = isSpecial(p)
-        ? (hasYear(p) && next.turningAge > 0 ? `${ordinal(next.turningAge)} anniversary` : next.weekday)
-        : (hasYear(p) ? `Turning ${next.turningAge}` : next.weekday);
+      const turnLabel = isSpecial(p)
+        ? (hasYear(p) && next.turningAge > 0 ? `${ordinal(next.turningAge)} yr` : next.weekday)
+        : (hasYear(p) ? `Turns ${next.turningAge}` : next.weekday);
 
-      let subtitle = '';
+      let originText = '';
       if (isMoveable(p)) {
-        subtitle = `${next.weekday}, ${fmtDate(next.date)}`;
+        originText = formatAgeSummary(p, asOf);
       } else if (birth) {
-        subtitle = hasYear(p) ? `Born ${fmtDate(birth)}` : fmtMonthDay(birth, 'long');
+        originText = hasYear(p)
+          ? `Born ${fmtDate(birth)} · ${formatAgeSummary(p, asOf)}`
+          : fmtMonthDay(birth, 'long');
       }
 
       return `
         <button class="card" data-open-person="${esc(p.id)}">
-          <div class="card-top">
-            <div class="tile ${isSpecial(p) ? 'special' : ''}">${tileContent(p, asOf)}</div>
+          <div class="card-row">
+            <div class="age-badge ${isSpecial(p) ? 'special' : ''}">${badgeContent(p, asOf)}</div>
             <div style="flex:1;min-width:0">
               <strong class="truncate" style="display:block;font-size:15px">${esc(p.name)}</strong>
               <div class="muted truncate" style="font-size:12px;margin-top:2px">
-                ${subtitle}${p.notes ? ` · ${esc(p.notes)}` : ''}
+                ${originText}${p.notes ? ` · ${esc(p.notes)}` : ''}
               </div>
             </div>
             <div style="text-align:right;flex-shrink:0">
-              <div class="mono ${next.isToday ? 'c-green' : (next.daysUntil <= 7 ? 'c-amber' : 'c-blue')}" style="font-size:13px;font-weight:700">
+              <div class="mono ${next.isToday ? 'c-green' : (next.daysUntil <= 7 ? 'c-accent' : '')}" style="font-size:14px;font-weight:800">
                 ${formatCountdown(next)}
               </div>
-              <div class="muted" style="font-size:11px;margin-top:2px">${rightLabel}</div>
+              <div class="muted" style="font-size:11px;margin-top:1px">${turnLabel}</div>
             </div>
           </div>
-
-          <div class="card-metrics">
-            <div>
-              <div class="metric-label">${isMoveable(p) ? 'Schedule' : 'Current Age / Span'}</div>
-              <div class="metric-val ${isMoveable(p) ? '' : 'mono'}" style="font-size:13px">${formatAgeSummary(p, asOf)}</div>
-            </div>
-            <div>
-              <div class="metric-label">Next Occurrence</div>
-              <div class="metric-val">${fmtDate(next.date)}</div>
-              <div class="metric-sub">${next.weekday}${next.adjusted ? ' (Feb 28)' : ''}</div>
-            </div>
+          <div class="card-footer">
+            <span>${next.weekday}, ${fmtDate(next.date)}${next.adjusted ? ' (Feb 28)' : ''}</span>
+            <span class="mono">${Math.round(next.progress)}%</span>
           </div>
         </button>
       `;
@@ -864,7 +992,7 @@
         .sort((a, b) => a.next.daysUntil - b.next.daysUntil || a.p.name.localeCompare(b.p.name));
 
       return `
-        <div class="controls">
+        <div class="toolbar">
           <div class="seg">
             ${[7, 30, 90, 365].map(r => `
               <button class="${state.upcomingRange === r ? 'active' : ''}" data-upcoming-range="${r}">
@@ -883,7 +1011,7 @@
                 <div class="muted" style="font-size:12px">${next.weekday}, ${fmtDate(next.date)}</div>
               </div>
               <div style="text-align:right;flex-shrink:0">
-                <div class="mono ${next.isToday ? 'c-green' : 'c-blue'}" style="font-weight:700;font-size:13px">${formatCountdown(next)}</div>
+                <div class="mono ${next.isToday ? 'c-green' : 'c-accent'}" style="font-weight:800;font-size:13px">${formatCountdown(next)}</div>
                 <div class="muted" style="font-size:11px">${hasYear(p) && next.turningAge > 0 ? (isSpecial(p) ? `${ordinal(next.turningAge)} yr` : `Turns ${next.turningAge}`) : ''}</div>
               </div>
             </button>
@@ -895,16 +1023,16 @@
     function renderReminders(reminders, asOf) {
       return `
         <div class="box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
             <div class="box-title" style="margin:0">Active Alerts (${reminders.length})</div>
-            <button class="btn btn-sm" id="openOptionsInline">${ICONS.gearSm} <span>Alert Rules</span></button>
+            <button class="btn btn-sm" id="openOptionsInline">${ICONS.gearSm} <span>Rules</span></button>
           </div>
           ${reminders.length === 0 ? `
             <div class="muted" style="padding:16px 0;text-align:center">No active alerts for ${fmtDate(asOf)}.</div>
           ` : reminders.map(r => `
             <div class="row-item">
               <div style="min-width:0">
-                <strong>${esc(r.person.name)}</strong> · <span class="c-amber" style="font-size:12px;font-weight:700">${esc(r.label)}</span>
+                <strong>${esc(r.person.name)}</strong> · <span class="c-accent" style="font-size:12px;font-weight:700">${esc(r.label)}</span>
                 <div class="muted" style="font-size:12px">${r.next.weekday}, ${fmtDate(r.next.date)}</div>
               </div>
               <div style="display:flex;gap:6px">
@@ -920,7 +1048,7 @@
     function renderMilestones(asOf) {
       const items = computeMilestones(asOf, state.milestoneRange);
       return `
-        <div class="controls">
+        <div class="toolbar">
           <div class="seg">
             ${[90, 180, 365].map(r => `
               <button class="${state.milestoneRange === r ? 'active' : ''}" data-milestone-range="${r}">
@@ -935,11 +1063,11 @@
           ${items.length === 0 ? `<div class="muted" style="padding:16px 0;text-align:center">No milestones in this window.</div>` : items.map(m => `
             <button class="row-item" data-open-person="${esc(m.person.id)}">
               <div style="min-width:0">
-                <strong>${esc(m.person.name)}</strong> · <span class="c-blue" style="font-size:12px;font-weight:700">${esc(m.title)}</span>
+                <strong>${esc(m.person.name)}</strong> · <span class="c-accent" style="font-size:12px;font-weight:700">${esc(m.title)}</span>
                 <div class="muted" style="font-size:12px">${weekdayOf(m.date)}, ${fmtDate(m.date)}</div>
               </div>
-              <div class="mono" style="font-weight:700;font-size:13px;flex-shrink:0">
-                ${m.daysUntil === 0 ? '<span class="c-green">Today!</span>' : `In ${m.daysUntil}d`}
+              <div class="mono" style="font-weight:800;font-size:13px;flex-shrink:0">
+                ${m.daysUntil === 0 ? '<span class="c-green">Today</span>' : `${m.daysUntil}d`}
               </div>
             </button>
           `).join('')}
@@ -960,16 +1088,16 @@
         resultHtml = `
           <div class="grid-3" style="margin-top:14px">
             <div class="stat-box">
-              <div class="metric-label">${age.isUnborn ? 'Until Date' : 'Exact Age'}</div>
-              <div class="metric-val mono">${age.years}y ${age.months}m ${age.days}d</div>
+              <div class="field-label" style="margin-bottom:2px">${age.isUnborn ? 'Until Date' : 'Exact Age'}</div>
+              <div class="mono" style="font-size:15px;font-weight:800">${age.years}y ${age.months}m ${age.days}d</div>
             </div>
             <div class="stat-box">
-              <div class="metric-label">Total Weeks</div>
-              <div class="metric-val mono">${age.totalWeeks.toLocaleString()}w ${age.remainingWeekDays}d</div>
+              <div class="field-label" style="margin-bottom:2px">Weeks</div>
+              <div class="mono" style="font-size:15px;font-weight:800">${age.totalWeeks.toLocaleString()}w ${age.remainingWeekDays}d</div>
             </div>
             <div class="stat-box">
-              <div class="metric-label">Total Days</div>
-              <div class="metric-val mono">${age.totalDays.toLocaleString()}</div>
+              <div class="field-label" style="margin-bottom:2px">Total Days</div>
+              <div class="mono" style="font-size:15px;font-weight:800">${age.totalDays.toLocaleString()}</div>
             </div>
           </div>
         `;
@@ -1017,7 +1145,7 @@
           <div class="sheet" onclick="event.stopPropagation()">
             <div class="sheet-head">
               <div>
-                <div style="font-weight:700;font-size:16px">${esc(p.name)}</div>
+                <div style="font-weight:800;font-size:16px">${esc(p.name)}</div>
                 <div class="muted" style="font-size:12px">
                   ${isSpecial(p) ? 'Special Date / Holiday' : (p.entryType === 'pet' ? 'Pet' : 'Person')}
                 </div>
@@ -1027,14 +1155,14 @@
             <div class="sheet-body">
               <div class="grid-2" style="margin-bottom:14px">
                 <div class="stat-box">
-                  <div class="metric-label">Countdown</div>
-                  <div class="metric-val mono c-blue">${formatCountdown(next)}</div>
-                  <div class="metric-sub">${next.weekday}, ${fmtDate(next.date)}</div>
+                  <div class="field-label" style="margin-bottom:2px">Countdown</div>
+                  <div class="mono c-accent" style="font-size:18px;font-weight:800">${formatCountdown(next)}</div>
+                  <div class="muted" style="font-size:11px;margin-top:2px">${next.weekday}, ${fmtDate(next.date)}</div>
                 </div>
                 <div class="stat-box">
-                  <div class="metric-label">${isMoveable(p) ? 'Recurrence' : (age ? 'Total Days' : 'Annual Date')}</div>
-                  <div class="metric-val mono">${isMoveable(p) ? 'Yearly' : (age ? age.totalDays.toLocaleString() : fmtMonthDay(next.date))}</div>
-                  <div class="metric-sub">${age ? `${age.years}y ${age.months}m ${age.days}d` : next.weekday}</div>
+                  <div class="field-label" style="margin-bottom:2px">${isMoveable(p) ? 'Recurrence' : (age ? 'Total Days' : 'Annual Date')}</div>
+                  <div class="mono" style="font-size:18px;font-weight:800">${isMoveable(p) ? 'Yearly' : (age ? age.totalDays.toLocaleString() : fmtMonthDay(next.date))}</div>
+                  <div class="muted" style="font-size:11px;margin-top:2px">${age ? `${age.years}y ${age.months}m ${age.days}d` : next.weekday}</div>
                 </div>
               </div>
 
@@ -1100,7 +1228,7 @@
         <div class="backdrop" data-close-modal>
           <div class="sheet" onclick="event.stopPropagation()">
             <div class="sheet-head">
-              <div style="font-weight:700;font-size:16px">${isEdit ? 'Edit Entry' : 'Add Entry'}</div>
+              <div style="font-weight:800;font-size:16px">${isEdit ? 'Edit Entry' : 'Add Entry'}</div>
               <button class="icon-btn" data-close-modal aria-label="Close">${ICONS.close}</button>
             </div>
             <form id="entryForm" class="sheet-body form-grid">
@@ -1127,9 +1255,9 @@
 
               <input type="hidden" id="fRuleId" value="${esc(ruleId)}" />
 
-              <div id="ruleNoticeWrap" class="${ruleId ? '' : 'hidden'}" style="font-size:13px;color:var(--blue-text);background:var(--blue-soft);padding:10px 12px;border-radius:10px">
+              <div id="ruleNoticeWrap" class="${ruleId ? '' : 'hidden'}" style="font-size:13px;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-border);padding:10px 12px;border-radius:10px">
                 <span id="ruleNoticeText"></span>
-                <button type="button" id="clearRuleBtn" style="text-decoration:underline;margin-left:8px;font-weight:600">Switch to custom date</button>
+                <button type="button" id="clearRuleBtn" style="text-decoration:underline;margin-left:8px;font-weight:700">Switch to custom date</button>
               </div>
 
               <label class="check-card ${entryType === 'special' && !ruleId ? '' : 'hidden'}" id="floatToggleWrap">
@@ -1354,7 +1482,7 @@
         <div class="backdrop" data-close-modal>
           <div class="sheet" onclick="event.stopPropagation()">
             <div class="sheet-head">
-              <div style="font-weight:700;font-size:16px">Options</div>
+              <div style="font-weight:800;font-size:16px">Options</div>
               <button class="icon-btn" data-close-modal aria-label="Close">${ICONS.close}</button>
             </div>
             <div class="sheet-body form-grid">
@@ -1409,7 +1537,7 @@
         <div class="backdrop" data-close-modal>
           <div class="sheet" onclick="event.stopPropagation()">
             <div class="sheet-head">
-              <div style="font-weight:700;font-size:16px">Backup &amp; Restore</div>
+              <div style="font-weight:800;font-size:16px">Backup &amp; Restore</div>
               <button class="icon-btn" data-close-modal aria-label="Close">${ICONS.close}</button>
             </div>
             <div class="sheet-body form-grid">
