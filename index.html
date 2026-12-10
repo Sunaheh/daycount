@@ -12,7 +12,6 @@
       --blue: #1d4ed8; --blue-hover: #1e40af; --blue-soft: #eff6ff; --blue-text: #1d4ed8;
       --amber: #b45309; --amber-soft: #fef3c7; --amber-border: #fde68a;
       --green: #047857; --green-soft: #ecfdf5; --red: #dc2626; --red-soft: #fef2f2;
-      --purple: #6d28d9; --purple-soft: #f5f3ff;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -23,7 +22,6 @@
       --blue: #2563eb; --blue-hover: #3b82f6; --blue-soft: rgba(30, 58, 138, 0.35); --blue-text: #60a5fa;
       --amber: #fbbf24; --amber-soft: rgba(120, 53, 15, 0.35); --amber-border: rgba(180, 83, 9, 0.5);
       --green: #34d399; --green-soft: rgba(6, 78, 59, 0.35); --red: #f87171; --red-soft: rgba(127, 29, 29, 0.35);
-      --purple: #c4b5fd; --purple-soft: rgba(91, 33, 182, 0.35);
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -69,16 +67,6 @@
     .input:focus, .select:focus, .textarea:focus { border-color: var(--blue); }
     label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
 
-    /* Badges */
-    .badge {
-      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 6px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.01em;
-    }
-    .badge-blue { background: var(--blue-soft); color: var(--blue-text); }
-    .badge-amber { background: var(--amber-soft); color: var(--amber); }
-    .badge-purple { background: var(--purple-soft); color: var(--purple); }
-    .badge-green { background: var(--green-soft); color: var(--green); }
-
     /* Summary Grid */
     .summary-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); background: var(--surface);
@@ -112,12 +100,10 @@
     .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .seg {
       display: inline-flex; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 11px; padding: 3px; gap: 2px; flex-wrap: wrap;
+      border-radius: 11px; padding: 3px; gap: 2px;
     }
     .seg button { padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--muted); }
     .seg button.active { background: var(--text); color: var(--surface); }
-    .seg-full { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; background: var(--surface-2); }
-    .seg-full button { text-align: center; }
     .search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
     .search-row .input { flex: 1; min-width: 190px; }
     .search-row .select { width: auto; min-width: 175px; }
@@ -136,7 +122,6 @@
       background: var(--surface-2); font-family: var(--mono); font-size: 16px; font-weight: 700;
     }
     .tile.special { background: var(--amber-soft); color: var(--amber); font-size: 20px; }
-    .tile.holiday { background: var(--purple-soft); color: var(--purple); font-size: 20px; }
     .card-metrics {
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
       margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
@@ -144,13 +129,7 @@
     .metric-label { font-size: 11px; color: var(--muted); }
     .metric-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
     .metric-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .c-green { color: var(--green); } .c-amber { color: var(--amber); } .c-blue { color: var(--blue-text); } .c-purple { color: var(--purple); }
-
-    /* Progress Bar */
-    .progress-track {
-      height: 5px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 10px;
-    }
-    .progress-fill { height: 100%; background: var(--blue); border-radius: 99px; transition: width .25s; }
+    .c-green { color: var(--green); } .c-amber { color: var(--amber); } .c-blue { color: var(--blue-text); }
 
     /* Section Boxes */
     .box {
@@ -213,10 +192,6 @@
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
       padding: 12px; text-align: center;
     }
-    .preview-box {
-      background: var(--purple-soft); border: 1px solid rgba(109, 40, 217, 0.25);
-      border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--purple);
-    }
     .check-card {
       display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px;
       border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); cursor: pointer;
@@ -228,16 +203,14 @@
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
     }
     .preset-btn:hover { border-color: var(--amber); color: var(--amber); }
-    .dl-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px; border-bottom: 1px solid var(--border); }
-    .dl-row:last-child { border-bottom: none; }
+    .dl-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 13px; }
     .toast {
       position: fixed; left: 16px; right: 16px; bottom: 82px; z-index: 60; max-width: 420px; margin: 0 auto;
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px 14px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 14px; box-shadow: var(--shadow); display: flex; justify-content: space-between; gap: 10px;
     }
     .hidden { display: none !important; }
     .error-msg { color: var(--red); background: var(--red-soft); padding: 9px 11px; border-radius: 10px; font-size: 12px; }
-    .empty-state { text-align: center; padding: 36px 16px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -266,7 +239,7 @@
   <div id="toastRoot"></div>
 
   <script>
-    /* ========= Storage Keys ========= */
+    /* ========= Storage Keys (compatible with full Daycount app) ========= */
     const K_PEOPLE = 'daycount.people.v1';
     const K_SETTINGS = 'daycount.reminderSettings.v1';
     const K_DISMISSED = 'daycount.dismissedReminders.v1';
@@ -284,7 +257,7 @@
       oneWeekBefore: true,
       threeDaysBefore: true,
       dayOfBirthday: true,
-      autoVicHolidays: true
+      includeVicHolidays: false
     };
 
     /* ========= Helpers & Date Math ========= */
@@ -297,13 +270,13 @@
     const toUtcMs = (d) => Date.UTC(d.year, d.month - 1, d.day);
     const diffDays = (a, b) => Math.round((toUtcMs(b) - toUtcMs(a)) / 86400000);
     const cmpDate = (a, b) => a.year - b.year || a.month - b.month || a.day - b.day;
-    const dowNum = (d) => new Date(Date.UTC(d.year, d.month - 1, d.day)).getUTCDay(); // 0=Sun..6=Sat
+    const dowNum = (d) => new Date(Date.UTC(d.year, d.month - 1, d.day)).getUTCDay();
     const weekdayOf = (d) => WEEKDAYS[dowNum(d)];
     const fmtDate = (d, style = 'short') => `${d.day} ${(style === 'long' ? MONTHS_LONG : MONTHS_SHORT)[d.month - 1]} ${d.year}`;
     const fmtMonthDay = (d, style = 'short') => `${d.day} ${(style === 'long' ? MONTHS_LONG : MONTHS_SHORT)[d.month - 1]}`;
     const isMoveable = (p) => Boolean(p.ruleId || p.floatingRule);
-    const isSpecial = (p) => p.entryType === 'special' || p.isAutoHoliday || isMoveable(p);
-    const hasYear = (p) => (p.isAutoHoliday || isMoveable(p)) ? false : (p.entryType === 'special' ? p.hasYear === true : true);
+    const isSpecial = (p) => p.entryType === 'special' || isMoveable(p);
+    const hasYear = (p) => isMoveable(p) ? false : (p.entryType === 'special' ? p.hasYear === true : true);
 
     function parseIso(iso) {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '').trim());
@@ -354,7 +327,35 @@
       };
     }
 
-    /* ========= Moveable & Victorian (AU) Holiday Rules ========= */
+    /* ========= Normalize Existing Storage Records ========= */
+    // Supports both { birthDate: "YYYY-MM-DD" } / { date: "YYYY-MM-DD" } and { year, month, day }
+    function getBirthParts(p) {
+      if (p && Number.isFinite(+p.year) && Number.isFinite(+p.month) && Number.isFinite(+p.day)) {
+        return { year: +p.year, month: +p.month, day: +p.day };
+      }
+      const raw = p?.birthDate || p?.date || p?.dob || '';
+      const parsed = parseIso(raw);
+      if (parsed) return parsed;
+      const mmdd = /^--(\d{2})-(\d{2})$/.exec(String(raw).trim());
+      if (mmdd) return { year: todayDate().year, month: +mmdd[1], day: +mmdd[2] };
+      return null;
+    }
+
+    function normalizePerson(p) {
+      const parts = getBirthParts(p);
+      const iso = parts ? toIso(parts) : (p.birthDate || p.date || '');
+      return {
+        ...p,
+        entryType: p.entryType || (p.isPet ? 'pet' : 'person'),
+        hasYear: p.entryType === 'special' ? (p.hasYear !== false && Boolean(parts)) : true,
+        birthDate: iso,
+        year: parts ? parts.year : undefined,
+        month: parts ? parts.month : undefined,
+        day: parts ? parts.day : undefined
+      };
+    }
+
+    /* ========= Dynamic Holiday Calculators ========= */
     function easterSunday(year) {
       const a = year % 19;
       const b = Math.floor(year / 100);
@@ -373,7 +374,6 @@
       return { year, month, day };
     }
 
-    // Nth weekday of month (weekday: 0=Sun..6=Sat, n: 1..4 or -1 for last)
     function floatingDateInYear(year, month, weekday, nth) {
       if (nth === -1) {
         const lastDay = daysInMonth(year, month);
@@ -400,73 +400,24 @@
     }
 
     const HOLIDAY_RULES = {
-      'vic-new-year': {
-        name: "New Year's Day",
-        note: 'Victorian public holiday (observed Monday if on a weekend)',
-        dateForYear: (y) => substituteMonday({ year: y, month: 1, day: 1 })
-      },
-      'vic-australia-day': {
-        name: 'Australia Day',
-        note: 'National & Victorian public holiday (observed Monday if on a weekend)',
-        dateForYear: (y) => substituteMonday({ year: y, month: 1, day: 26 })
-      },
-      'vic-labour-day': {
-        name: 'Labour Day (VIC)',
-        note: 'Second Monday in March — Victorian public holiday',
-        dateForYear: (y) => floatingDateInYear(y, 3, 1, 2)
-      },
-      'vic-good-friday': {
-        name: 'Good Friday',
-        note: 'Friday before Easter Sunday — Victorian public holiday',
-        dateForYear: (y) => addDays(easterSunday(y), -2)
-      },
-      'vic-easter-sat': {
-        name: 'Easter Saturday',
-        note: 'Saturday before Easter Sunday — Victorian public holiday',
-        dateForYear: (y) => addDays(easterSunday(y), -1)
-      },
-      'vic-easter-sun': {
-        name: 'Easter Sunday',
-        note: 'Moveable Christian & Victorian public holiday',
-        dateForYear: (y) => easterSunday(y)
-      },
-      'vic-easter-mon': {
-        name: 'Easter Monday',
-        note: 'Monday after Easter Sunday — Victorian public holiday',
-        dateForYear: (y) => addDays(easterSunday(y), 1)
-      },
-      'vic-anzac-day': {
-        name: 'ANZAC Day',
-        note: '25 April — National & Victorian public holiday',
-        dateForYear: (y) => ({ year: y, month: 4, day: 25 })
-      },
-      'vic-kings-bday': {
-        name: "King's Birthday (VIC)",
-        note: 'Second Monday in June — Victorian public holiday',
-        dateForYear: (y) => floatingDateInYear(y, 6, 1, 2)
-      },
-      'vic-afl-gf-eve': {
-        name: 'Friday before AFL Grand Final',
-        note: 'Last Friday in September — Victorian public holiday',
-        dateForYear: (y) => floatingDateInYear(y, 9, 5, -1)
-      },
-      'vic-melb-cup': {
-        name: 'Melbourne Cup Day',
-        note: 'First Tuesday in November — Victorian public holiday',
-        dateForYear: (y) => floatingDateInYear(y, 11, 2, 1)
-      },
-      'vic-christmas': {
-        name: 'Christmas Day',
-        note: '25 December — Victorian public holiday',
-        dateForYear: (y) => ({ year: y, month: 12, day: 25 })
-      },
+      'vic-new-year': { name: "New Year's Day", desc: '1 Jan (observed Mon if weekend)', dateForYear: (y) => substituteMonday({ year: y, month: 1, day: 1 }) },
+      'vic-australia-day': { name: 'Australia Day', desc: '26 Jan (observed Mon if weekend)', dateForYear: (y) => substituteMonday({ year: y, month: 1, day: 26 }) },
+      'vic-labour-day': { name: 'Labour Day (VIC)', desc: '2nd Monday in March', dateForYear: (y) => floatingDateInYear(y, 3, 1, 2) },
+      'vic-good-friday': { name: 'Good Friday', desc: 'Friday before Easter', dateForYear: (y) => addDays(easterSunday(y), -2) },
+      'vic-easter-sat': { name: 'Easter Saturday', desc: 'Saturday before Easter', dateForYear: (y) => addDays(easterSunday(y), -1) },
+      'vic-easter-sun': { name: 'Easter Sunday', desc: 'Moveable Easter date', dateForYear: (y) => easterSunday(y) },
+      'vic-easter-mon': { name: 'Easter Monday', desc: 'Monday after Easter', dateForYear: (y) => addDays(easterSunday(y), 1) },
+      'vic-anzac-day': { name: 'ANZAC Day', desc: '25 April', dateForYear: (y) => ({ year: y, month: 4, day: 25 }) },
+      'vic-kings-bday': { name: "King's Birthday (VIC)", desc: '2nd Monday in June', dateForYear: (y) => floatingDateInYear(y, 6, 1, 2) },
+      'vic-afl-gf-eve': { name: 'AFL Grand Final Friday', desc: 'Last Friday in September', dateForYear: (y) => floatingDateInYear(y, 9, 5, -1) },
+      'vic-melb-cup': { name: 'Melbourne Cup Day', desc: '1st Tuesday in November', dateForYear: (y) => floatingDateInYear(y, 11, 2, 1) },
+      'vic-christmas': { name: 'Christmas Day', desc: '25 December', dateForYear: (y) => ({ year: y, month: 12, day: 25 }) },
       'vic-boxing-day': {
         name: 'Boxing Day',
-        note: '26 December — Victorian public holiday (observed Mon/Tue if weekend)',
+        desc: '26 Dec (observed Mon/Tue if weekend)',
         dateForYear: (y) => {
           const w = dowNum({ year: y, month: 12, day: 26 });
-          if (w === 6) return { year: y, month: 12, day: 28 };
-          if (w === 0) return { year: y, month: 12, day: 28 };
+          if (w === 6 || w === 0) return { year: y, month: 12, day: 28 };
           if (w === 1) return { year: y, month: 12, day: 27 };
           return { year: y, month: 12, day: 26 };
         }
@@ -474,13 +425,12 @@
     };
 
     const PRESETS = [
-      { label: "Mother's Day (AU)", floatingRule: { nth: 2, weekday: 0, month: 5 } },
-      { label: "Father's Day (AU)", floatingRule: { nth: 1, weekday: 0, month: 9 } },
       { label: 'Good Friday', ruleId: 'vic-good-friday' },
       { label: 'Easter Sunday', ruleId: 'vic-easter-sun' },
+      { label: "Mother's Day (AU)", floatingRule: { nth: 2, weekday: 0, month: 5 } },
+      { label: "Father's Day (AU)", floatingRule: { nth: 1, weekday: 0, month: 9 } },
       { label: 'Melbourne Cup', ruleId: 'vic-melb-cup' },
-      { label: 'Labour Day (VIC)', ruleId: 'vic-labour-day' },
-      { label: "King's Birthday", ruleId: 'vic-kings-bday' }
+      { label: 'Christmas', day: 25, month: 12 }
     ];
 
     function resolveDateInYear(p, year) {
@@ -491,15 +441,17 @@
       if (p.ruleId && HOLIDAY_RULES[p.ruleId]) {
         return { date: HOLIDAY_RULES[p.ruleId].dateForYear(year), adjusted: false };
       }
-      if (p.month === 2 && p.day === 29 && !isLeap(year)) {
+      const b = getBirthParts(p);
+      if (!b) return { date: { year, month: 1, day: 1 }, adjusted: false };
+      if (b.month === 2 && b.day === 29 && !isLeap(year)) {
         return { date: { year, month: 2, day: 28 }, adjusted: true };
       }
-      return { date: { year, month: p.month, day: p.day }, adjusted: false };
+      return { date: { year, month: b.month, day: b.day }, adjusted: false };
     }
 
     function calcNext(p, asOf) {
       const ignoreYear = !hasYear(p);
-      const birth = { year: p.year || asOf.year, month: p.month, day: p.day };
+      const birth = getBirthParts(p) || asOf;
 
       if (!ignoreYear && !isMoveable(p) && cmpDate(birth, asOf) > 0) {
         const sp = spanBetween(asOf, birth);
@@ -527,7 +479,7 @@
       return {
         date: cand.date, iso: toIso(cand.date), weekday: weekdayOf(cand.date),
         daysUntil, monthsUntil: sp.years * 12 + sp.months, remDays: sp.days,
-        turningAge: ignoreYear ? 0 : Math.max(0, targetYear - p.year),
+        turningAge: ignoreYear ? 0 : Math.max(0, targetYear - birth.year),
         isToday, adjusted: cand.adjusted, progress
       };
     }
@@ -555,12 +507,12 @@
     const saveJson = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
 
     const state = {
-      people: loadJson(K_PEOPLE, []),
+      people: loadJson(K_PEOPLE, []).map(normalizePerson),
       settings: { ...DEFAULT_SETTINGS, ...loadJson(K_SETTINGS, {}) },
       dismissed: loadJson(K_DISMISSED, {}),
       theme: localStorage.getItem(K_THEME) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
       view: 'everyone',
-      dirFilter: 'all',
+      dirFilter: 'all', // all | people | pets | special
       search: '',
       sort: 'next',
       upcomingRange: 30,
@@ -576,7 +528,7 @@
     }
 
     function getAutoHolidayEntries(asOf) {
-      if (!state.settings.autoVicHolidays) return [];
+      if (!state.settings.includeVicHolidays) return [];
       return Object.entries(HOLIDAY_RULES).map(([ruleId, rule]) => {
         const d = rule.dateForYear(asOf.year);
         return {
@@ -586,10 +538,11 @@
           hasYear: false,
           isAutoHoliday: true,
           ruleId,
+          birthDate: toIso(d),
           year: d.year,
           month: d.month,
           day: d.day,
-          notes: rule.note
+          notes: rule.desc
         };
       });
     }
@@ -601,8 +554,7 @@
     /* ========= Reminders & Milestones Engine ========= */
     function computeReminders(asOf = todayDate()) {
       const list = [];
-      const entries = allEntries(asOf);
-      for (const p of entries) {
+      for (const p of allEntries(asOf)) {
         const next = calcNext(p, asOf);
         const occKey = `${p.id}:${next.iso}`;
         const triggers = [
@@ -615,9 +567,7 @@
           if (!t.enabled || t.days < 0) continue;
           if (next.daysUntil === t.days) {
             const rid = `${occKey}:${t.label}`;
-            if (!state.dismissed[rid]) {
-              list.push({ rid, person: p, next, label: t.label });
-            }
+            if (!state.dismissed[rid]) list.push({ rid, person: p, next, label: t.label });
             break;
           }
         }
@@ -631,33 +581,20 @@
       for (const p of allEntries(asOf)) {
         const next = calcNext(p, asOf);
         if (next.daysUntil <= maxDays) {
-          const isRound = hasYear(p) && next.turningAge > 0 && (next.turningAge % 10 === 0 || next.turningAge === 18 || next.turningAge === 21);
           const title = isSpecial(p)
-            ? (hasYear(p) && next.turningAge > 0 ? `${ordinal(next.turningAge)} Anniversary` : 'Annual Observance')
+            ? (hasYear(p) && next.turningAge > 0 ? `${ordinal(next.turningAge)} Anniversary` : 'Annual Date')
             : (hasYear(p) ? `Turns ${next.turningAge}` : 'Birthday');
-          items.push({
-            person: p,
-            date: next.date,
-            daysUntil: next.daysUntil,
-            title,
-            tag: isRound ? 'Milestone Age' : (p.isAutoHoliday ? 'VIC Holiday' : 'Upcoming')
-          });
+          items.push({ person: p, date: next.date, daysUntil: next.daysUntil, title });
         }
-        if (hasYear(p) && !isMoveable(p)) {
-          const birth = { year: p.year, month: p.month, day: p.day };
+        const birth = getBirthParts(p);
+        if (birth && hasYear(p) && !isMoveable(p)) {
           const lived = diffDays(birth, asOf);
           const dayMarks = [100, 500, 1000, 2500, 5000, 7500, 10000, 12500, 15000, 20000, 25000, 30000];
           for (const dm of dayMarks) {
             if (dm >= lived) {
               const target = addDays(birth, dm);
               if (cmpDate(target, endLimit) <= 0) {
-                items.push({
-                  person: p,
-                  date: target,
-                  daysUntil: diffDays(asOf, target),
-                  title: `${dm.toLocaleString()} Days Old`,
-                  tag: 'Day Milestone'
-                });
+                items.push({ person: p, date: target, daysUntil: diffDays(asOf, target), title: `${dm.toLocaleString()} Days Old` });
               }
             }
           }
@@ -669,9 +606,10 @@
     /* ========= Formatting Helpers ========= */
     function formatAgeSummary(p, asOf) {
       if (p.floatingRule) return describeFloatingRule(p.floatingRule);
-      if (p.ruleId) return 'Moveable yearly date';
+      if (p.ruleId && HOLIDAY_RULES[p.ruleId]) return HOLIDAY_RULES[p.ruleId].desc;
       if (!hasYear(p)) return 'Annual date';
-      const birth = { year: p.year, month: p.month, day: p.day };
+      const birth = getBirthParts(p);
+      if (!birth) return '—';
       const age = calcAge(birth, asOf);
       if (age.isUnborn) return `In ${age.totalDays}d`;
       if (age.years === 0) return `${age.months}m ${age.days}d`;
@@ -685,11 +623,11 @@
     }
 
     function tileText(p, asOf) {
-      if (p.isAutoHoliday) return '🇦🇺';
-      if (isMoveable(p)) return '🗓️';
       if (isSpecial(p)) return '★';
       if (p.entryType === 'pet') return '🐾';
-      const age = calcAge({ year: p.year, month: p.month, day: p.day }, asOf);
+      const birth = getBirthParts(p);
+      if (!birth) return '?';
+      const age = calcAge(birth, asOf);
       return age.isUnborn ? '⏳' : String(age.years);
     }
 
@@ -708,10 +646,10 @@
 
       const titles = {
         everyone: 'Daycount',
-        upcoming: 'Upcoming Dates',
-        reminders: 'Alerts & Reminders',
+        upcoming: 'Upcoming',
+        reminders: 'Alerts',
         milestones: 'Milestones',
-        calculator: 'Date & Age Check'
+        calculator: 'Check'
       };
       document.getElementById('pageTitle').textContent = titles[state.view] || 'Daycount';
 
@@ -729,12 +667,12 @@
       const in30 = enriched.filter(x => x.next.daysUntil <= 30).length;
       const peopleCount = state.people.filter(p => !p.entryType || p.entryType === 'person').length;
       const petCount = state.people.filter(p => p.entryType === 'pet').length;
+      const specialCount = entries.filter(p => isSpecial(p)).length;
 
       let filtered = enriched.filter(({ p }) => {
         if (state.dirFilter === 'people' && (p.entryType && p.entryType !== 'person')) return false;
         if (state.dirFilter === 'pets' && p.entryType !== 'pet') return false;
-        if (state.dirFilter === 'special' && (!isSpecial(p) || p.isAutoHoliday)) return false;
-        if (state.dirFilter === 'holidays' && !p.isAutoHoliday) return false;
+        if (state.dirFilter === 'special' && !isSpecial(p)) return false;
         if (state.search.trim()) {
           const q = state.search.toLowerCase();
           if (!p.name.toLowerCase().includes(q) && !(p.notes || '').toLowerCase().includes(q)) return false;
@@ -745,8 +683,10 @@
       filtered.sort((a, b) => {
         if (state.sort === 'name') return a.p.name.localeCompare(b.p.name);
         if (state.sort === 'age-desc' || state.sort === 'age-asc') {
-          const ay = hasYear(a.p) ? a.p.year : 9999;
-          const by = hasYear(b.p) ? b.p.year : 9999;
+          const ab = getBirthParts(a.p);
+          const bb = getBirthParts(b.p);
+          const ay = (hasYear(a.p) && ab) ? ab.year : 9999;
+          const by = (hasYear(b.p) && bb) ? bb.year : 9999;
           return state.sort === 'age-desc' ? ay - by : by - ay;
         }
         return a.next.daysUntil - b.next.daysUntil || a.p.name.localeCompare(b.p.name);
@@ -757,22 +697,22 @@
           <div class="summary-cell">
             <div class="summary-label">Next Up</div>
             <div class="summary-val truncate">${nextUp ? esc(nextUp.p.name) : '—'}</div>
-            <div class="summary-sub">${nextUp ? `${formatCountdown(nextUp.next)} (${fmtMonthDay(nextUp.next.date)})` : 'Add someone to start'}</div>
+            <div class="summary-sub">${nextUp ? `${formatCountdown(nextUp.next)} (${fmtMonthDay(nextUp.next.date)})` : 'No entries yet'}</div>
           </div>
           <div class="summary-cell">
             <div class="summary-label">Next 30 Days</div>
             <div class="summary-val mono">${in30}</div>
-            <div class="summary-sub">Upcoming events</div>
+            <div class="summary-sub">Upcoming</div>
           </div>
           <div class="summary-cell">
-            <div class="summary-label">Tracked</div>
-            <div class="summary-val mono">${state.people.length}</div>
+            <div class="summary-label">People &amp; Pets</div>
+            <div class="summary-val mono">${peopleCount + petCount}</div>
             <div class="summary-sub">${peopleCount} people · ${petCount} pets</div>
           </div>
           <div class="summary-cell">
-            <div class="summary-label">VIC Holidays</div>
-            <div class="summary-val mono">${state.settings.autoVicHolidays ? Object.keys(HOLIDAY_RULES).length : 'Off'}</div>
-            <div class="summary-sub">${state.settings.autoVicHolidays ? 'Auto-updated yearly' : 'Enable in Options'}</div>
+            <div class="summary-label">Special Dates</div>
+            <div class="summary-val mono">${specialCount}</div>
+            <div class="summary-sub">${state.settings.includeVicHolidays ? 'Incl. VIC holidays' : 'Custom dates'}</div>
           </div>
         </div>
 
@@ -800,7 +740,6 @@
             <button class="${state.dirFilter === 'people' ? 'active' : ''}" data-filter="people">People</button>
             <button class="${state.dirFilter === 'pets' ? 'active' : ''}" data-filter="pets">Pets</button>
             <button class="${state.dirFilter === 'special' ? 'active' : ''}" data-filter="special">Special</button>
-            <button class="${state.dirFilter === 'holidays' ? 'active' : ''}" data-filter="holidays">VIC Holidays</button>
           </div>
         </div>
 
@@ -815,10 +754,9 @@
         </div>
 
         ${filtered.length === 0 ? `
-          <div class="box empty-state">
-            <div style="font-size:28px;margin-bottom:6px">📅</div>
+          <div class="box" style="text-align:center;padding:36px 16px;color:var(--muted)">
             <div><strong>No matching entries</strong></div>
-            <div style="font-size:13px;margin-top:4px">Tap <strong>＋ Add</strong> below to add a birthday, pet, or custom floating holiday.</div>
+            <div style="font-size:13px;margin-top:4px">Tap <strong>＋ Add</strong> below to add a birthday or special date.</div>
           </div>
         ` : `
           <div class="card-list">
@@ -829,27 +767,24 @@
     }
 
     function renderPersonCard(p, next, asOf) {
-      const tileCls = (p.isAutoHoliday || isMoveable(p)) ? 'tile holiday' : (isSpecial(p) ? 'tile special' : 'tile');
+      const birth = getBirthParts(p);
       const rightLabel = isSpecial(p)
         ? (hasYear(p) && next.turningAge > 0 ? `${ordinal(next.turningAge)} anniversary` : next.weekday)
         : (hasYear(p) ? `Turning ${next.turningAge}` : next.weekday);
 
-      const subtitle = isMoveable(p)
-        ? `${next.weekday}, ${fmtDate(next.date)}`
-        : (hasYear(p) ? `Born ${fmtDate({ year: p.year, month: p.month, day: p.day })}` : fmtMonthDay({ month: p.month, day: p.day }, 'long'));
+      let subtitle = '';
+      if (isMoveable(p)) {
+        subtitle = `${next.weekday}, ${fmtDate(next.date)}`;
+      } else if (birth) {
+        subtitle = hasYear(p) ? `Born ${fmtDate(birth)}` : fmtMonthDay(birth, 'long');
+      }
 
       return `
         <button class="card" data-open-person="${esc(p.id)}">
           <div class="card-top">
-            <div class="${tileCls}">${tileText(p, asOf)}</div>
+            <div class="tile ${isSpecial(p) ? 'special' : ''}">${tileText(p, asOf)}</div>
             <div style="flex:1;min-width:0">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                <strong class="truncate" style="font-size:15px">${esc(p.name)}</strong>
-                ${p.isAutoHoliday ? `<span class="badge badge-purple">VIC Holiday</span>` : ''}
-                ${!p.isAutoHoliday && isMoveable(p) ? `<span class="badge badge-purple">Moveable</span>` : ''}
-                ${p.entryType === 'pet' ? `<span class="badge badge-green">Pet</span>` : ''}
-                ${p.entryType === 'special' && !p.isAutoHoliday && !isMoveable(p) ? `<span class="badge badge-amber">Special</span>` : ''}
-              </div>
+              <strong class="truncate" style="display:block;font-size:15px">${esc(p.name)}</strong>
               <div class="muted truncate" style="font-size:12px;margin-top:2px">
                 ${subtitle}${p.notes ? ` · ${esc(p.notes)}` : ''}
               </div>
@@ -864,7 +799,7 @@
 
           <div class="card-metrics">
             <div>
-              <div class="metric-label">${isMoveable(p) ? 'Rule' : 'Current Age / Span'}</div>
+              <div class="metric-label">${isMoveable(p) ? 'Schedule' : 'Current Age / Span'}</div>
               <div class="metric-val ${isMoveable(p) ? '' : 'mono'}" style="font-size:13px">${formatAgeSummary(p, asOf)}</div>
             </div>
             <div>
@@ -872,10 +807,6 @@
               <div class="metric-val">${fmtDate(next.date)}</div>
               <div class="metric-sub">${next.weekday}${next.adjusted ? ' (Feb 28)' : ''}</div>
             </div>
-          </div>
-
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${next.progress.toFixed(1)}%"></div>
           </div>
         </button>
       `;
@@ -892,22 +823,18 @@
           <div class="seg">
             ${[7, 30, 90, 365].map(r => `
               <button class="${state.upcomingRange === r ? 'active' : ''}" data-upcoming-range="${r}">
-                ${r === 365 ? 'Next 12 Months' : `Next ${r} Days`}
+                ${r === 365 ? '12 Months' : `${r} Days`}
               </button>
             `).join('')}
           </div>
         </div>
 
         <div class="box">
-          <div class="box-title">${items.length} Event${items.length === 1 ? '' : 's'} in Range</div>
-          ${items.length === 0 ? `<div class="empty-state">Nothing scheduled in this window.</div>` : items.map(({ p, next }) => `
+          <div class="box-title">${items.length} Event${items.length === 1 ? '' : 's'}</div>
+          ${items.length === 0 ? `<div class="muted" style="padding:16px 0;text-align:center">Nothing scheduled in this window.</div>` : items.map(({ p, next }) => `
             <button class="row-item" data-open-person="${esc(p.id)}">
               <div style="min-width:0">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                  <strong>${esc(p.name)}</strong>
-                  ${p.isAutoHoliday ? `<span class="badge badge-purple">VIC Holiday</span>` : ''}
-                  ${!p.isAutoHoliday && isMoveable(p) ? `<span class="badge badge-purple">Moveable</span>` : ''}
-                </div>
+                <strong style="display:block">${esc(p.name)}</strong>
                 <div class="muted" style="font-size:12px">${next.weekday}, ${fmtDate(next.date)}</div>
               </div>
               <div style="text-align:right;flex-shrink:0">
@@ -928,14 +855,11 @@
             <button class="btn btn-sm" id="openOptionsInline">Alert Rules ⚙</button>
           </div>
           ${reminders.length === 0 ? `
-            <div class="empty-state">No active alerts for ${fmtDate(asOf)}.</div>
+            <div class="muted" style="padding:16px 0;text-align:center">No active alerts for ${fmtDate(asOf)}.</div>
           ` : reminders.map(r => `
             <div class="row-item">
               <div style="min-width:0">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                  <strong>${esc(r.person.name)}</strong>
-                  <span class="badge badge-amber">${esc(r.label)}</span>
-                </div>
+                <strong>${esc(r.person.name)}</strong> · <span class="c-amber" style="font-size:12px;font-weight:700">${esc(r.label)}</span>
                 <div class="muted" style="font-size:12px">${r.next.weekday}, ${fmtDate(r.next.date)}</div>
               </div>
               <div style="display:flex;gap:6px">
@@ -955,7 +879,7 @@
           <div class="seg">
             ${[90, 180, 365].map(r => `
               <button class="${state.milestoneRange === r ? 'active' : ''}" data-milestone-range="${r}">
-                Next ${r === 365 ? 'Year' : r + ' Days'}
+                ${r === 365 ? 'Next Year' : `Next ${r} Days`}
               </button>
             `).join('')}
           </div>
@@ -963,13 +887,10 @@
 
         <div class="box">
           <div class="box-title">Upcoming Milestones (${items.length})</div>
-          ${items.length === 0 ? `<div class="empty-state">No milestones in this window.</div>` : items.map(m => `
+          ${items.length === 0 ? `<div class="muted" style="padding:16px 0;text-align:center">No milestones in this window.</div>` : items.map(m => `
             <button class="row-item" data-open-person="${esc(m.person.id)}">
               <div style="min-width:0">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                  <strong>${esc(m.person.name)}</strong>
-                  <span class="badge ${m.tag === 'Day Milestone' ? 'badge-green' : (m.tag === 'VIC Holiday' ? 'badge-purple' : 'badge-blue')}">${esc(m.title)}</span>
-                </div>
+                <strong>${esc(m.person.name)}</strong> · <span class="c-blue" style="font-size:12px;font-weight:700">${esc(m.title)}</span>
                 <div class="muted" style="font-size:12px">${weekdayOf(m.date)}, ${fmtDate(m.date)}</div>
               </div>
               <div class="mono" style="font-weight:700;font-size:13px;flex-shrink:0">
@@ -982,14 +903,14 @@
     }
 
     function renderCalculator(entries, asOf) {
-      const trackedWithYear = entries.filter(p => hasYear(p) && !isMoveable(p));
+      const trackedWithYear = entries.filter(p => hasYear(p) && !isMoveable(p) && getBirthParts(p));
       if (!state.calcTarget && trackedWithYear.length > 0) state.calcTarget = trackedWithYear[0].id;
       const selected = trackedWithYear.find(p => p.id === state.calcTarget);
       const targetDate = parseIso(state.calcDate) || asOf;
 
       let resultHtml = '';
       if (selected) {
-        const birth = { year: selected.year, month: selected.month, day: selected.day };
+        const birth = getBirthParts(selected);
         const age = calcAge(birth, targetDate);
         resultHtml = `
           <div class="grid-3" style="margin-top:14px">
@@ -1018,9 +939,10 @@
             <div>
               <label class="field-label">Person / Pet</label>
               <select class="select" id="calcPersonSelect">
-                ${trackedWithYear.length === 0 ? `<option value="">No entries with a birth year</option>` : trackedWithYear.map(p => `
-                  <option value="${esc(p.id)}" ${p.id === state.calcTarget ? 'selected' : ''}>${esc(p.name)} (Born ${fmtDate({ year: p.year, month: p.month, day: p.day })})</option>
-                `).join('')}
+                ${trackedWithYear.length === 0 ? `<option value="">No entries with a birth year</option>` : trackedWithYear.map(p => {
+                  const b = getBirthParts(p);
+                  return `<option value="${esc(p.id)}" ${p.id === state.calcTarget ? 'selected' : ''}>${esc(p.name)} (Born ${fmtDate(b)})</option>`;
+                }).join('')}
               </select>
             </div>
             <div>
@@ -1041,8 +963,8 @@
       const p = allEntries(asOf).find(x => x.id === id);
       if (!p) return;
       const next = calcNext(p, asOf);
-      const birth = { year: p.year, month: p.month, day: p.day };
-      const age = hasYear(p) && !isMoveable(p) ? calcAge(birth, asOf) : null;
+      const birth = getBirthParts(p);
+      const age = birth && hasYear(p) && !isMoveable(p) ? calcAge(birth, asOf) : null;
       const dog = p.entryType === 'pet' && age ? calcDogAge(birth, asOf) : null;
 
       document.getElementById('modalRoot').innerHTML = `
@@ -1052,7 +974,7 @@
               <div>
                 <div style="font-weight:700;font-size:16px">${esc(p.name)}</div>
                 <div class="muted" style="font-size:12px">
-                  ${p.isAutoHoliday ? 'Victorian Public Holiday (Auto-Yearly)' : (p.floatingRule ? 'Custom Floating Holiday' : (isSpecial(p) ? 'Special Date' : (p.entryType === 'pet' ? 'Pet' : 'Person')))}
+                  ${isSpecial(p) ? 'Special Date / Holiday' : (p.entryType === 'pet' ? 'Pet' : 'Person')}
                 </div>
               </div>
               <button class="icon-btn" data-close-modal>✕</button>
@@ -1065,8 +987,8 @@
                   <div class="metric-sub">${next.weekday}, ${fmtDate(next.date)}</div>
                 </div>
                 <div class="stat-box">
-                  <div class="metric-label">${isMoveable(p) ? 'Schedule' : (age ? 'Total Days' : 'Annual Date')}</div>
-                  <div class="metric-val mono">${isMoveable(p) ? 'Auto-Yearly' : (age ? age.totalDays.toLocaleString() : fmtMonthDay(next.date))}</div>
+                  <div class="metric-label">${isMoveable(p) ? 'Recurrence' : (age ? 'Total Days' : 'Annual Date')}</div>
+                  <div class="metric-val mono">${isMoveable(p) ? 'Yearly' : (age ? age.totalDays.toLocaleString() : fmtMonthDay(next.date))}</div>
                   <div class="metric-sub">${age ? `${age.years}y ${age.months}m ${age.days}d` : next.weekday}</div>
                 </div>
               </div>
@@ -1080,15 +1002,18 @@
 
               <div>
                 ${p.floatingRule ? `
-                  <div class="dl-row"><span class="muted">Recurrence Rule</span><strong>${esc(describeFloatingRule(p.floatingRule))}</strong></div>
+                  <div class="dl-row"><span class="muted">Rule</span><strong>${esc(describeFloatingRule(p.floatingRule))}</strong></div>
                 ` : ''}
-                ${!isMoveable(p) ? `
+                ${p.ruleId && HOLIDAY_RULES[p.ruleId] ? `
+                  <div class="dl-row"><span class="muted">Rule</span><strong>${esc(HOLIDAY_RULES[p.ruleId].desc)}</strong></div>
+                ` : ''}
+                ${birth && !isMoveable(p) ? `
                   <div class="dl-row"><span class="muted">Date</span><strong>${hasYear(p) ? fmtDate(birth, 'long') : fmtMonthDay(birth, 'long')}</strong></div>
-                  <div class="dl-row"><span class="muted">Zodiac</span><strong>${zodiacOf(p.month, p.day)}</strong></div>
-                  <div class="dl-row"><span class="muted">Birthstone</span><strong>${BIRTHSTONES[p.month - 1]}</strong></div>
+                  <div class="dl-row"><span class="muted">Zodiac</span><strong>${zodiacOf(birth.month, birth.day)}</strong></div>
+                  <div class="dl-row"><span class="muted">Birthstone</span><strong>${BIRTHSTONES[birth.month - 1]}</strong></div>
                 ` : ''}
-                ${hasYear(p) && !isMoveable(p) ? `
-                  <div class="dl-row"><span class="muted">Chinese Zodiac</span><strong>${CHINESE[p.year % 12]}</strong></div>
+                ${birth && hasYear(p) && !isMoveable(p) ? `
+                  <div class="dl-row"><span class="muted">Chinese Zodiac</span><strong>${CHINESE[birth.year % 12]}</strong></div>
                 ` : ''}
                 ${p.notes ? `<div class="dl-row"><span class="muted">Notes</span><span>${esc(p.notes)}</span></div>` : ''}
               </div>
@@ -1097,7 +1022,7 @@
               ${!p.isAutoHoliday ? `
                 <button class="btn btn-danger" id="deleteEntryBtn" style="margin-right:auto">Delete</button>
                 <button class="btn btn-primary" id="editEntryBtn">Edit</button>
-              ` : `<span class="muted" style="font-size:12px;margin-right:auto">Managed automatically by VIC Holiday calendar</span>`}
+              ` : `<span class="muted" style="font-size:12px;margin-right:auto">Auto VIC holiday (toggle in ⚙)</span>`}
               <button class="btn" data-close-modal>Close</button>
             </div>
           </div>
@@ -1120,16 +1045,17 @@
       const asOf = todayDate();
       const isEdit = Boolean(existing);
       const entryType = existing?.entryType || 'person';
+      const birth = existing ? getBirthParts(existing) : null;
       const knowYear = existing ? hasYear(existing) : true;
       const ruleId = existing?.ruleId || '';
       const fr = existing?.floatingRule || { nth: 2, weekday: 0, month: 5 };
-      let specialMode = ruleId ? 'preset' : (existing?.floatingRule ? 'floating' : 'fixed');
+      const isFloatingChecked = Boolean(existing?.floatingRule);
 
       document.getElementById('modalRoot').innerHTML = `
         <div class="backdrop" data-close-modal>
           <div class="sheet" onclick="event.stopPropagation()">
             <div class="sheet-head">
-              <div style="font-weight:700;font-size:16px">${isEdit ? 'Edit Entry' : 'Add Birthday or Holiday'}</div>
+              <div style="font-weight:700;font-size:16px">${isEdit ? 'Edit Entry' : 'Add Entry'}</div>
               <button class="icon-btn" data-close-modal>✕</button>
             </div>
             <form id="entryForm" class="sheet-body form-grid">
@@ -1142,16 +1068,7 @@
                 </select>
               </div>
 
-              <div id="specialModeWrap" class="${entryType === 'special' ? '' : 'hidden'}">
-                <label class="field-label">Schedule Type</label>
-                <div class="seg seg-full" id="specialModeSeg">
-                  <button type="button" data-smode="fixed" class="${specialMode === 'fixed' ? 'active' : ''}">Fixed Date</button>
-                  <button type="button" data-smode="floating" class="${specialMode === 'floating' ? 'active' : ''}">Floating Rule</button>
-                  <button type="button" data-smode="preset" class="${specialMode === 'preset' ? 'active' : ''}">Presets</button>
-                </div>
-              </div>
-
-              <div id="presetWrap" class="${entryType === 'special' && specialMode === 'preset' ? '' : 'hidden'}">
+              <div id="presetWrap" class="${entryType === 'special' ? '' : 'hidden'}">
                 <label class="field-label">Quick Holiday Presets</label>
                 <div class="preset-row">
                   ${PRESETS.map((pr, idx) => `<button type="button" class="preset-btn" data-preset="${idx}">${esc(pr.label)}</button>`).join('')}
@@ -1160,13 +1077,27 @@
 
               <div>
                 <label class="field-label">Name</label>
-                <input class="input" id="fName" required placeholder="e.g. Sarah, Max, Mother's Day..." value="${esc(existing?.name || '')}" />
+                <input class="input" id="fName" required placeholder="Name or holiday..." value="${esc(existing?.name || '')}" />
               </div>
 
               <input type="hidden" id="fRuleId" value="${esc(ruleId)}" />
 
-              <!-- Floating Nth Weekday Builder -->
-              <div id="floatingFieldsWrap" class="${entryType === 'special' && specialMode === 'floating' ? 'form-grid' : 'hidden'}">
+              <div id="ruleNoticeWrap" class="${ruleId ? '' : 'hidden'}" style="font-size:13px;color:var(--blue-text);background:var(--blue-soft);padding:10px 12px;border-radius:10px">
+                <span id="ruleNoticeText"></span>
+                <button type="button" id="clearRuleBtn" style="text-decoration:underline;margin-left:8px;font-weight:600">Switch to custom date</button>
+              </div>
+
+              <!-- Toggle for Nth Weekday Rule (shown for Special Dates when not using Easter/preset rule) -->
+              <label class="check-card ${entryType === 'special' && !ruleId ? '' : 'hidden'}" id="floatToggleWrap">
+                <input type="checkbox" id="fUseFloat" ${isFloatingChecked ? 'checked' : ''} />
+                <div>
+                  <div style="font-size:13px;font-weight:600">Repeats on a weekday rule</div>
+                  <div class="muted" style="font-size:11px">e.g. 2nd Sunday in May, 1st Tuesday in November</div>
+                </div>
+              </label>
+
+              <!-- Floating Nth Weekday Selector -->
+              <div id="floatingFieldsWrap" class="${entryType === 'special' && isFloatingChecked && !ruleId ? 'form-grid' : 'hidden'}">
                 <div class="grid-3">
                   <div>
                     <label class="field-label">Which</label>
@@ -1191,17 +1122,12 @@
                     </select>
                   </div>
                 </div>
-                <div class="preview-box" id="floatPreview"></div>
+                <div class="muted" id="floatPreview" style="font-size:12px"></div>
               </div>
 
-              <!-- Preset Rule Notice -->
-              <div id="ruleBadgeWrap" class="${entryType === 'special' && specialMode === 'preset' && ruleId ? '' : 'hidden'}">
-                <div class="preview-box" id="presetRulePreview">Moveable holiday rule active — recalculates automatically every year.</div>
-              </div>
-
-              <!-- Standard Fixed Date Fields -->
-              <div id="dateFieldsWrap" class="${entryType === 'special' && specialMode !== 'fixed' ? 'hidden' : 'form-grid'}">
-                <label class="check-card" id="knowYearWrap">
+              <!-- Standard Date Fields -->
+              <div id="dateFieldsWrap" class="${ruleId || (entryType === 'special' && isFloatingChecked) ? 'hidden' : 'form-grid'}">
+                <label class="check-card ${entryType === 'special' ? '' : 'hidden'}" id="knowYearWrap">
                   <input type="checkbox" id="fKnowYear" ${knowYear ? 'checked' : ''} />
                   <div>
                     <div style="font-size:13px;font-weight:600">Include year</div>
@@ -1212,17 +1138,17 @@
                 <div class="grid-3">
                   <div>
                     <label class="field-label">Day</label>
-                    <input class="input" id="fDay" type="number" min="1" max="31" value="${existing?.day || asOf.day}" />
+                    <input class="input" id="fDay" type="number" min="1" max="31" value="${birth?.day || asOf.day}" />
                   </div>
                   <div>
                     <label class="field-label">Month</label>
                     <select class="select" id="fMonth">
-                      ${MONTHS_LONG.map((m, i) => `<option value="${i + 1}" ${(existing?.month || asOf.month) === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}
+                      ${MONTHS_LONG.map((m, i) => `<option value="${i + 1}" ${(birth?.month || asOf.month) === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}
                     </select>
                   </div>
-                  <div id="yearCol" class="${knowYear ? '' : 'hidden'}">
+                  <div id="yearCol" class="${entryType !== 'special' || knowYear ? '' : 'hidden'}">
                     <label class="field-label">Year</label>
-                    <input class="input" id="fYear" type="number" min="1900" max="2100" value="${existing?.year || asOf.year}" />
+                    <input class="input" id="fYear" type="number" min="1900" max="2100" value="${birth?.year || asOf.year}" />
                   </div>
                 </div>
               </div>
@@ -1236,7 +1162,7 @@
             </form>
             <div class="sheet-foot">
               <button type="button" class="btn" data-close-modal>Cancel</button>
-              <button type="submit" form="entryForm" class="btn btn-primary">${isEdit ? 'Save Changes' : 'Add Entry'}</button>
+              <button type="submit" form="entryForm" class="btn btn-primary">${isEdit ? 'Save' : 'Add'}</button>
             </div>
           </div>
         </div>
@@ -1245,63 +1171,54 @@
       const fType = document.getElementById('fType');
       const fKnowYear = document.getElementById('fKnowYear');
       const fRuleId = document.getElementById('fRuleId');
+      const fUseFloat = document.getElementById('fUseFloat');
       const fFloatNth = document.getElementById('fFloatNth');
       const fFloatWeekday = document.getElementById('fFloatWeekday');
       const fFloatMonth = document.getElementById('fFloatMonth');
 
       function updateFloatPreview() {
-        const rule = {
-          nth: +fFloatNth.value,
-          weekday: +fFloatWeekday.value,
-          month: +fFloatMonth.value
-        };
+        const rule = { nth: +fFloatNth.value, weekday: +fFloatWeekday.value, month: +fFloatMonth.value };
         const nxt = calcNext({ floatingRule: rule, hasYear: false, entryType: 'special' }, asOf);
-        document.getElementById('floatPreview').innerHTML =
-          `<strong>${esc(describeFloatingRule(rule))}</strong><br>` +
-          `Next occurrence: <strong>${nxt.weekday}, ${fmtDate(nxt.date)}</strong> (${formatCountdown(nxt)})`;
+        document.getElementById('floatPreview').textContent = `Next: ${nxt.weekday}, ${fmtDate(nxt.date)} (${formatCountdown(nxt)})`;
       }
 
       function syncVisibility() {
         const isSpec = fType.value === 'special';
-        document.getElementById('specialModeWrap').classList.toggle('hidden', !isSpec);
+        const hasRule = Boolean(fRuleId.value);
+        const useFloat = isSpec && !hasRule && fUseFloat.checked;
 
-        document.querySelectorAll('#specialModeSeg button').forEach(b => {
-          b.classList.toggle('active', b.dataset.smode === specialMode);
-        });
+        document.getElementById('presetWrap').classList.toggle('hidden', !isSpec);
+        document.getElementById('ruleNoticeWrap').classList.toggle('hidden', !hasRule);
+        document.getElementById('floatToggleWrap').classList.toggle('hidden', !isSpec || hasRule);
+        document.getElementById('floatingFieldsWrap').classList.toggle('hidden', !useFloat);
+        document.getElementById('dateFieldsWrap').classList.toggle('hidden', hasRule || useFloat);
+        document.getElementById('knowYearWrap').classList.toggle('hidden', !isSpec);
+        document.getElementById('yearCol').classList.toggle('hidden', isSpec && !fKnowYear.checked);
 
-        document.getElementById('presetWrap').classList.toggle('hidden', !(isSpec && specialMode === 'preset'));
-        document.getElementById('floatingFieldsWrap').classList.toggle('hidden', !(isSpec && specialMode === 'floating'));
-        document.getElementById('ruleBadgeWrap').classList.toggle('hidden', !(isSpec && specialMode === 'preset' && fRuleId.value));
-        document.getElementById('dateFieldsWrap').classList.toggle('hidden', isSpec && specialMode !== 'fixed');
-        document.getElementById('yearCol').classList.toggle('hidden', !fKnowYear.checked);
-
-        if (isSpec && specialMode === 'floating') updateFloatPreview();
-        if (isSpec && specialMode === 'preset' && fRuleId.value && HOLIDAY_RULES[fRuleId.value]) {
+        if (hasRule && HOLIDAY_RULES[fRuleId.value]) {
           const nxt = calcNext({ ruleId: fRuleId.value, hasYear: false, entryType: 'special' }, asOf);
-          document.getElementById('presetRulePreview').innerHTML =
-            `<strong>${esc(HOLIDAY_RULES[fRuleId.value].name)}</strong> · Next: <strong>${nxt.weekday}, ${fmtDate(nxt.date)}</strong>`;
+          document.getElementById('ruleNoticeText').textContent = `Auto-calculates yearly · Next: ${nxt.weekday}, ${fmtDate(nxt.date)}`;
         }
+        if (useFloat) updateFloatPreview();
       }
-
-      document.querySelectorAll('#specialModeSeg button').forEach(btn => {
-        btn.onclick = () => {
-          specialMode = btn.dataset.smode;
-          if (specialMode !== 'preset') fRuleId.value = '';
-          syncVisibility();
-        };
-      });
 
       fType.onchange = () => {
         if (fType.value !== 'special') {
-          specialMode = 'fixed';
           fRuleId.value = '';
+          fUseFloat.checked = false;
         }
         syncVisibility();
       };
       fKnowYear.onchange = syncVisibility;
+      fUseFloat.onchange = syncVisibility;
       fFloatNth.onchange = updateFloatPreview;
       fFloatWeekday.onchange = updateFloatPreview;
       fFloatMonth.onchange = updateFloatPreview;
+
+      document.getElementById('clearRuleBtn').onclick = () => {
+        fRuleId.value = '';
+        syncVisibility();
+      };
 
       document.querySelectorAll('[data-preset]').forEach(btn => {
         btn.onclick = () => {
@@ -1309,13 +1226,19 @@
           document.getElementById('fName').value = pr.label;
           if (pr.floatingRule) {
             fRuleId.value = '';
+            fUseFloat.checked = true;
             fFloatNth.value = String(pr.floatingRule.nth);
             fFloatWeekday.value = String(pr.floatingRule.weekday);
             fFloatMonth.value = String(pr.floatingRule.month);
-            specialMode = 'floating';
           } else if (pr.ruleId) {
             fRuleId.value = pr.ruleId;
-            specialMode = 'preset';
+            fUseFloat.checked = false;
+          } else {
+            fRuleId.value = '';
+            fUseFloat.checked = false;
+            fKnowYear.checked = false;
+            document.getElementById('fDay').value = pr.day;
+            document.getElementById('fMonth').value = pr.month;
           }
           syncVisibility();
         };
@@ -1330,14 +1253,8 @@
         if (!name) { err.textContent = 'Please enter a name.'; err.classList.remove('hidden'); return; }
 
         const type = fType.value;
-        const rId = type === 'special' && specialMode === 'preset' ? fRuleId.value : '';
-        const isFloat = type === 'special' && specialMode === 'floating';
-
-        if (type === 'special' && specialMode === 'preset' && !rId) {
-          err.textContent = 'Please select one of the holiday presets above.';
-          err.classList.remove('hidden');
-          return;
-        }
+        const rId = type === 'special' ? fRuleId.value : '';
+        const isFloat = type === 'special' && !rId && fUseFloat.checked;
 
         let day = +document.getElementById('fDay').value;
         let month = +document.getElementById('fMonth').value;
@@ -1346,11 +1263,7 @@
         let floatingRule = undefined;
 
         if (isFloat) {
-          floatingRule = {
-            nth: +fFloatNth.value,
-            weekday: +fFloatWeekday.value,
-            month: +fFloatMonth.value
-          };
+          floatingRule = { nth: +fFloatNth.value, weekday: +fFloatWeekday.value, month: +fFloatMonth.value };
           const d = floatingDateInYear(asOf.year, floatingRule.month, floatingRule.weekday, floatingRule.nth);
           day = d.day; month = d.month; year = d.year;
         } else if (rId && HOLIDAY_RULES[rId]) {
@@ -1365,18 +1278,21 @@
           }
         }
 
-        const record = {
+        const iso = toIso({ year, month, day });
+        const record = normalizePerson({
+          ...(existing || {}),
           id: existing?.id || ('id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
           name,
           entryType: type,
           hasYear: incYear,
           ruleId: rId || undefined,
           floatingRule,
+          birthDate: iso,
           year,
           month,
           day,
           notes: document.getElementById('fNotes').value.trim()
-        };
+        });
 
         if (isEdit) {
           state.people = state.people.map(x => x.id === record.id ? record : x);
@@ -1386,7 +1302,7 @@
         saveJson(K_PEOPLE, state.people);
         closeModal();
         render();
-        showToast(isEdit ? 'Updated entry' : `Added ${record.name}`);
+        showToast(isEdit ? 'Updated' : `Added ${record.name}`);
       };
     }
 
@@ -1396,20 +1312,20 @@
         <div class="backdrop" data-close-modal>
           <div class="sheet" onclick="event.stopPropagation()">
             <div class="sheet-head">
-              <div style="font-weight:700;font-size:16px">Options &amp; Holidays</div>
+              <div style="font-weight:700;font-size:16px">Options</div>
               <button class="icon-btn" data-close-modal>✕</button>
             </div>
             <div class="sheet-body form-grid">
-              <div class="box-title" style="margin:0">Automatic Public Holidays</div>
+              <div class="box-title" style="margin:0">Public Holidays</div>
               <label class="check-card">
-                <input type="checkbox" id="optVicHolidays" ${s.autoVicHolidays ? 'checked' : ''} />
+                <input type="checkbox" id="optVicHolidays" ${s.includeVicHolidays ? 'checked' : ''} />
                 <div>
-                  <div style="font-size:13px;font-weight:600">Victoria, Australia Public Holidays</div>
-                  <div class="muted" style="font-size:11px">Automatically calculates Good Friday, Easter, Melbourne Cup, King's Birthday, Labour Day, AFL Grand Final Eve &amp; fixed holidays every year.</div>
+                  <div style="font-size:13px;font-weight:600">Include Victoria (AU) Public Holidays</div>
+                  <div class="muted" style="font-size:11px">Good Friday, Easter, Melbourne Cup, King's Birthday, Labour Day, AFL Grand Final Friday &amp; fixed holidays (auto-updated yearly).</div>
                 </div>
               </label>
 
-              <div class="box-title" style="margin:6px 0 0">In-App Alert Timing</div>
+              <div class="box-title" style="margin:6px 0 0">Alert Timing</div>
               <label class="check-card"><input type="checkbox" id="optDayOf" ${s.dayOfBirthday ? 'checked' : ''} /><div><div style="font-size:13px;font-weight:600">On the day</div></div></label>
               <label class="check-card"><input type="checkbox" id="optThreeDays" ${s.threeDaysBefore ? 'checked' : ''} /><div><div style="font-size:13px;font-weight:600">3 days before</div></div></label>
               <label class="check-card"><input type="checkbox" id="optOneWeek" ${s.oneWeekBefore ? 'checked' : ''} /><div><div style="font-size:13px;font-weight:600">1 week before</div></div></label>
@@ -1432,7 +1348,7 @@
 
       document.getElementById('saveOptionsBtn').onclick = () => {
         state.settings = {
-          autoVicHolidays: document.getElementById('optVicHolidays').checked,
+          includeVicHolidays: document.getElementById('optVicHolidays').checked,
           dayOfBirthday: document.getElementById('optDayOf').checked,
           threeDaysBefore: document.getElementById('optThreeDays').checked,
           oneWeekBefore: document.getElementById('optOneWeek').checked,
@@ -1441,7 +1357,7 @@
         saveJson(K_SETTINGS, state.settings);
         closeModal();
         render();
-        showToast('Preferences saved');
+        showToast('Saved');
       };
     }
 
@@ -1481,8 +1397,9 @@
       document.getElementById('importBackupBtn').onclick = () => {
         try {
           const parsed = JSON.parse(document.getElementById('backupText').value);
-          if (!Array.isArray(parsed.people)) throw new Error('Invalid backup format: missing people array.');
-          state.people = parsed.people;
+          const arr = Array.isArray(parsed) ? parsed : parsed.people;
+          if (!Array.isArray(arr)) throw new Error('Invalid backup format.');
+          state.people = arr.map(normalizePerson);
           if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
           saveJson(K_PEOPLE, state.people);
           saveJson(K_SETTINGS, state.settings);
