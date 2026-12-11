@@ -202,12 +202,12 @@
     .hero-bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
 
     .ticker {
-      display: grid; grid-template-columns: repeat(3, 1fr);
+      display: grid; grid-template-columns: 0.85fr 1.05fr 1.3fr;
       border-top: 1px solid var(--border);
-      margin-top: 14px; padding-top: 12px; gap: 8px;
+      margin-top: 14px; padding-top: 12px; gap: 10px;
     }
     .ticker-item { min-width: 0; }
-    .ticker-val { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .ticker-val { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
     .ticker-lbl { font-size: 11px; color: var(--muted); margin-top: 1px; }
 
     /* Banner */
@@ -805,8 +805,7 @@
       root.setProperty('--accent-border', tokens.border);
     }
 
-    function getAutoHolidayEntries(asOf) {
-      if (!state.settings.includeVicHolidays) return [];
+    function buildVicHolidays(asOf) {
       return Object.entries(HOLIDAY_RULES).map(([ruleId, rule]) => {
         const d = rule.dateForYear(asOf.year);
         return {
@@ -823,6 +822,10 @@
           notes: rule.desc
         };
       });
+    }
+
+    function getAutoHolidayEntries(asOf) {
+      return state.settings.includeVicHolidays ? buildVicHolidays(asOf) : [];
     }
 
     function allEntries(asOf = todayDate()) {
@@ -945,7 +948,11 @@
       const in30 = enriched.filter(x => x.next.daysUntil <= 30).length;
       const peopleCount = state.people.filter(p => !isSpecial(p) && p.entryType !== 'pet').length;
       const petCount = state.people.filter(p => p.entryType === 'pet').length;
-      const specialCount = entries.filter(p => isSpecial(p)).length;
+
+      // Always compute the next upcoming Victorian public holiday for the 3rd ticker slot
+      const nextHoliday = buildVicHolidays(asOf)
+        .map(h => ({ h, next: calcNext(h, asOf) }))
+        .sort((a, b) => a.next.daysUntil - b.next.daysUntil)[0];
 
       let filtered = enriched.filter(({ p }) => {
         if (state.dirFilter === 'people' && (isSpecial(p) || p.entryType === 'pet')) return false;
@@ -973,6 +980,11 @@
       const heroSub = nextUp
         ? `${nextUp.next.weekday}, ${fmtDate(nextUp.next.date)}${hasYear(nextUp.p) && nextUp.next.turningAge > 0 ? ` · ${isSpecial(nextUp.p) ? ordinal(nextUp.next.turningAge) + ' yr' : 'Turns ' + nextUp.next.turningAge}` : ''}`
         : 'Tap + in the dock to add your first entry';
+
+      const nextHolTitle = nextHoliday ? nextHoliday.h.name : '—';
+      const nextHolSub = nextHoliday
+        ? `${fmtMonthDay(nextHoliday.next.date)} · ${nextHoliday.next.isToday ? 'Today' : (nextHoliday.next.daysUntil === 1 ? 'Tomorrow' : nextHoliday.next.daysUntil + 'd')}`
+        : 'Next holiday';
 
       return `
         <div class="hero" ${nextUp ? `data-open-person="${esc(nextUp.p.id)}" style="cursor:pointer"` : ''}>
@@ -1003,8 +1015,8 @@
               <div class="ticker-lbl">${peopleCount} people · ${petCount} pets</div>
             </div>
             <div class="ticker-item">
-              <div class="ticker-val mono">${specialCount}</div>
-              <div class="ticker-lbl">${state.settings.includeVicHolidays ? 'Special + VIC' : 'Special dates'}</div>
+              <div class="ticker-val truncate" style="font-size:14px;padding-top:2px">${esc(nextHolTitle)}</div>
+              <div class="ticker-lbl truncate">${esc(nextHolSub)}</div>
             </div>
           </div>
         </div>
@@ -1649,7 +1661,7 @@
                 <input type="checkbox" id="optVicHolidays" ${s.includeVicHolidays ? 'checked' : ''} />
                 <div>
                   <div style="font-size:13px;font-weight:600">Include Victoria (AU) Public Holidays</div>
-                  <div class="muted" style="font-size:11px">Good Friday, Easter, Melbourne Cup, King's Birthday, Labour Day, AFL Grand Final Friday &amp; fixed holidays (auto-updated yearly).</div>
+                  <div class="muted" style="font-size:11px">Show all Victorian public holidays in your Directory, Upcoming &amp; Alerts lists.</div>
                 </div>
               </label>
 
