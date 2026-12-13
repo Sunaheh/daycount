@@ -99,7 +99,7 @@
       border-radius: 9999px;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
-      animation: daycountCorePulse 6s ease-in-out infinite;
+      animation: daycountCorePulse 3.6s ease-in-out infinite;
     }
 
     .brand-dot::after {
@@ -109,90 +109,23 @@
       border-radius: 9999px;
       border: 2px solid var(--accent);
       opacity: 0;
-      animation: daycountRingPulse 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: daycountRingPulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     /*
-      6s master sequence:
-      0% - 22%: Dot pulses in place
-      22% - 62%: Dot tightly hugs the contours of "D a y c o u n t"
-        - Cap height 'D': y = -11px (x = 27px to 41px)
-        - Step down to x-height 'a', 'y', 'c', 'o', 'u', 'n': y = -7px (x = 43px to 101px)
-        - Step up to ascender 't': y = -10px (x = 103px to 112px)
-        - Down right side of 't' to baseline: y = +8px (x = 112px to 66px)
-        - Dip down under descender of 'y': y = +12px (x = 61px to 52px)
-        - Return to baseline under 'a' and 'D': y = +8px (x = 48px to 27px)
-      62% - 88%: "Daycount" pulses with glow + expanding aura ring
-      88% - 100%: Settle before repeating
+      3.6s continuous sequence:
+      0% - 45%: Dot pulses in place
+      45% - 92%: "Daycount" pulses in place
+      92% - 100%: Brief rest before repeating
     */
     @keyframes daycountCorePulse {
-      0% {
-        transform: translate(0, 0) scale(1);
+      0%, 45%, 100% {
+        transform: scale(1);
         opacity: 1;
-      }
-      11% {
-        transform: translate(0, 0) scale(1.24);
-        opacity: 0.9;
       }
       22% {
-        transform: translate(0, 0) scale(1);
-        opacity: 1;
-      }
-      25% {
-        transform: translate(27px, -11px) scale(0.92);
-        opacity: 1;
-      }
-      28.5% {
-        transform: translate(41px, -11px) scale(0.92);
-        opacity: 1;
-      }
-      30% {
-        transform: translate(43px, -7px) scale(0.92);
-        opacity: 1;
-      }
-      37% {
-        transform: translate(101px, -7px) scale(0.92);
-        opacity: 1;
-      }
-      38.5% {
-        transform: translate(103px, -10px) scale(0.92);
-        opacity: 1;
-      }
-      40.5% {
-        transform: translate(112px, -10px) scale(0.92);
-        opacity: 1;
-      }
-      43% {
-        transform: translate(112px, 8px) scale(0.92);
-        opacity: 1;
-      }
-      49% {
-        transform: translate(66px, 8px) scale(0.92);
-        opacity: 1;
-      }
-      50.5% {
-        transform: translate(61px, 12px) scale(0.92);
-        opacity: 1;
-      }
-      52.5% {
-        transform: translate(52px, 12px) scale(0.92);
-        opacity: 1;
-      }
-      54% {
-        transform: translate(48px, 8px) scale(0.92);
-        opacity: 1;
-      }
-      57.5% {
-        transform: translate(27px, 8px) scale(0.92);
-        opacity: 1;
-      }
-      61% {
-        transform: translate(0, 0) scale(1);
-        opacity: 1;
-      }
-      100% {
-        transform: translate(0, 0) scale(1);
-        opacity: 1;
+        transform: scale(1.24);
+        opacity: 0.88;
       }
     }
 
@@ -201,7 +134,7 @@
         transform: scale(0.55);
         opacity: 0.85;
       }
-      18%, 100% {
+      38%, 100% {
         transform: scale(1.42);
         opacity: 0;
       }
@@ -217,7 +150,7 @@
       margin: 0;
       padding: 2px 6px;
       border-radius: 10px;
-      animation: daycountTitlePulse 6s ease-in-out infinite;
+      animation: daycountTitlePulse 3.6s ease-in-out infinite;
     }
 
     .brand-title::after {
@@ -228,34 +161,30 @@
       border: 2px solid var(--accent);
       opacity: 0;
       pointer-events: none;
-      animation: daycountTitleRingPulse 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: daycountTitleRingPulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes daycountTitlePulse {
-      0%, 60% {
+      0%, 45%, 92%, 100% {
         transform: scale(1);
         text-shadow: 0 0 0 transparent;
       }
-      71% {
+      68% {
         transform: scale(1.06);
         text-shadow: 0 0 12px var(--accent-border);
-      }
-      84%, 100% {
-        transform: scale(1);
-        text-shadow: 0 0 0 transparent;
       }
     }
 
     @keyframes daycountTitleRingPulse {
-      0%, 60% {
+      0%, 45% {
         transform: scale(0.92);
         opacity: 0;
       }
-      63% {
+      48% {
         transform: scale(0.98);
-        opacity: 0.8;
+        opacity: 0.85;
       }
-      82%, 100% {
+      85%, 100% {
         transform: scale(1.16, 1.32);
         opacity: 0;
       }
