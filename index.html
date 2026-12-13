@@ -112,12 +112,6 @@
       animation: daycountRingPulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
-    /*
-      3.6s continuous sequence:
-      0% - 45%: Dot pulses in place
-      45% - 92%: "Daycount" pulses in place
-      92% - 100%: Brief rest before repeating
-    */
     @keyframes daycountCorePulse {
       0%, 45%, 100% {
         transform: scale(1);
@@ -301,49 +295,6 @@
       text-transform: uppercase;
       white-space: nowrap;
       flex-shrink: 0;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: var(--surface-pill);
-      border-radius: 9999px;
-      overflow: hidden;
-      margin: 14px 0;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 9999px;
-      transition: width 0.3s ease;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr 1.2fr;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .stat-box {
-      min-width: 0;
-    }
-
-    .stat-val {
-      font-size: 16px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .stat-lbl {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     /* Alert Banner */
@@ -1829,10 +1780,6 @@
 
         const heroEl = document.getElementById("heroCard");
         const nextUp = sortedSoonest[0];
-        const next30Count = enriched.filter((x) => x.metrics.daysUntil <= 30).length;
-        const peopleCount = enriched.filter((x) => x.entry.category === "person").length;
-        const petCount = enriched.filter((x) => x.entry.category === "pet").length;
-        const nextSpecial = sortedSoonest.find((x) => x.entry.category === "special") || sortedSoonest[1];
 
         if (nextUp) {
           const badgeText = nextUp.metrics.daysUntil === 0 ? "TODAY" : `IN ${formatDaysLabel(nextUp.metrics.daysUntil).toUpperCase()}`;
@@ -1845,23 +1792,6 @@
                 <div class="hero-sub">${formatFullDate(nextUp.metrics.nextDate)}${turnStr}</div>
               </div>
               <div class="hero-badge">${badgeText}</div>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" style="width:${nextUp.metrics.progressPct}%;"></div>
-            </div>
-            <div class="hero-stats">
-              <div class="stat-box">
-                <div class="stat-val">${next30Count}</div>
-                <div class="stat-lbl">Next 30 days</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-val">${peopleCount + petCount}</div>
-                <div class="stat-lbl">${peopleCount} people · ${petCount} pets</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-val">${nextSpecial ? escapeHtml(nextSpecial.entry.name) : "—"}</div>
-                <div class="stat-lbl">${nextSpecial ? `${formatShortDate(nextSpecial.metrics.nextDate)} · ${formatDaysLabel(nextSpecial.metrics.daysUntil)}` : "No specials"}</div>
-              </div>
             </div>
           `;
         } else {
