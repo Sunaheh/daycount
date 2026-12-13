@@ -114,10 +114,16 @@
 
     /*
       6s master sequence:
-      0% - 22% (0s - 1.32s): Dot pulses in place
-      22% - 62% (1.32s - 3.72s): Dot travels out & traces around "Daycount"
-      62% - 88% (3.72s - 5.28s): "Daycount" pulses with glow + expanding aura ring
-      88% - 100% (5.28s - 6.0s): Settle before repeating
+      0% - 22%: Dot pulses in place
+      22% - 62%: Dot tightly hugs the contours of "D a y c o u n t"
+        - Cap height 'D': y = -11px (x = 27px to 41px)
+        - Step down to x-height 'a', 'y', 'c', 'o', 'u', 'n': y = -7px (x = 43px to 101px)
+        - Step up to ascender 't': y = -10px (x = 103px to 112px)
+        - Down right side of 't' to baseline: y = +8px (x = 112px to 66px)
+        - Dip down under descender of 'y': y = +12px (x = 61px to 52px)
+        - Return to baseline under 'a' and 'D': y = +8px (x = 48px to 27px)
+      62% - 88%: "Daycount" pulses with glow + expanding aura ring
+      88% - 100%: Settle before repeating
     */
     @keyframes daycountCorePulse {
       0% {
@@ -132,20 +138,52 @@
         transform: translate(0, 0) scale(1);
         opacity: 1;
       }
-      26% {
-        transform: translate(23px, -13px) scale(0.95);
+      25% {
+        transform: translate(27px, -11px) scale(0.92);
         opacity: 1;
       }
-      38% {
-        transform: translate(116px, -13px) scale(0.95);
+      28.5% {
+        transform: translate(41px, -11px) scale(0.92);
         opacity: 1;
       }
-      44% {
-        transform: translate(116px, 13px) scale(0.95);
+      30% {
+        transform: translate(43px, -7px) scale(0.92);
         opacity: 1;
       }
-      56% {
-        transform: translate(23px, 13px) scale(0.95);
+      37% {
+        transform: translate(101px, -7px) scale(0.92);
+        opacity: 1;
+      }
+      38.5% {
+        transform: translate(103px, -10px) scale(0.92);
+        opacity: 1;
+      }
+      40.5% {
+        transform: translate(112px, -10px) scale(0.92);
+        opacity: 1;
+      }
+      43% {
+        transform: translate(112px, 8px) scale(0.92);
+        opacity: 1;
+      }
+      49% {
+        transform: translate(66px, 8px) scale(0.92);
+        opacity: 1;
+      }
+      50.5% {
+        transform: translate(61px, 12px) scale(0.92);
+        opacity: 1;
+      }
+      52.5% {
+        transform: translate(52px, 12px) scale(0.92);
+        opacity: 1;
+      }
+      54% {
+        transform: translate(48px, 8px) scale(0.92);
+        opacity: 1;
+      }
+      57.5% {
+        transform: translate(27px, 8px) scale(0.92);
         opacity: 1;
       }
       61% {
