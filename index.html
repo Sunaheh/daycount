@@ -97,16 +97,24 @@
             --accent-border: rgba(124, 58, 237, 0.35);
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            overscroll-behavior-x: none;
+            margin: 0;
+            padding: 0;
         }
 
         body {
             background-color: var(--bg-app);
             color: var(--text-primary);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            margin: 0;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
@@ -177,25 +185,25 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex justify-center">
+<body class="min-h-screen w-full max-w-full overflow-x-hidden flex justify-center">
 
-    <!-- Mobile-First App Shell (~480px centered container matching screenshot proportions) -->
-    <div class="w-full max-w-[480px] min-h-screen flex flex-col relative" style="background-color: var(--bg-app);">
+    <!-- Mobile-First App Shell (~480px centered container) -->
+    <div class="w-full max-w-[480px] min-w-0 overflow-x-hidden min-h-screen flex flex-col relative" style="background-color: var(--bg-app);">
 
         <!-- =================================================================
              1. TOP HEADER BAR
              ================================================================= -->
-        <header class="sticky top-0 z-30 px-4 py-3 flex items-center justify-between border-b border-theme backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-app) 92%, transparent);">
+        <header class="sticky top-0 z-30 w-full max-w-full min-w-0 px-4 py-3 flex items-center justify-between gap-2 border-b border-theme backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-app) 92%, transparent);">
             <!-- Left Logo + Title -->
-            <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-full flex items-center justify-center relative" style="background: radial-gradient(circle, var(--accent) 0%, color-mix(in srgb, var(--accent) 25%, transparent) 68%, transparent 100%);">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center relative shrink-0" style="background: radial-gradient(circle, var(--accent) 0%, color-mix(in srgb, var(--accent) 25%, transparent) 68%, transparent 100%);">
                     <div class="w-3.5 h-3.5 rounded-full accent-bg shadow-xs"></div>
                 </div>
-                <span class="text-lg font-extrabold tracking-tight">Daycount</span>
+                <span class="text-lg font-extrabold tracking-tight truncate">Daycount</span>
             </div>
 
             <!-- Right Actions: Backup, Theme Toggle, Settings Gear -->
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5 shrink-0">
                 <button onclick="openBackupModal()" class="surface-card px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition">
                     <svg class="w-3.5 h-3.5 text-sec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M7 10l5-6 5 6"></path>
@@ -235,20 +243,20 @@
         <!-- =================================================================
              MAIN CONTENT CONTAINER
              ================================================================= -->
-        <main class="flex-1 px-4 pt-3.5 pb-28">
+        <main class="flex-1 w-full max-w-full min-w-0 px-4 pt-3.5 pb-28">
 
             <!-- =============================================================
                  TAB 1: DIRECTORY VIEW (Default Active)
                  ============================================================= -->
-            <section id="view-directory" class="space-y-3.5">
+            <section id="view-directory" class="w-full max-w-full min-w-0 space-y-3.5">
 
                 <!-- NEXT UP Hero Card -->
-                <div id="next-up-card" onclick="openNextUpEvent()" class="surface-card rounded-3xl p-4.5 p-5 cursor-pointer active:scale-[0.99] transition">
-                    <div class="flex items-start justify-between gap-3">
-                        <div>
+                <div id="next-up-card" onclick="openNextUpEvent()" class="surface-card w-full max-w-full min-w-0 rounded-3xl p-5 cursor-pointer active:scale-[0.99] transition">
+                    <div class="flex items-start justify-between gap-3 min-w-0">
+                        <div class="min-w-0 flex-1">
                             <p class="text-[11px] font-extrabold uppercase tracking-wider accent-text">NEXT UP</p>
-                            <h2 id="hero-title" class="text-[22px] font-extrabold tracking-tight mt-0.5 leading-snug">Mia Jessica</h2>
-                            <p id="hero-subtitle" class="text-xs text-sec mt-1 font-medium">Wednesday, 16 Dec 2026 · Turns 6</p>
+                            <h2 id="hero-title" class="text-[22px] font-extrabold tracking-tight mt-0.5 leading-snug truncate">Mia Jessica</h2>
+                            <p id="hero-subtitle" class="text-xs text-sec mt-1 font-medium truncate">Wednesday, 16 Dec 2026 · Turns 6</p>
                         </div>
                         <span id="hero-badge" class="accent-pill px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide shrink-0">
                             IN 3 DAYS
@@ -264,13 +272,13 @@
                     <div class="border-t border-theme my-4"></div>
 
                     <!-- 3-Column Summary Row -->
-                    <div class="grid grid-cols-3 gap-2">
-                        <div>
-                            <p id="stat-next-30" class="text-base font-extrabold leading-tight">5</p>
-                            <p class="text-[11px] text-sec mt-0.5">Next 30 days</p>
+                    <div class="grid grid-cols-3 gap-2 min-w-0">
+                        <div class="min-w-0">
+                            <p id="stat-next-30" class="text-base font-extrabold leading-tight truncate">5</p>
+                            <p class="text-[11px] text-sec mt-0.5 truncate">Next 30 days</p>
                         </div>
-                        <div>
-                            <p id="stat-total-living" class="text-base font-extrabold leading-tight">27</p>
+                        <div class="min-w-0">
+                            <p id="stat-total-living" class="text-base font-extrabold leading-tight truncate">27</p>
                             <p id="stat-living-sub" class="text-[11px] text-sec mt-0.5 truncate">27 people · 0 pets</p>
                         </div>
                         <div class="min-w-0">
@@ -281,60 +289,60 @@
                 </div>
 
                 <!-- Inline Alert Banner Card -->
-                <div id="inline-alert-card" class="accent-soft-box rounded-2xl p-4 transition">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2 accent-text font-bold text-xs">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <div id="inline-alert-card" class="accent-soft-box w-full max-w-full min-w-0 rounded-2xl p-4 transition">
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                        <div class="flex items-center gap-2 accent-text font-bold text-xs min-w-0">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                                 <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                             </svg>
-                            <span id="inline-alert-count">1 Alert</span>
+                            <span id="inline-alert-count" class="truncate">1 Alert</span>
                         </div>
-                        <button onclick="toggleInlineAlertCollapse()" id="btn-inline-alert-toggle" class="accent-pill px-3 py-1 rounded-xl text-xs font-semibold active:scale-95 transition">
+                        <button onclick="toggleInlineAlertCollapse()" id="btn-inline-alert-toggle" class="accent-pill px-3 py-1 rounded-xl text-xs font-semibold shrink-0 active:scale-95 transition">
                             Hide
                         </button>
                     </div>
 
-                    <div id="inline-alert-body" class="mt-3 pt-3 border-t space-y-2.5" style="border-color: var(--accent-border);">
+                    <div id="inline-alert-body" class="mt-3 pt-3 border-t space-y-2.5 min-w-0" style="border-color: var(--accent-border);">
                         <!-- Alert rows populated dynamically -->
                     </div>
                 </div>
 
                 <!-- Segmented Filter Bar: All (count), People, Pets, Special -->
-                <div class="surface-card rounded-2xl p-1 grid grid-cols-4 gap-1">
-                    <button onclick="setDirectoryFilter('all')" data-filter="all" class="dir-filter-btn py-2 px-1 rounded-xl text-xs font-bold transition truncate" style="background-color: var(--bg-pill-active);">
+                <div class="surface-card w-full max-w-full min-w-0 rounded-2xl p-1 grid grid-cols-4 gap-1">
+                    <button onclick="setDirectoryFilter('all')" data-filter="all" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-bold transition truncate" style="background-color: var(--bg-pill-active);">
                         All (41)
                     </button>
-                    <button onclick="setDirectoryFilter('people')" data-filter="people" class="dir-filter-btn py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
+                    <button onclick="setDirectoryFilter('people')" data-filter="people" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
                         People
                     </button>
-                    <button onclick="setDirectoryFilter('pets')" data-filter="pets" class="dir-filter-btn py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
+                    <button onclick="setDirectoryFilter('pets')" data-filter="pets" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
                         Pets
                     </button>
-                    <button onclick="setDirectoryFilter('special')" data-filter="special" class="dir-filter-btn py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
+                    <button onclick="setDirectoryFilter('special')" data-filter="special" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
                         Special
                     </button>
                 </div>
 
                 <!-- Search & Sort Row -->
-                <div class="flex items-center gap-2.5">
-                    <div class="relative flex-1">
-                        <input type="text" id="directory-search" oninput="renderDirectory()" placeholder="Search..." class="surface-card w-full px-3.5 py-2.5 rounded-xl text-xs focus:outline-none transition">
+                <div class="w-full max-w-full min-w-0 flex items-center gap-2">
+                    <div class="relative flex-1 min-w-0">
+                        <input type="text" id="directory-search" oninput="renderDirectory()" placeholder="Search..." class="surface-card w-full min-w-0 px-3.5 py-2.5 rounded-xl text-xs focus:outline-none transition">
                     </div>
-                    <div class="relative">
-                        <select id="directory-sort" onchange="renderDirectory()" class="surface-card appearance-none pl-3.5 pr-8 py-2.5 rounded-xl text-xs font-semibold focus:outline-none cursor-pointer">
+                    <div class="relative shrink-0">
+                        <select id="directory-sort" onchange="renderDirectory()" class="surface-card appearance-none pl-3 pr-7 py-2.5 rounded-xl text-xs font-semibold focus:outline-none cursor-pointer">
                             <option value="soonest">Soonest</option>
                             <option value="name">Name</option>
                             <option value="age">Age / Date</option>
                         </select>
-                        <svg class="w-3.5 h-3.5 text-sec absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="w-3.5 h-3.5 text-sec absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="6 9 12 15 18 9"></polyline>
                         </svg>
                     </div>
                 </div>
 
                 <!-- Event Cards List -->
-                <div id="directory-list" class="space-y-3">
+                <div id="directory-list" class="w-full max-w-full min-w-0 space-y-3">
                     <!-- Rendered dynamically -->
                 </div>
 
@@ -347,10 +355,10 @@
             <!-- =============================================================
                  TAB 2: CALENDAR VIEW (Vertically Scrolling Monthly Calendar)
                  ============================================================= -->
-            <section id="view-calendar" class="hidden space-y-3">
+            <section id="view-calendar" class="hidden w-full max-w-full min-w-0 space-y-3">
                 <!-- Calendar Top Bar with Legend & Today Button -->
-                <div class="surface-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-sec">
+                <div class="surface-card w-full max-w-full min-w-0 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2.5 min-w-0 text-[11px] font-semibold text-sec">
                         <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full accent-bg"></span>People</span>
                         <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Pets</span>
                         <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>Special</span>
@@ -361,18 +369,18 @@
                 </div>
 
                 <!-- Sticky Mon - Sun Weekday Header -->
-                <div class="sticky top-[61px] z-20 rounded-xl py-2 px-2 grid grid-cols-7 text-center text-[11px] font-bold text-sec border border-theme backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);">
-                    <div>Mon</div>
-                    <div>Tue</div>
-                    <div>Wed</div>
-                    <div>Thu</div>
-                    <div>Fri</div>
-                    <div>Sat</div>
-                    <div>Sun</div>
+                <div class="sticky top-[61px] z-20 w-full max-w-full min-w-0 rounded-xl py-2 px-2 grid grid-cols-7 text-center text-[11px] font-bold text-sec border border-theme backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);">
+                    <div class="min-w-0">Mon</div>
+                    <div class="min-w-0">Tue</div>
+                    <div class="min-w-0">Wed</div>
+                    <div class="min-w-0">Thu</div>
+                    <div class="min-w-0">Fri</div>
+                    <div class="min-w-0">Sat</div>
+                    <div class="min-w-0">Sun</div>
                 </div>
 
                 <!-- Vertically Scrolling Months Stack (-12 months to +24 months) -->
-                <div id="calendar-months-stack" class="space-y-3.5 pb-4">
+                <div id="calendar-months-stack" class="w-full max-w-full min-w-0 space-y-3.5 pb-4">
                     <!-- Rendered dynamically -->
                 </div>
             </section>
@@ -380,20 +388,20 @@
             <!-- =============================================================
                  TAB 3: ALERTS VIEW
                  ============================================================= -->
-            <section id="view-alerts" class="hidden space-y-3.5">
-                <div class="surface-card rounded-3xl p-4">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <h2 class="text-base font-extrabold">Upcoming Alerts</h2>
-                            <p id="alerts-window-desc" class="text-xs text-sec mt-0.5">Events occurring within the next 14 days</p>
+            <section id="view-alerts" class="hidden w-full max-w-full min-w-0 space-y-3.5">
+                <div class="surface-card w-full max-w-full min-w-0 rounded-3xl p-4">
+                    <div class="flex items-center justify-between gap-2 min-w-0">
+                        <div class="min-w-0 flex-1">
+                            <h2 class="text-base font-extrabold truncate">Upcoming Alerts</h2>
+                            <p id="alerts-window-desc" class="text-xs text-sec mt-0.5 truncate">Events occurring within the next 7 days</p>
                         </div>
-                        <button onclick="restoreDismissedAlerts()" id="btn-restore-alerts" class="hidden accent-pill px-3 py-1.5 rounded-xl text-xs font-semibold active:scale-95 transition">
+                        <button onclick="restoreDismissedAlerts()" id="btn-restore-alerts" class="hidden accent-pill px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 active:scale-95 transition">
                             Restore Dismissed
                         </button>
                     </div>
                 </div>
 
-                <div id="alerts-tab-list" class="space-y-3">
+                <div id="alerts-tab-list" class="w-full max-w-full min-w-0 space-y-3">
                     <!-- Rendered dynamically -->
                 </div>
 
@@ -406,21 +414,21 @@
             <!-- =============================================================
                  TAB 4: CHECK VIEW (Date Difference & Target Date Inspector)
                  ============================================================= -->
-            <section id="view-check" class="hidden space-y-3.5">
-                <div class="surface-card rounded-3xl p-4 space-y-4">
-                    <div>
+            <section id="view-check" class="hidden w-full max-w-full min-w-0 space-y-3.5">
+                <div class="surface-card w-full max-w-full min-w-0 rounded-3xl p-4 space-y-4">
+                    <div class="min-w-0">
                         <h2 class="text-base font-extrabold">Date Check</h2>
                         <p class="text-xs text-sec mt-0.5">Calculate days between dates and check ages or events on any day</p>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
+                    <div class="grid grid-cols-2 gap-2.5 min-w-0">
+                        <div class="min-w-0">
                             <label class="block text-[11px] font-bold text-sec mb-1">From Date</label>
-                            <input type="date" id="check-from-date" onchange="renderCheckView()" class="subtle-box w-full px-3 py-2 rounded-xl text-xs font-semibold focus:outline-none">
+                            <input type="date" id="check-from-date" onchange="renderCheckView()" class="subtle-box w-full min-w-0 px-2.5 py-2 rounded-xl text-xs font-semibold focus:outline-none">
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <label class="block text-[11px] font-bold text-sec mb-1">Target Date</label>
-                            <input type="date" id="check-to-date" onchange="renderCheckView()" class="subtle-box w-full px-3 py-2 rounded-xl text-xs font-semibold focus:outline-none">
+                            <input type="date" id="check-to-date" onchange="renderCheckView()" class="subtle-box w-full min-w-0 px-2.5 py-2 rounded-xl text-xs font-semibold focus:outline-none">
                         </div>
                     </div>
 
@@ -453,47 +461,47 @@
              3. BOTTOM NAVIGATION BAR + FLOATING '+' BUTTON
              (4 Tabs: Directory, Calendar, Alerts, Check + '+' Button)
              ================================================================= -->
-        <nav class="fixed bottom-0 w-full max-w-[480px] z-30 border-t border-theme px-3 py-2 flex items-center gap-2 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 95%, transparent);">
-            <div class="flex-1 grid grid-cols-4 gap-1">
+        <nav class="fixed bottom-0 left-0 right-0 mx-auto w-full max-w-[480px] min-w-0 z-30 border-t border-theme px-2.5 py-2 flex items-center gap-1.5 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 95%, transparent);">
+            <div class="flex-1 min-w-0 grid grid-cols-4 gap-0.5">
                 <!-- 1. Directory -->
-                <button id="nav-directory" onclick="switchTab('directory')" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition font-bold" style="background-color: var(--bg-pill-active);">
-                    <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <button id="nav-directory" onclick="switchTab('directory')" class="nav-tab-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl transition font-bold" style="background-color: var(--bg-pill-active);">
+                    <svg class="w-5 h-5 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                         <circle cx="9" cy="7" r="4"></circle>
                         <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                         <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                     </svg>
-                    <span class="text-[11px]">Directory</span>
+                    <span class="text-[10px] sm:text-[11px] truncate max-w-full">Directory</span>
                 </button>
 
                 <!-- 2. Calendar (Replacing Upcoming; Milestones removed) -->
-                <button id="nav-calendar" onclick="switchTab('calendar')" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-sec transition font-semibold">
-                    <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <button id="nav-calendar" onclick="switchTab('calendar')" class="nav-tab-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-sec transition font-semibold">
+                    <svg class="w-5 h-5 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
                         <line x1="16" y1="2" x2="16" y2="6"></line>
                         <line x1="8" y1="2" x2="8" y2="6"></line>
                         <line x1="3" y1="10" x2="21" y2="10"></line>
                     </svg>
-                    <span class="text-[11px]">Calendar</span>
+                    <span class="text-[10px] sm:text-[11px] truncate max-w-full">Calendar</span>
                 </button>
 
                 <!-- 3. Alerts with Accent Count Badge -->
-                <button id="nav-alerts" onclick="switchTab('alerts')" class="nav-tab-btn relative flex flex-col items-center justify-center py-1.5 rounded-2xl text-sec transition font-semibold">
+                <button id="nav-alerts" onclick="switchTab('alerts')" class="nav-tab-btn min-w-0 relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-sec transition font-semibold">
                     <div class="relative">
-                        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg class="w-5 h-5 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                         </svg>
-                        <span id="nav-alert-badge" class="accent-bg absolute -top-1 -right-2.5 min-w-[16px] h-4 px-1 rounded-full text-[10px] font-extrabold flex items-center justify-center">
+                        <span id="nav-alert-badge" class="accent-bg absolute -top-1 -right-2 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-extrabold flex items-center justify-center">
                             1
                         </span>
                     </div>
-                    <span class="text-[11px]">Alerts</span>
+                    <span class="text-[10px] sm:text-[11px] truncate max-w-full">Alerts</span>
                 </button>
 
                 <!-- 4. Check -->
-                <button id="nav-check" onclick="switchTab('check')" class="nav-tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-sec transition font-semibold">
-                    <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <button id="nav-check" onclick="switchTab('check')" class="nav-tab-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-sec transition font-semibold">
+                    <svg class="w-5 h-5 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="4" y="2" width="16" height="20" rx="2"></rect>
                         <line x1="8" y1="6" x2="16" y2="6"></line>
                         <line x1="8" y1="10" x2="10" y2="10"></line>
@@ -505,12 +513,12 @@
                         <line x1="8" y1="18" x2="10" y2="18"></line>
                         <line x1="12" y1="18" x2="16" y2="18"></line>
                     </svg>
-                    <span class="text-[11px]">Check</span>
+                    <span class="text-[10px] sm:text-[11px] truncate max-w-full">Check</span>
                 </button>
             </div>
 
             <!-- Floating Rounded-Square '+' Button on Far Right -->
-            <button onclick="openEventModal()" aria-label="Add Event" class="accent-bg w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg active:scale-95 transition shrink-0">
+            <button onclick="openEventModal()" aria-label="Add Event" class="accent-bg w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg active:scale-95 transition shrink-0">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19"></line>
                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -582,6 +590,7 @@
                         <select id="ev-rule-type" onchange="updateEventFormFields()" class="subtle-box w-full px-3 py-2.5 rounded-xl text-xs font-semibold focus:outline-none">
                             <option value="fixed">Fixed Date</option>
                             <option value="nth_weekday">Nth Weekday of Month</option>
+                            <option value="easter_offset">Easter-Relative Holiday</option>
                         </select>
                     </div>
                 </div>
@@ -591,14 +600,18 @@
                     <label class="block text-[11px] font-bold text-sec mb-1">Victorian Holiday Preset (Optional)</label>
                     <select id="vic-preset-select" onchange="applyVicPreset()" class="subtle-box w-full px-3 py-2 rounded-xl text-xs font-medium focus:outline-none">
                         <option value="">— Custom Special Event —</option>
-                        <option value="new_year">New Year's Day (1 Jan)</option>
-                        <option value="australia_day">Australia Day (26 Jan)</option>
+                        <option value="new_year">New Year's Day (1 Jan, observed Mon)</option>
+                        <option value="australia_day">Australia Day (26 Jan, observed Mon)</option>
                         <option value="labour_day">Labour Day VIC (2nd Mon in March)</option>
+                        <option value="good_friday">Good Friday (Easter -2 days)</option>
+                        <option value="easter_saturday">Saturday before Easter Sunday (Easter -1 day)</option>
+                        <option value="easter_sunday">Easter Sunday</option>
+                        <option value="easter_monday">Easter Monday (Easter +1 day)</option>
                         <option value="anzac_day">ANZAC Day (25 Apr)</option>
                         <option value="kings_bday">King's Birthday VIC (2nd Mon in June)</option>
                         <option value="afl_friday">Friday before AFL Grand Final (Last Fri in Sep)</option>
                         <option value="melb_cup">Melbourne Cup Day (1st Tue in Nov)</option>
-                        <option value="christmas">Christmas Day (25 Dec)</option>
+                        <option value="christmas">Christmas Day (25 Dec, observed Mon/Tue)</option>
                         <option value="boxing_day">Boxing Day (26 Dec, observed Mon/Tue)</option>
                     </select>
                 </div>
@@ -672,6 +685,22 @@
                         </div>
                     </div>
                     <p id="floating-preview-text" class="text-[11px] font-semibold text-sec">Next occurrence: calculating...</p>
+                </div>
+
+                <!-- Easter-Relative Rule Section -->
+                <div id="easter-rule-section" class="hidden accent-soft-box rounded-2xl p-3.5 space-y-3">
+                    <p class="text-xs font-extrabold accent-text">Easter-Relative Holiday Rule</p>
+                    <div>
+                        <label class="block text-[10px] font-bold text-sec mb-1">Offset from Easter Sunday</label>
+                        <select id="rule-easter-offset" onchange="updateEasterPreview()" class="surface-card w-full px-3 py-2 rounded-xl text-xs font-semibold focus:outline-none">
+                            <option value="-2">Good Friday (2 days before Easter Sunday)</option>
+                            <option value="-1">Easter Saturday (1 day before Easter Sunday)</option>
+                            <option value="0">Easter Sunday (0 days offset)</option>
+                            <option value="1">Easter Monday (1 day after Easter Sunday)</option>
+                            <option value="2">Easter Tuesday (2 days after Easter Sunday)</option>
+                        </select>
+                    </div>
+                    <p id="easter-preview-text" class="text-[11px] font-semibold text-sec">Next occurrence: calculating...</p>
                 </div>
 
                 <div>
@@ -754,6 +783,20 @@
                     </button>
                 </div>
 
+                <!-- Victorian Public Holidays Controls -->
+                <div class="subtle-box rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-xs font-bold">Victorian Public Holidays (VIC)</p>
+                            <p class="text-[11px] text-sec">Show all 13 official VIC public holidays in Special</p>
+                        </div>
+                        <input type="checkbox" id="settings-show-vic" checked onchange="toggleShowVicHolidays()" class="w-4 h-4 rounded cursor-pointer" style="accent-color: var(--accent);">
+                    </div>
+                    <button type="button" onclick="restoreVicHolidays(true)" class="accent-pill w-full py-2 rounded-xl text-xs font-bold active:scale-95 transition">
+                        Restore Missing VIC Holidays
+                    </button>
+                </div>
+
                 <!-- Alert Lead Window -->
                 <div>
                     <label class="block text-xs font-bold text-sec mb-1.5">Default Alert Lead Window</label>
@@ -769,13 +812,16 @@
     </div>
 
     <!-- =================================================================
-         BACKUP & RESTORE MODAL (JSON Export / Import)
+         BACKUP & RESTORE MODAL (Multi-Format Export, Import & Recovery)
          ================================================================= -->
     <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-        <div class="surface-card rounded-3xl w-full max-w-[420px] overflow-hidden shadow-2xl">
-            <div class="flex items-center justify-between px-5 py-4 border-b border-theme">
-                <h2 class="text-base font-extrabold">Backup & Restore</h2>
-                <button onclick="closeBackupModal()" class="subtle-box p-1.5 rounded-xl text-sec hover:opacity-80 transition">
+        <div class="surface-card rounded-3xl w-full max-w-[450px] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-theme shrink-0">
+                <div>
+                    <h2 class="text-base font-extrabold">Backup, Import & Recovery</h2>
+                    <p class="text-[11px] text-sec">Export or restore from JSON, CSV, iCal (.ics), text, or local storage</p>
+                </div>
+                <button onclick="closeBackupModal()" class="subtle-box p-1.5 rounded-xl text-sec hover:opacity-80 transition shrink-0">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -783,26 +829,113 @@
                 </button>
             </div>
 
-            <div class="p-5 space-y-4">
-                <p class="text-xs text-sec">Export your Daycount entries as JSON or paste a JSON backup below to restore.</p>
-
-                <div class="flex gap-2">
-                    <button type="button" onclick="exportBackupJSON()" class="accent-bg flex-1 py-2.5 rounded-xl text-xs font-bold transition">
-                        Copy JSON Backup
-                    </button>
-                    <button type="button" onclick="resetToSampleData()" class="subtle-box px-3.5 py-2.5 rounded-xl text-xs font-bold text-sec hover:opacity-80 transition">
-                        Reset Demo Data
-                    </button>
+            <div class="p-5 space-y-5 overflow-y-auto">
+                <!-- 1. EXPORT OPTIONS -->
+                <div class="space-y-2">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-sec">1. Export Data</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="downloadBackupJSON()" class="accent-bg py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Download JSON</span>
+                        </button>
+                        <button type="button" onclick="downloadBackupCSV()" class="subtle-box py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-85 transition">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="9" y1="21" x2="9" y2="9"></line>
+                            </svg>
+                            <span>Export CSV</span>
+                        </button>
+                        <button type="button" onclick="downloadBackupICS()" class="subtle-box py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-85 transition">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span>Export .ics</span>
+                        </button>
+                        <button type="button" onclick="copyBackupJSON()" class="subtle-box py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-85 transition">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>Copy JSON</span>
+                        </button>
+                    </div>
                 </div>
 
-                <div>
-                    <label class="block text-[11px] font-bold text-sec mb-1">JSON Data</label>
-                    <textarea id="backup-json-area" rows="5" placeholder="Paste backup JSON here..." class="subtle-box w-full p-3 rounded-xl text-[11px] font-mono focus:outline-none"></textarea>
+                <!-- 2. IMPORT MODE TOGGLE -->
+                <div class="space-y-2 pt-2 border-t border-theme">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-sec">2. Import Data</p>
+                        <div class="subtle-box p-0.5 rounded-xl flex items-center text-[11px] font-bold">
+                            <button type="button" id="import-mode-merge" onclick="setImportMode('merge')" class="px-2.5 py-1 rounded-lg accent-bg transition">
+                                Merge
+                            </button>
+                            <button type="button" id="import-mode-replace" onclick="setImportMode('replace')" class="px-2.5 py-1 rounded-lg text-sec transition">
+                                Replace All
+                            </button>
+                        </div>
+                    </div>
+                    <p id="import-mode-hint" class="text-[11px] text-sec">Merge adds new entries and updates matching names without deleting existing data.</p>
+
+                    <!-- File Upload Buttons (JSON, CSV/TXT, ICS) -->
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                        <label class="accent-soft-box py-2.5 px-2 rounded-xl text-center cursor-pointer hover:opacity-90 active:scale-95 transition">
+                            <span class="block text-xs font-extrabold accent-text">JSON File</span>
+                            <span class="block text-[10px] text-sec mt-0.5">.json backup</span>
+                            <input type="file" accept=".json,application/json" onchange="handleImportFile(event, 'json')" class="hidden">
+                        </label>
+                        <label class="accent-soft-box py-2.5 px-2 rounded-xl text-center cursor-pointer hover:opacity-90 active:scale-95 transition">
+                            <span class="block text-xs font-extrabold accent-text">CSV / Text</span>
+                            <span class="block text-[10px] text-sec mt-0.5">.csv or .txt</span>
+                            <input type="file" accept=".csv,.txt,text/csv,text/plain" onchange="handleImportFile(event, 'csv')" class="hidden">
+                        </label>
+                        <label class="accent-soft-box py-2.5 px-2 rounded-xl text-center cursor-pointer hover:opacity-90 active:scale-95 transition">
+                            <span class="block text-xs font-extrabold accent-text">Calendar</span>
+                            <span class="block text-[10px] text-sec mt-0.5">.ics iCal</span>
+                            <input type="file" accept=".ics,text/calendar" onchange="handleImportFile(event, 'ics')" class="hidden">
+                        </label>
+                    </div>
+
+                    <!-- Paste JSON or Bulk Text / CSV -->
+                    <div class="pt-1 space-y-2">
+                        <label class="block text-[11px] font-bold text-sec">Or Paste JSON, CSV, or Lines (e.g. <span class="font-mono">Mia Jessica, 2020-12-16, people</span>)</label>
+                        <textarea id="backup-json-area" rows="4" placeholder="Paste Daycount JSON backup, CSV rows, or 'Name - DD/MM/YYYY' lines here..." class="subtle-box w-full p-3 rounded-xl text-[11px] font-mono focus:outline-none"></textarea>
+                        <button type="button" onclick="importPastedContent()" class="accent-bg w-full py-2.5 rounded-xl text-xs font-bold transition">
+                            Import Pasted Data
+                        </button>
+                    </div>
                 </div>
 
-                <button type="button" onclick="importBackupJSON()" class="accent-pill w-full py-2.5 rounded-xl text-xs font-bold transition">
-                    Import & Restore JSON
-                </button>
+                <!-- 3. SCAN & RECOVER LOCAL STORAGE -->
+                <div class="space-y-2.5 pt-3 border-t border-theme">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-sec">3. Browser Storage Recovery</p>
+                            <p class="text-[11px] text-sec">Recover saved entries from previous versions in this browser</p>
+                        </div>
+                        <button type="button" onclick="scanLocalStorageBackups(true)" class="accent-pill px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 active:scale-95 transition">
+                            Scan Storage
+                        </button>
+                    </div>
+                    <div id="storage-recovery-list" class="space-y-2">
+                        <!-- Populated dynamically when scanning localStorage -->
+                    </div>
+                    <div class="pt-1 flex items-center justify-between gap-2">
+                        <button type="button" onclick="restoreVicHolidays(true)" class="text-[11px] font-bold accent-text underline hover:opacity-80 transition">
+                            Restore VIC Holidays
+                        </button>
+                        <button type="button" onclick="resetToSampleData()" class="text-[11px] font-semibold text-sec underline hover:opacity-80 transition">
+                            Reset to default sample dataset
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -818,21 +951,204 @@
          */
         const STORAGE_EVENTS = 'daycount_data_v6';
         const STORAGE_PREFS = 'daycount_prefs_v6';
+        const LEGACY_KEYS = [
+            'daycount_events',
+            'daycount_data',
+            'daycount_entries',
+            'daycount_v1',
+            'daycount_v2',
+            'daycount_v3',
+            'daycount_v4',
+            'daycount_v5',
+            'daycount_data_v1',
+            'daycount_data_v2',
+            'daycount_data_v3',
+            'daycount_data_v4',
+            'daycount_data_v5',
+            'events',
+            'birthdays'
+        ];
 
         let entries = [];
+        let importMode = 'merge'; // 'merge' (default safe) or 'replace'
         let prefs = {
             darkMode: false,
             accent: 'teal',
             alertDays: 7,
             dismissedAlerts: [],
-            alertBannerCollapsed: false
+            alertBannerCollapsed: false,
+            showVicHolidays: true
         };
 
         let activeTab = 'directory';
         let activeFilter = 'all';
 
         /**
-         * Pre-seeded Dataset matching the screenshot + Victorian Public Holidays
+         * Complete Official Victorian (VIC, Australia) Public Holidays Catalog
+         */
+        function getVictorianHolidaysCatalog() {
+            return [
+                {
+                    id: 'vic-new-year',
+                    vicCode: 'new_year',
+                    isVicHoliday: true,
+                    title: "New Year's Day",
+                    category: 'special',
+                    ruleType: 'fixed',
+                    date: '2000-01-01',
+                    recurring: true,
+                    observedWeekend: true,
+                    note: '1 January (observed Mon if weekend)'
+                },
+                {
+                    id: 'vic-australia-day',
+                    vicCode: 'australia_day',
+                    isVicHoliday: true,
+                    title: 'Australia Day',
+                    category: 'special',
+                    ruleType: 'fixed',
+                    date: '2000-01-26',
+                    recurring: true,
+                    observedWeekend: true,
+                    note: '26 January (observed Mon if weekend)'
+                },
+                {
+                    id: 'vic-labour-day',
+                    vicCode: 'labour_day',
+                    isVicHoliday: true,
+                    title: 'Labour Day',
+                    category: 'special',
+                    ruleType: 'nth_weekday',
+                    nth: 2,
+                    weekday: 1,
+                    month: 2, // March
+                    recurring: true,
+                    note: 'VIC Public Holiday · 2nd Monday in March'
+                },
+                {
+                    id: 'vic-good-friday',
+                    vicCode: 'good_friday',
+                    isVicHoliday: true,
+                    title: 'Good Friday',
+                    category: 'special',
+                    ruleType: 'easter_offset',
+                    easterOffset: -2,
+                    recurring: true,
+                    note: 'VIC Public Holiday · Friday before Easter Sunday'
+                },
+                {
+                    id: 'vic-easter-saturday',
+                    vicCode: 'easter_saturday',
+                    isVicHoliday: true,
+                    title: 'Saturday before Easter Sunday',
+                    category: 'special',
+                    ruleType: 'easter_offset',
+                    easterOffset: -1,
+                    recurring: true,
+                    note: 'VIC Public Holiday · Easter Saturday'
+                },
+                {
+                    id: 'vic-easter-sunday',
+                    vicCode: 'easter_sunday',
+                    isVicHoliday: true,
+                    title: 'Easter Sunday',
+                    category: 'special',
+                    ruleType: 'easter_offset',
+                    easterOffset: 0,
+                    recurring: true,
+                    note: 'VIC Public Holiday · Western Easter Sunday'
+                },
+                {
+                    id: 'vic-easter-monday',
+                    vicCode: 'easter_monday',
+                    isVicHoliday: true,
+                    title: 'Easter Monday',
+                    category: 'special',
+                    ruleType: 'easter_offset',
+                    easterOffset: 1,
+                    recurring: true,
+                    note: 'VIC Public Holiday · Monday after Easter Sunday'
+                },
+                {
+                    id: 'vic-anzac-day',
+                    vicCode: 'anzac_day',
+                    isVicHoliday: true,
+                    title: 'ANZAC Day',
+                    category: 'special',
+                    ruleType: 'fixed',
+                    date: '2000-04-25',
+                    recurring: true,
+                    observedWeekend: false,
+                    note: '25 April'
+                },
+                {
+                    id: 'vic-kings-birthday',
+                    vicCode: 'kings_bday',
+                    isVicHoliday: true,
+                    title: "King's Birthday",
+                    category: 'special',
+                    ruleType: 'nth_weekday',
+                    nth: 2,
+                    weekday: 1,
+                    month: 5, // June
+                    recurring: true,
+                    note: 'VIC Public Holiday · 2nd Monday in June'
+                },
+                {
+                    id: 'vic-afl-friday',
+                    vicCode: 'afl_friday',
+                    isVicHoliday: true,
+                    title: 'Friday before the AFL Grand Final',
+                    category: 'special',
+                    ruleType: 'nth_weekday',
+                    nth: -1,
+                    weekday: 5,
+                    month: 8, // September (last Friday before final Saturday of Sept)
+                    recurring: true,
+                    note: 'VIC Public Holiday · Friday before AFL Grand Final'
+                },
+                {
+                    id: 'vic-melbourne-cup',
+                    vicCode: 'melb_cup',
+                    isVicHoliday: true,
+                    title: 'Melbourne Cup Day',
+                    category: 'special',
+                    ruleType: 'nth_weekday',
+                    nth: 1,
+                    weekday: 2,
+                    month: 10, // November
+                    recurring: true,
+                    note: 'VIC Public Holiday · 1st Tuesday in November'
+                },
+                {
+                    id: 'vic-christmas-day',
+                    vicCode: 'christmas',
+                    isVicHoliday: true,
+                    title: 'Christmas Day',
+                    category: 'special',
+                    ruleType: 'fixed',
+                    date: '2000-12-25',
+                    recurring: true,
+                    observedWeekend: true,
+                    note: '25 December (observed Mon/Tue if weekend)'
+                },
+                {
+                    id: 'vic-boxing-day',
+                    vicCode: 'boxing_day',
+                    isVicHoliday: true,
+                    title: 'Boxing Day',
+                    category: 'special',
+                    ruleType: 'fixed',
+                    date: '2000-12-26',
+                    recurring: true,
+                    observedWeekend: true,
+                    note: '26 Dec (observed Mon/Tue if weekend)'
+                }
+            ];
+        }
+
+        /**
+         * Pre-seeded Dataset: Mia Jessica + All 13 Official Victorian Public Holidays + People
          */
         function createSeedEntries() {
             const items = [
@@ -846,100 +1162,7 @@
                     observedWeekend: false,
                     note: ''
                 },
-                {
-                    id: 'ev-xmas',
-                    title: 'Christmas Day',
-                    category: 'special',
-                    ruleType: 'fixed',
-                    date: '2000-12-25',
-                    recurring: true,
-                    observedWeekend: false,
-                    note: '25 December'
-                },
-                {
-                    id: 'ev-boxing',
-                    title: 'Boxing Day',
-                    category: 'special',
-                    ruleType: 'fixed',
-                    date: '2000-12-26',
-                    recurring: true,
-                    observedWeekend: true,
-                    note: '26 Dec (observed Mon/Tue if weekend)'
-                },
-                {
-                    id: 'ev-newyear',
-                    title: "New Year's Day",
-                    category: 'special',
-                    ruleType: 'fixed',
-                    date: '2000-01-01',
-                    recurring: true,
-                    observedWeekend: true,
-                    note: '1 January'
-                },
-                {
-                    id: 'ev-ausday',
-                    title: 'Australia Day',
-                    category: 'special',
-                    ruleType: 'fixed',
-                    date: '2000-01-26',
-                    recurring: true,
-                    observedWeekend: true,
-                    note: '26 January'
-                },
-                {
-                    id: 'ev-labour',
-                    title: 'Labour Day (VIC)',
-                    category: 'special',
-                    ruleType: 'nth_weekday',
-                    nth: 2,
-                    weekday: 1,
-                    month: 2, // March
-                    recurring: true,
-                    note: '2nd Monday of March'
-                },
-                {
-                    id: 'ev-anzac',
-                    title: 'ANZAC Day',
-                    category: 'special',
-                    ruleType: 'fixed',
-                    date: '2000-04-25',
-                    recurring: true,
-                    observedWeekend: false,
-                    note: '25 April'
-                },
-                {
-                    id: 'ev-kings',
-                    title: "King's Birthday (VIC)",
-                    category: 'special',
-                    ruleType: 'nth_weekday',
-                    nth: 2,
-                    weekday: 1,
-                    month: 5, // June
-                    recurring: true,
-                    note: '2nd Monday of June'
-                },
-                {
-                    id: 'ev-afl',
-                    title: 'AFL Grand Final Friday',
-                    category: 'special',
-                    ruleType: 'nth_weekday',
-                    nth: -1,
-                    weekday: 5,
-                    month: 8, // September
-                    recurring: true,
-                    note: 'Last Friday of September'
-                },
-                {
-                    id: 'ev-cup',
-                    title: 'Melbourne Cup Day',
-                    category: 'special',
-                    ruleType: 'nth_weekday',
-                    nth: 1,
-                    weekday: 2,
-                    month: 10, // November
-                    recurring: true,
-                    note: '1st Tuesday of November'
-                },
+                ...getVictorianHolidaysCatalog(),
                 {
                     id: 'ev-liam',
                     title: 'Liam Carter',
@@ -982,7 +1205,6 @@
                 }
             ];
 
-            // Additional family/friends entries so directory count mirrors a rich contact list
             const extraPeople = [
                 ['Ethan Brooks', '1990-02-18'],
                 ['Sophie Taylor', '1995-04-09'],
@@ -990,7 +1212,7 @@
                 ['Ava Robinson', '1999-07-19'],
                 ['Mason Walker', '1985-08-03'],
                 ['Isabella White', '1992-09-12'],
-                ['jack Harris', '1989-10-29'],
+                ['Jack Harris', '1989-10-29'],
                 ['Grace Martin', '1997-11-08'],
                 ['Henry Clark', '1983-01-30'],
                 ['Ruby Lewis', '2001-02-24'],
@@ -1000,7 +1222,7 @@
                 ['Ella Scott', '1994-08-15'],
                 ['Charlie Green', '1991-09-28'],
                 ['Matilda Adams', '2002-10-11'],
-                ['archie Baker', '1984-11-19'],
+                ['Archie Baker', '1984-11-19'],
                 ['Zoe Nelson', '1996-03-07'],
                 ['Toby Hill', '1990-05-29'],
                 ['Sienna Campbell', '1999-08-31'],
@@ -1103,6 +1325,32 @@
         }
 
         /**
+         * Anonymous Gregorian Computus Algorithm for Western Easter Sunday
+         */
+        function getEasterSunday(year) {
+            const a = year % 19;
+            const b = Math.floor(year / 100);
+            const c = year % 100;
+            const d = Math.floor(b / 4);
+            const e = b % 4;
+            const f = Math.floor((b + 8) / 25);
+            const g = Math.floor((b - f + 1) / 3);
+            const h = (19 * a + b - d - g + 15) % 30;
+            const i = Math.floor(c / 4);
+            const k = c % 4;
+            const l = (32 + 2 * e + 2 * i - h - k) % 7;
+            const m = Math.floor((a + 11 * h + 22 * l) / 451);
+            const month = Math.floor((h + l - 7 * m + 114) / 31) - 1; // 0-indexed
+            const day = ((h + l - 7 * m + 114) % 31) + 1;
+            return new Date(year, month, day);
+        }
+
+        function getEasterOffsetDate(year, offsetDays) {
+            const easter = getEasterSunday(year);
+            return new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() + Number(offsetDays || 0));
+        }
+
+        /**
          * Observed Weekend Shift (Saturday -> Monday, Sunday -> Monday/Tuesday)
          */
         function applyObservedRule(dateObj, enabled) {
@@ -1123,6 +1371,36 @@
         function resolveEntry(ev) {
             const today = getToday();
             const currentYear = today.getFullYear();
+
+            if (ev.ruleType === 'easter_offset') {
+                const offset = Number(ev.easterOffset ?? 0);
+                let nextDate = getEasterOffsetDate(currentYear, offset);
+                let prevDate = getEasterOffsetDate(currentYear - 1, offset);
+                if (nextDate < today) {
+                    prevDate = nextDate;
+                    nextDate = getEasterOffsetDate(currentYear + 1, offset);
+                }
+
+                const daysUntil = diffDays(today, nextDate);
+                const cycleTotal = Math.max(1, diffDays(prevDate, nextDate));
+                const cycleElapsed = Math.max(0, diffDays(prevDate, today));
+                const progressPct = daysUntil === 0 ? 100 : Math.min(99, Math.max(1, Math.round((cycleElapsed / cycleTotal) * 100)));
+                const weekdayName = nextDate.toLocaleDateString('en-AU', { weekday: 'long' });
+                const dateFormatted = nextDate.toLocaleDateString('en-AU', { day: 'numeric', month: 'long' });
+
+                return {
+                    nextDate,
+                    daysUntil,
+                    daysText: formatDaysFull(daysUntil),
+                    heroBadgeText: daysUntil === 0 ? 'TODAY' : `IN ${formatDaysFull(daysUntil).toUpperCase()}`,
+                    rightSubLabel: weekdayName,
+                    subtitle: ev.note || `${dateFormatted} · Easter Holiday`,
+                    heroSub: `${nextDate.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })} · ${weekdayName}`,
+                    progressPct,
+                    currentAge: null,
+                    turningAge: null
+                };
+            }
 
             if (ev.ruleType === 'nth_weekday') {
                 let nextDate = getNthWeekdayOfMonth(currentYear, Number(ev.month), Number(ev.weekday), Number(ev.nth));
@@ -1273,7 +1551,12 @@
             const d = dateObj.getDate();
             const iso = formatISO(dateObj);
 
-            return entries.filter(ev => {
+            return getVisibleEntries().filter(ev => {
+                if (ev.ruleType === 'easter_offset') {
+                    const matchDate = getEasterOffsetDate(y, Number(ev.easterOffset ?? 0));
+                    return matchDate.getFullYear() === y && matchDate.getMonth() === m && matchDate.getDate() === d;
+                }
+
                 if (ev.ruleType === 'nth_weekday') {
                     if (Number(ev.month) !== m) return false;
                     const matchDate = getNthWeekdayOfMonth(y, m, Number(ev.weekday), Number(ev.nth));
@@ -1371,14 +1654,190 @@
 
         /**
          * =====================================================================
-         * RENDER DIRECTORY TAB (Hero Next Up, Alert Card, Filters, List)
+         * STORAGE, SCHEMA NORMALIZATION & AUTOMATIC LEGACY RECOVERY
          * =====================================================================
          */
-        let currentHeroEventId = null;
+        function normalizeCategory(rawCat, rawType) {
+            const c = String(rawCat || rawType || '').toLowerCase().trim();
+            if (c.includes('pet') || c.includes('dog') || c.includes('cat') || c.includes('animal')) return 'pets';
+            if (c.includes('special') || c.includes('holiday') || c.includes('event') || c.includes('milestone') || c.includes('public')) return 'special';
+            return 'people';
+        }
 
-        function openNextUpEvent() {
-            if (currentHeroEventId) {
-                openEventModal(currentHeroEventId);
+        function normalizeDateString(raw) {
+            if (!raw) return null;
+            const s = String(raw).trim();
+            // YYYY-MM-DD or YYYY/MM/DD
+            let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+            if (m) {
+                return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+            }
+            // DD/MM/YYYY or DD-MM-YYYY (Australian format)
+            m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+            if (m) {
+                return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+            }
+            // YYYYMMDD (iCal DTSTART)
+            m = s.match(/^(\d{4})(\d{2})(\d{2})/);
+            if (m) {
+                return `${m[1]}-${m[2]}-${m[3]}`;
+            }
+            const parsed = new Date(s);
+            if (!isNaN(parsed.getTime())) {
+                return formatISO(parsed);
+            }
+            return null;
+        }
+
+        function normalizeEventObject(raw, idx = 0) {
+            if (!raw || typeof raw !== 'object') return null;
+            const title = String(raw.title || raw.name || raw.label || raw.summary || '').trim();
+            if (!title) return null;
+
+            const category = normalizeCategory(raw.category, raw.type);
+            const isEasterRule = raw.ruleType === 'easter_offset' || raw.rule === 'easter_offset' || raw.easterOffset !== undefined;
+            const ruleType = isEasterRule
+                ? 'easter_offset'
+                : (raw.ruleType === 'nth_weekday' || raw.rule === 'nth_weekday' || (raw.nth !== undefined && raw.weekday !== undefined && raw.month !== undefined))
+                    ? 'nth_weekday'
+                    : 'fixed';
+
+            if (ruleType === 'easter_offset') {
+                return {
+                    id: raw.id || `ev-imp-${Date.now()}-${idx}`,
+                    vicCode: raw.vicCode || undefined,
+                    isVicHoliday: Boolean(raw.isVicHoliday),
+                    title,
+                    category: 'special',
+                    ruleType: 'easter_offset',
+                    easterOffset: Number(raw.easterOffset ?? 0),
+                    recurring: true,
+                    note: String(raw.note || raw.notes || raw.description || '').trim()
+                };
+            }
+
+            if (ruleType === 'nth_weekday') {
+                return {
+                    id: raw.id || `ev-imp-${Date.now()}-${idx}`,
+                    vicCode: raw.vicCode || undefined,
+                    isVicHoliday: Boolean(raw.isVicHoliday),
+                    title,
+                    category: 'special',
+                    ruleType: 'nth_weekday',
+                    nth: Number(raw.nth ?? 1),
+                    weekday: Number(raw.weekday ?? 1),
+                    month: Number(raw.month ?? 0),
+                    recurring: true,
+                    note: String(raw.note || raw.notes || raw.description || '').trim()
+                };
+            }
+
+            let dateISO = normalizeDateString(raw.date || raw.dob || raw.birthDate || raw.startDate);
+            if (!dateISO && raw.month && raw.day) {
+                const yr = raw.year || 2000;
+                dateISO = `${yr}-${String(raw.month).padStart(2, '0')}-${String(raw.day).padStart(2, '0')}`;
+            }
+            if (!dateISO) return null;
+
+            return {
+                id: raw.id || `ev-imp-${Date.now()}-${idx}`,
+                vicCode: raw.vicCode || undefined,
+                isVicHoliday: Boolean(raw.isVicHoliday),
+                title,
+                category,
+                ruleType: 'fixed',
+                date: dateISO,
+                recurring: raw.recurring !== undefined ? Boolean(raw.recurring) : true,
+                observedWeekend: Boolean(raw.observedWeekend || raw.observed),
+                note: String(raw.note || raw.notes || raw.description || '').trim()
+            };
+        }
+        function ensureVictorianHolidaysSeeded(forceNotify = false) {
+            const catalog = getVictorianHolidaysCatalog();
+            let addedCount = 0;
+
+            catalog.forEach(vicItem => {
+                const exists = entries.some(e =>
+                    e.id === vicItem.id ||
+                    e.vicCode === vicItem.vicCode ||
+                    (e.category === 'special' && e.title.trim().toLowerCase() === vicItem.title.trim().toLowerCase())
+                );
+                if (!exists) {
+                    entries.push({ ...vicItem });
+                    addedCount++;
+                }
+            });
+
+            if (addedCount > 0) {
+                saveEntries();
+                if (forceNotify) {
+                    showToast(`Restored ${addedCount} Victorian public ${addedCount === 1 ? 'holiday' : 'holidays'}`);
+                }
+            } else if (forceNotify) {
+                showToast('All 13 Victorian public holidays are already present');
+            }
+            return addedCount;
+        }
+
+        function restoreVicHolidays(notify = true) {
+            prefs.showVicHolidays = true;
+            const chk = document.getElementById('settings-show-vic');
+            if (chk) chk.checked = true;
+            savePrefs();
+            ensureVictorianHolidaysSeeded(notify);
+            renderAll();
+        }
+
+        function toggleShowVicHolidays() {
+            prefs.showVicHolidays = document.getElementById('settings-show-vic').checked;
+            savePrefs();
+            renderAll();
+            showToast(prefs.showVicHolidays ? 'Showing VIC Public Holidays' : 'Hidden VIC Public Holidays');
+        }
+
+        function getVisibleEntries() {
+            if (prefs.showVicHolidays !== false) return entries;
+            return entries.filter(ev => !ev.isVicHoliday && !(ev.id && ev.id.startsWith('vic-')));
+        }
+
+        function loadState() {
+            let migratedCount = 0;
+            try {
+                const savedEntries = localStorage.getItem(STORAGE_EVENTS);
+                if (savedEntries) {
+                    const parsed = extractEventsFromParsed(JSON.parse(savedEntries));
+                    if (parsed.length > 0) {
+                        entries = parsed;
+                    }
+                }
+
+                // Automatic Legacy Migration: check older keys if current store is empty
+                const backups = findAllStorageBackups().filter(b => !b.isCurrent);
+                if (backups.length > 0 && entries.length === 0) {
+                    backups.sort((a, b) => b.count - a.count);
+                    entries = backups[0].items;
+                    migratedCount = entries.length;
+                    saveEntries();
+                }
+
+                if (entries.length === 0) {
+                    entries = createSeedEntries();
+                    saveEntries();
+                } else {
+                    // Always auto-seed any missing official Victorian Public Holidays
+                    ensureVictorianHolidaysSeeded(false);
+                }
+
+                const savedPrefs = localStorage.getItem(STORAGE_PREFS);
+                if (savedPrefs) {
+                    prefs = { ...prefs, ...JSON.parse(savedPrefs) };
+                }
+            } catch (err) {
+                entries = createSeedEntries();
+            }
+            applyThemeAndAccent();
+            if (migratedCount > 0) {
+                setTimeout(() => showToast(`Recovered ${migratedCount} saved entries`), 400);
             }
         }
 
@@ -1422,7 +1881,8 @@
         }
 
         function renderDirectory() {
-            const resolvedAll = entries.map(ev => ({ ev, meta: resolveEntry(ev) }));
+            const visibleEntries = getVisibleEntries();
+            const resolvedAll = visibleEntries.map(ev => ({ ev, meta: resolveEntry(ev) }));
 
             // Sort soonest upcoming first
             const upcomingSorted = [...resolvedAll]
@@ -1433,8 +1893,8 @@
             const heroItem = upcomingSorted[0];
             const secondItem = upcomingSorted[1];
             const next30Count = upcomingSorted.filter(item => item.meta.daysUntil <= 30).length;
-            const peopleCount = entries.filter(e => e.category === 'people').length;
-            const petsCount = entries.filter(e => e.category === 'pets').length;
+            const peopleCount = visibleEntries.filter(e => e.category === 'people').length;
+            const petsCount = visibleEntries.filter(e => e.category === 'pets').length;
 
             if (heroItem) {
                 currentHeroEventId = heroItem.ev.id;
@@ -1442,6 +1902,22 @@
                 document.getElementById('hero-subtitle').textContent = heroItem.meta.heroSub;
                 document.getElementById('hero-badge').textContent = heroItem.meta.heroBadgeText;
                 document.getElementById('hero-progress-bar').style.width = `${heroItem.meta.progressPct}%`;
+            }
+
+            document.getElementById('stat-next-30').textContent = String(next30Count);
+            document.getElementById('stat-total-living').textContent = String(peopleCount + petsCount);
+            document.getElementById('stat-living-sub').textContent = `${peopleCount} people · ${petsCount} pets`;
+
+            if (secondItem) {
+                const shortDate = secondItem.meta.nextDate.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+                document.getElementById('stat-second-title').textContent = secondItem.ev.title;
+                document.getElementById('stat-second-sub').textContent = `${shortDate} · ${secondItem.meta.daysText}`;
+            }
+
+            // Update "All (count)" label
+            const allBtn = document.querySelector('.dir-filter-btn[data-filter="all"]');
+            if (allBtn) {
+                allBtn.textContent = `All (${visibleEntries.length})`;
             }
 
             document.getElementById('stat-next-30').textContent = String(next30Count);
@@ -1521,10 +1997,10 @@
                 card.className = 'surface-card rounded-3xl p-4 cursor-pointer active:scale-[0.99] transition';
 
                 card.innerHTML = `
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="flex items-center justify-between gap-3 min-w-0">
+                        <div class="flex items-center gap-3.5 min-w-0 flex-1">
                             ${leftBadgeHTML}
-                            <div class="min-w-0">
+                            <div class="min-w-0 flex-1">
                                 <h3 class="text-[15px] font-extrabold truncate">${escapeHTML(ev.title)}</h3>
                                 <p class="text-xs text-sec mt-0.5 truncate">${escapeHTML(meta.subtitle)}</p>
                             </div>
@@ -1538,9 +2014,9 @@
 
                     <div class="border-t border-theme my-3"></div>
 
-                    <div class="flex items-center justify-between text-xs text-sec font-medium">
-                        <span>${nextDateFull}</span>
-                        <span>${meta.progressPct}%</span>
+                    <div class="flex items-center justify-between gap-2 min-w-0 text-xs text-sec font-medium">
+                        <span class="truncate">${nextDateFull}</span>
+                        <span class="shrink-0">${meta.progressPct}%</span>
                     </div>
                 `;
                 listEl.appendChild(card);
@@ -1554,7 +2030,7 @@
          */
         function renderAlertsUI() {
             const leadDays = Number(prefs.alertDays || 7);
-            const activeAlerts = entries
+            const activeAlerts = getVisibleEntries()
                 .map(ev => ({ ev, meta: resolveEntry(ev) }))
                 .filter(({ ev, meta }) => meta.daysUntil >= 0 && meta.daysUntil <= leadDays && !prefs.dismissedAlerts.includes(ev.id))
                 .sort((a, b) => a.meta.daysUntil - b.meta.daysUntil);
@@ -1595,13 +2071,13 @@
                         });
 
                         const row = document.createElement('div');
-                        row.className = 'flex items-center justify-between gap-3';
+                        row.className = 'flex items-center justify-between gap-3 min-w-0';
                         row.innerHTML = `
-                            <div onclick="openEventModal('${ev.id}')" class="min-w-0 cursor-pointer">
+                            <div onclick="openEventModal('${ev.id}')" class="min-w-0 flex-1 cursor-pointer">
                                 <p class="text-xs font-extrabold truncate">
                                     ${escapeHTML(ev.title)} <span class="accent-text font-bold">· ${meta.daysUntil === 0 ? 'Today' : `In ${meta.daysText}`}</span>
                                 </p>
-                                <p class="text-xs text-sec mt-0.5">${dateStr}</p>
+                                <p class="text-xs text-sec mt-0.5 truncate">${dateStr}</p>
                             </div>
                             <button onclick="dismissAlert('${ev.id}')" class="surface-card px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 hover:opacity-85 active:scale-95 transition">
                                 Dismiss
@@ -1613,16 +2089,12 @@
             }
 
             // Alerts Tab List
-            document.getElementById('alerts-window-desc').textContent = `Events occurring within the next ${formatDaysFull(leadDays)}`;
-            const restoreBtn = document.getElementById('btn-restore-alerts');
-            if (prefs.dismissedAlerts.length > 0) {
-                restoreBtn.classList.remove('hidden');
-            } else {
-                restoreBtn.classList.add('hidden');
-            }
-
             const tabList = document.getElementById('alerts-tab-list');
             const tabEmpty = document.getElementById('alerts-tab-empty');
+            const restoreBtn = document.getElementById('btn-restore-alerts');
+            document.getElementById('alerts-window-desc').textContent = `Events occurring within the next ${formatDaysFull(leadDays)}`;
+
+            restoreBtn.classList.toggle('hidden', prefs.dismissedAlerts.length === 0);
             tabList.innerHTML = '';
 
             if (activeAlerts.length === 0) {
@@ -1638,14 +2110,18 @@
                     });
 
                     const card = document.createElement('div');
-                    card.className = 'surface-card rounded-3xl p-4 flex items-center justify-between gap-3';
+                    card.className = 'surface-card rounded-3xl p-4 flex items-center justify-between gap-3 min-w-0';
                     card.innerHTML = `
-                        <div onclick="openEventModal('${ev.id}')" class="min-w-0 cursor-pointer">
-                            <p class="text-sm font-extrabold truncate">${escapeHTML(ev.title)}</p>
-                            <p class="text-xs font-bold accent-text mt-0.5">${meta.daysUntil === 0 ? 'Happening Today' : `In ${meta.daysText}`} · ${meta.rightSubLabel}</p>
-                            <p class="text-xs text-sec mt-0.5">${dateStr}</p>
+                        <div onclick="openEventModal('${ev.id}')" class="min-w-0 flex-1 cursor-pointer">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-sm font-extrabold truncate">${escapeHTML(ev.title)}</h3>
+                                <span class="accent-pill px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0">
+                                    ${meta.daysUntil === 0 ? 'Today' : `In ${meta.daysText}`}
+                                </span>
+                            </div>
+                            <p class="text-xs text-sec mt-1 truncate">${dateStr} · ${meta.rightSubLabel}</p>
                         </div>
-                        <button onclick="dismissAlert('${ev.id}')" class="subtle-box px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 hover:opacity-80 active:scale-95 transition">
+                        <button onclick="dismissAlert('${ev.id}')" class="subtle-box px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 hover:opacity-85 active:scale-95 transition">
                             Dismiss
                         </button>
                     `;
@@ -1681,16 +2157,16 @@
                 });
 
                 const card = document.createElement('div');
-                card.className = 'surface-card rounded-3xl p-4';
+                card.className = 'surface-card w-full max-w-full min-w-0 rounded-3xl p-4';
                 if (isCurrentMonth) {
                     card.id = 'cal-current-month';
                     card.style.borderColor = 'var(--accent-border)';
                 }
 
                 const headerHTML = `
-                    <div class="flex items-center justify-between mb-3 px-1">
-                        <h3 class="text-sm font-extrabold ${isCurrentMonth ? 'accent-text' : ''}">${monthLabel}</h3>
-                        ${isCurrentMonth ? '<span class="accent-pill px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase">Current</span>' : ''}
+                    <div class="flex items-center justify-between gap-2 min-w-0 mb-3 px-1">
+                        <h3 class="text-sm font-extrabold truncate ${isCurrentMonth ? 'accent-text' : ''}">${monthLabel}</h3>
+                        ${isCurrentMonth ? '<span class="accent-pill px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase shrink-0">Current</span>' : ''}
                     </div>
                 `;
 
@@ -1698,10 +2174,10 @@
                 const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
                 const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-                let gridHTML = '<div class="grid grid-cols-7 gap-y-1 text-center">';
+                let gridHTML = '<div class="grid grid-cols-7 gap-y-1 text-center min-w-0">';
 
                 for (let b = 0; b < firstWeekday; b++) {
-                    gridHTML += '<div class="h-11"></div>';
+                    gridHTML += '<div class="h-11 min-w-0"></div>';
                 }
 
                 for (let day = 1; day <= daysInMonth; day++) {
@@ -1731,7 +2207,7 @@
                     const textWeight = isToday || dayItems.length > 0 ? 'font-extrabold' : 'text-sec font-medium';
 
                     gridHTML += `
-                        <button type="button" onclick="openDaySheet('${cellISO}')" class="flex flex-col items-center justify-center h-11 rounded-xl hover:opacity-80 active:scale-90 transition">
+                        <button type="button" onclick="openDaySheet('${cellISO}')" class="min-w-0 flex flex-col items-center justify-center h-11 rounded-xl hover:opacity-80 active:scale-90 transition">
                             <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs ${textWeight}" style="${circleStyle}">
                                 ${day}
                             </span>
@@ -1924,7 +2400,7 @@
             // Projected ages on target date
             const ageList = document.getElementById('check-ages-list');
             ageList.innerHTML = '';
-            const living = entries.filter(e => e.category === 'people' || e.category === 'pets').slice(0, 8);
+            const living = getVisibleEntries().filter(e => e.category === 'people' || e.category === 'pets').slice(0, 8);
             living.forEach(ev => {
                 const dob = parseISO(ev.date);
                 const ymdAge = getExactYMD(dob, toDate);
@@ -2005,7 +2481,130 @@
                     document.getElementById('rule-nth').value = String(ev.nth);
                     document.getElementById('rule-weekday').value = String(ev.weekday);
                     document.getElementById('rule-month').value = String(ev.month);
+                } else if (ev.ruleType === 'easter_offset') {
+                    document.getElementById('rule-easter-offset').value = String(ev.easterOffset ?? 0);
                 }
+
+                delBtn.classList.remove('hidden');
+            } else {
+                document.getElementById('event-modal-title').textContent = 'Add Entry';
+                document.getElementById('ev-id').value = '';
+                document.getElementById('ev-category').value = 'people';
+                document.getElementById('ev-rule-type').value = 'fixed';
+                document.getElementById('ev-date').value = presetISO || formatISO(getToday());
+                document.getElementById('ev-recurring').checked = true;
+                document.getElementById('ev-observed').checked = false;
+                delBtn.classList.add('hidden');
+            }
+
+            updateEventFormFields();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeEventModal() {
+            const modal = document.getElementById('event-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateEventFormFields() {
+            const category = document.getElementById('ev-category').value;
+            const ruleType = document.getElementById('ev-rule-type').value;
+
+            const vicBox = document.getElementById('vic-preset-box');
+            const fixedSec = document.getElementById('fixed-date-section');
+            const floatSec = document.getElementById('floating-rule-section');
+            const easterSec = document.getElementById('easter-rule-section');
+            const observedBox = document.getElementById('observed-weekend-box');
+            const recurringBox = document.getElementById('recurring-box');
+            const dateLabel = document.getElementById('ev-date-label');
+
+            vicBox.classList.toggle('hidden', category !== 'special');
+
+            if (ruleType === 'nth_weekday') {
+                fixedSec.classList.add('hidden');
+                floatSec.classList.remove('hidden');
+                easterSec.classList.add('hidden');
+                updateFloatingPreview();
+            } else if (ruleType === 'easter_offset') {
+                fixedSec.classList.add('hidden');
+                floatSec.classList.add('hidden');
+                easterSec.classList.remove('hidden');
+                updateEasterPreview();
+            } else {
+                fixedSec.classList.remove('hidden');
+                floatSec.classList.add('hidden');
+                easterSec.classList.add('hidden');
+
+                if (category === 'people' || category === 'pets') {
+                    dateLabel.textContent = 'Birth Date';
+                    observedBox.classList.add('hidden');
+                    recurringBox.classList.add('hidden');
+                } else {
+                    dateLabel.textContent = 'Date';
+                    observedBox.classList.remove('hidden');
+                    recurringBox.classList.remove('hidden');
+                }
+            }
+        }
+
+        function applyVicPreset() {
+            const val = document.getElementById('vic-preset-select').value;
+            if (!val) return;
+
+            const presets = {
+                new_year: { title: "New Year's Day", ruleType: 'fixed', date: '2000-01-01', observed: true, note: '1 January (observed Mon if weekend)' },
+                australia_day: { title: 'Australia Day', ruleType: 'fixed', date: '2000-01-26', observed: true, note: '26 January (observed Mon if weekend)' },
+                labour_day: { title: 'Labour Day', ruleType: 'nth_weekday', nth: 2, weekday: 1, month: 2, note: 'VIC Public Holiday · 2nd Monday in March' },
+                good_friday: { title: 'Good Friday', ruleType: 'easter_offset', easterOffset: -2, note: 'VIC Public Holiday · Friday before Easter Sunday' },
+                easter_saturday: { title: 'Saturday before Easter Sunday', ruleType: 'easter_offset', easterOffset: -1, note: 'VIC Public Holiday · Easter Saturday' },
+                easter_sunday: { title: 'Easter Sunday', ruleType: 'easter_offset', easterOffset: 0, note: 'VIC Public Holiday · Western Easter Sunday' },
+                easter_monday: { title: 'Easter Monday', ruleType: 'easter_offset', easterOffset: 1, note: 'VIC Public Holiday · Monday after Easter Sunday' },
+                anzac_day: { title: 'ANZAC Day', ruleType: 'fixed', date: '2000-04-25', observed: false, note: '25 April' },
+                kings_bday: { title: "King's Birthday", ruleType: 'nth_weekday', nth: 2, weekday: 1, month: 5, note: 'VIC Public Holiday · 2nd Monday in June' },
+                afl_friday: { title: 'Friday before the AFL Grand Final', ruleType: 'nth_weekday', nth: -1, weekday: 5, month: 8, note: 'VIC Public Holiday · Friday before AFL Grand Final' },
+                melb_cup: { title: 'Melbourne Cup Day', ruleType: 'nth_weekday', nth: 1, weekday: 2, month: 10, note: 'VIC Public Holiday · 1st Tuesday in November' },
+                christmas: { title: 'Christmas Day', ruleType: 'fixed', date: '2000-12-25', observed: true, note: '25 December (observed Mon/Tue if weekend)' },
+                boxing_day: { title: 'Boxing Day', ruleType: 'fixed', date: '2000-12-26', observed: true, note: '26 Dec (observed Mon/Tue if weekend)' }
+            };
+
+            const p = presets[val];
+            if (!p) return;
+
+            document.getElementById('ev-title').value = p.title;
+            document.getElementById('ev-rule-type').value = p.ruleType;
+            document.getElementById('ev-note').value = p.note;
+
+            if (p.ruleType === 'nth_weekday') {
+                document.getElementById('rule-nth').value = String(p.nth);
+                document.getElementById('rule-weekday').value = String(p.weekday);
+                document.getElementById('rule-month').value = String(p.month);
+            } else if (p.ruleType === 'easter_offset') {
+                document.getElementById('rule-easter-offset').value = String(p.easterOffset);
+            } else {
+                document.getElementById('ev-date').value = p.date;
+                document.getElementById('ev-observed').checked = Boolean(p.observed);
+                document.getElementById('ev-recurring').checked = true;
+            }
+            updateEventFormFields();
+        }
+
+        function updateEasterPreview() {
+            const offset = Number(document.getElementById('rule-easter-offset').value);
+            const today = getToday();
+            let next = getEasterOffsetDate(today.getFullYear(), offset);
+            if (next < today) {
+                next = getEasterOffsetDate(today.getFullYear() + 1, offset);
+            }
+            const str = next.toLocaleDateString('en-AU', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            document.getElementById('easter-preview-text').textContent = `Next occurrence: ${str}`;
+        }
 
                 delBtn.classList.remove('hidden');
             } else {
@@ -2141,6 +2740,9 @@
                 record.weekday = Number(document.getElementById('rule-weekday').value);
                 record.month = Number(document.getElementById('rule-month').value);
                 record.recurring = true;
+            } else if (ruleType === 'easter_offset') {
+                record.easterOffset = Number(document.getElementById('rule-easter-offset').value);
+                record.recurring = true;
             } else {
                 record.date = document.getElementById('ev-date').value;
                 record.recurring = (category === 'people' || category === 'pets')
@@ -2182,6 +2784,8 @@
          */
         function openSettingsModal() {
             document.getElementById('settings-alert-days').value = String(prefs.alertDays || 7);
+            const vicChk = document.getElementById('settings-show-vic');
+            if (vicChk) vicChk.checked = prefs.showVicHolidays !== false;
             applyThemeAndAccent();
             const modal = document.getElementById('settings-modal');
             modal.classList.remove('hidden');
@@ -2195,7 +2799,9 @@
         }
 
         function openBackupModal() {
-            document.getElementById('backup-json-area').value = JSON.stringify(entries, null, 2);
+            document.getElementById('backup-json-area').value = '';
+            setImportMode('merge');
+            scanLocalStorageBackups(false);
             const modal = document.getElementById('backup-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -2207,26 +2813,328 @@
             modal.classList.remove('flex');
         }
 
-        function exportBackupJSON() {
+        function setImportMode(mode) {
+            importMode = mode;
+            const mergeBtn = document.getElementById('import-mode-merge');
+            const replaceBtn = document.getElementById('import-mode-replace');
+            const hint = document.getElementById('import-mode-hint');
+
+            if (mode === 'merge') {
+                mergeBtn.className = 'px-2.5 py-1 rounded-lg accent-bg transition';
+                replaceBtn.className = 'px-2.5 py-1 rounded-lg text-sec transition';
+                hint.textContent = 'Merge adds new entries and updates matching names without deleting existing data.';
+            } else {
+                replaceBtn.className = 'px-2.5 py-1 rounded-lg bg-red-600 text-white transition';
+                mergeBtn.className = 'px-2.5 py-1 rounded-lg text-sec transition';
+                hint.textContent = 'Replace All overwrites your current list with the imported entries.';
+            }
+        }
+
+        function commitImportedEvents(incomingList, sourceLabel = 'backup') {
+            const valid = incomingList.map((item, i) => normalizeEventObject(item, i)).filter(Boolean);
+            if (valid.length === 0) {
+                showToast('No valid entries found in ' + sourceLabel);
+                return;
+            }
+
+            if (importMode === 'replace') {
+                entries = valid;
+                saveEntries();
+                renderAll();
+                showToast(`Replaced with ${valid.length} entries`);
+                return;
+            }
+
+            // Merge mode: match by lowercase title + category
+            let added = 0;
+            let updated = 0;
+            valid.forEach(inc => {
+                const key = `${inc.title.toLowerCase()}::${inc.category}`;
+                const existingIdx = entries.findIndex(e => `${e.title.toLowerCase()}::${e.category}` === key);
+                if (existingIdx !== -1) {
+                    entries[existingIdx] = { ...entries[existingIdx], ...inc, id: entries[existingIdx].id };
+                    updated++;
+                } else {
+                    entries.push(inc);
+                    added++;
+                }
+            });
+
+            saveEntries();
+            renderAll();
+            showToast(`Imported: ${added} added, ${updated} updated`);
+        }
+
+        function triggerFileDownload(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function downloadBackupJSON() {
+            const payload = {
+                app: 'Daycount',
+                version: 6,
+                exportedAt: new Date().toISOString(),
+                prefs,
+                events: entries
+            };
+            const dateStamp = formatISO(getToday());
+            triggerFileDownload(JSON.stringify(payload, null, 2), `daycount-backup-${dateStamp}.json`, 'application/json');
+            showToast('JSON backup downloaded');
+        }
+
+        function downloadBackupCSV() {
+            const header = ['Name', 'Category', 'RuleType', 'Date', 'Recurring', 'ObservedWeekend', 'Notes'];
+            const rows = entries.map(ev => [
+                `"${String(ev.title || '').replace(/"/g, '""')}"`,
+                ev.category || 'people',
+                ev.ruleType || 'fixed',
+                ev.ruleType === 'nth_weekday' ? `nth:${ev.nth}|wd:${ev.weekday}|m:${ev.month}` : (ev.date || ''),
+                ev.recurring ? 'true' : 'false',
+                ev.observedWeekend ? 'true' : 'false',
+                `"${String(ev.note || '').replace(/"/g, '""')}"`
+            ].join(','));
+
+            const csvContent = [header.join(','), ...rows].join('\n');
+            triggerFileDownload(csvContent, `daycount-export-${formatISO(getToday())}.csv`, 'text/csv;charset=utf-8;');
+            showToast('CSV spreadsheet downloaded');
+        }
+
+        function downloadBackupICS() {
+            const lines = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Daycount//Age & Event Tracker//EN'
+            ];
+
+            entries.forEach(ev => {
+                const meta = resolveEntry(ev);
+                const y = meta.nextDate.getFullYear();
+                const m = String(meta.nextDate.getMonth() + 1).padStart(2, '0');
+                const d = String(meta.nextDate.getDate()).padStart(2, '0');
+                const dt = `${y}${m}${d}`;
+
+                lines.push('BEGIN:VEVENT');
+                lines.push(`UID:${ev.id}@daycount`);
+                lines.push(`DTSTART;VALUE=DATE:${dt}`);
+                lines.push(`SUMMARY:${ev.title}`);
+                if (ev.recurring) {
+                    lines.push('RRULE:FREQ=YEARLY');
+                }
+                if (ev.note) {
+                    lines.push(`DESCRIPTION:${ev.note}`);
+                }
+                lines.push('END:VEVENT');
+            });
+
+            lines.push('END:VCALENDAR');
+            triggerFileDownload(lines.join('\r\n'), `daycount-calendar-${formatISO(getToday())}.ics`, 'text/calendar;charset=utf-8;');
+            showToast('iCalendar (.ics) file downloaded');
+        }
+
+        function copyBackupJSON() {
+            const payload = JSON.stringify({ app: 'Daycount', exportedAt: new Date().toISOString(), events: entries }, null, 2);
             const area = document.getElementById('backup-json-area');
-            area.value = JSON.stringify(entries, null, 2);
+            area.value = payload;
             area.select();
             document.execCommand('copy');
             showToast('Backup JSON copied to clipboard');
         }
 
-        function importBackupJSON() {
+        function parseCSVOrLines(text) {
+            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const results = [];
+
+            lines.forEach((line, idx) => {
+                // Skip header row
+                if (idx === 0 && /^(name|title)\s*[,\t|]/i.test(line)) return;
+
+                // CSV / Tab / Pipe format
+                if (line.includes(',') || line.includes('\t') || line.includes('|')) {
+                    const sep = line.includes('\t') ? '\t' : line.includes('|') ? '|' : ',';
+                    const parts = line.split(sep).map(p => p.replace(/^"|"$/g, '').trim());
+                    if (parts.length >= 2) {
+                        const title = parts[0];
+                        // Find date column
+                        let dateStr = null;
+                        let catStr = 'people';
+                        let noteStr = '';
+
+                        for (let i = 1; i < parts.length; i++) {
+                            const maybeDate = normalizeDateString(parts[i]);
+                            if (maybeDate && !dateStr) {
+                                dateStr = maybeDate;
+                            } else if (/^(people|pets|special|birthday|holiday|pet)$/i.test(parts[i])) {
+                                catStr = parts[i];
+                            } else if (parts[i] && parts[i] !== 'fixed' && parts[i] !== 'true' && parts[i] !== 'false') {
+                                noteStr = parts[i];
+                            }
+                        }
+
+                        if (title && dateStr) {
+                            results.push({
+                                title,
+                                date: dateStr,
+                                category: normalizeCategory(catStr),
+                                recurring: true,
+                                note: noteStr
+                            });
+                        }
+                    }
+                    return;
+                }
+
+                // Quick line format: "Name - DD/MM/YYYY" or "Name: YYYY-MM-DD"
+                const dashMatch = line.match(/^(.+?)\s*[-–:]\s*(\d{1,4}[-/]\d{1,2}[-/]\d{1,4})(?:\s*\((.+)\))?$/);
+                if (dashMatch) {
+                    const dateStr = normalizeDateString(dashMatch[2]);
+                    if (dateStr) {
+                        results.push({
+                            title: dashMatch[1].trim(),
+                            date: dateStr,
+                            category: normalizeCategory(dashMatch[3]),
+                            recurring: true,
+                            note: ''
+                        });
+                    }
+                }
+            });
+
+            return results;
+        }
+
+        function parseICSContent(icsText) {
+            const events = [];
+            const blocks = icsText.split(/BEGIN:VEVENT/i).slice(1);
+            blocks.forEach((block, i) => {
+                const summaryMatch = block.match(/SUMMARY(?:;[^:]*)?:(.+)/i);
+                const dtMatch = block.match(/DTSTART(?:;[^:]*)?:(\d{8})/i);
+                const descMatch = block.match(/DESCRIPTION(?:;[^:]*)?:(.+)/i);
+                const rruleMatch = block.match(/RRULE:.*FREQ=YEARLY/i);
+
+                if (summaryMatch && dtMatch) {
+                    const dateISO = normalizeDateString(dtMatch[1]);
+                    if (dateISO) {
+                        events.push({
+                            id: `ev-ics-${Date.now()}-${i}`,
+                            title: summaryMatch[1].trim(),
+                            category: 'special',
+                            ruleType: 'fixed',
+                            date: dateISO,
+                            recurring: Boolean(rruleMatch),
+                            note: descMatch ? descMatch[1].trim() : ''
+                        });
+                    }
+                }
+            });
+            return events;
+        }
+
+        function handleImportFile(event, formatHint) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const text = String(e.target.result || '');
+                try {
+                    if (formatHint === 'json' || file.name.toLowerCase().endsWith('.json')) {
+                        const parsed = JSON.parse(text);
+                        const extracted = extractEventsFromParsed(parsed);
+                        commitImportedEvents(extracted, file.name);
+                    } else if (formatHint === 'ics' || file.name.toLowerCase().endsWith('.ics')) {
+                        const extracted = parseICSContent(text);
+                        commitImportedEvents(extracted, file.name);
+                    } else {
+                        const extracted = parseCSVOrLines(text);
+                        commitImportedEvents(extracted, file.name);
+                    }
+                } catch (err) {
+                    showToast('Could not parse selected file');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function importPastedContent() {
+            const raw = document.getElementById('backup-json-area').value.trim();
+            if (!raw) {
+                showToast('Paste JSON, CSV, or date lines first');
+                return;
+            }
+
+            // Try JSON first
+            if (raw.startsWith('{') || raw.startsWith('[')) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    const extracted = extractEventsFromParsed(parsed);
+                    commitImportedEvents(extracted, 'pasted JSON');
+                    return;
+                } catch (_) {
+                    // Fall through to CSV/line parser
+                }
+            }
+
+            // Try iCal if pasted
+            if (raw.includes('BEGIN:VEVENT')) {
+                const extracted = parseICSContent(raw);
+                commitImportedEvents(extracted, 'pasted iCal');
+                return;
+            }
+
+            // Parse CSV / quick text lines
+            const extracted = parseCSVOrLines(raw);
+            commitImportedEvents(extracted, 'pasted text');
+        }
+
+        function scanLocalStorageBackups(notify = true) {
+            const container = document.getElementById('storage-recovery-list');
+            container.innerHTML = '';
+            const backups = findAllStorageBackups();
+
+            if (backups.length === 0) {
+                container.innerHTML = '<p class="text-[11px] text-sec">No saved datasets found in browser storage.</p>';
+                return;
+            }
+
+            backups.forEach(b => {
+                const row = document.createElement('div');
+                row.className = 'subtle-box rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2';
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <p class="text-xs font-extrabold truncate">${escapeHTML(b.key)} ${b.isCurrent ? '<span class="accent-text">(Active)</span>' : ''}</p>
+                        <p class="text-[11px] text-sec">${b.count} ${b.count === 1 ? 'entry' : 'entries'} found</p>
+                    </div>
+                    ${b.isCurrent
+                        ? '<span class="text-[11px] font-bold text-sec shrink-0">In Use</span>'
+                        : `<button type="button" onclick="recoverFromStorageKey('${escapeHTML(b.key)}')" class="accent-bg px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">Recover</button>`
+                    }
+                `;
+                container.appendChild(row);
+            });
+
+            if (notify) {
+                showToast(`Scanned storage: ${backups.length} dataset(s) found`);
+            }
+        }
+
+        function recoverFromStorageKey(key) {
             try {
-                const raw = document.getElementById('backup-json-area').value.trim();
-                const parsed = JSON.parse(raw);
-                if (!Array.isArray(parsed)) throw new Error('Invalid format');
-                entries = parsed;
-                saveEntries();
-                closeBackupModal();
-                renderAll();
-                showToast('Backup restored successfully');
-            } catch (err) {
-                showToast('Invalid JSON backup data');
+                const raw = localStorage.getItem(key);
+                if (!raw) return;
+                const extracted = extractEventsFromParsed(JSON.parse(raw));
+                commitImportedEvents(extracted, key);
+                scanLocalStorageBackups(false);
+            } catch (_) {
+                showToast('Unable to recover from ' + key);
             }
         }
 
