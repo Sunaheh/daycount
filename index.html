@@ -72,6 +72,7 @@
     }
 
     .brand {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -88,6 +89,7 @@
       border-radius: 9999px;
       background: var(--accent-soft);
       flex-shrink: 0;
+      z-index: 2;
     }
 
     .brand-dot::before {
@@ -97,7 +99,7 @@
       border-radius: 9999px;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
-      animation: daycountCorePulse 2.4s ease-in-out infinite;
+      animation: daycountCorePulse 6s ease-in-out infinite;
     }
 
     .brand-dot::after {
@@ -107,36 +109,118 @@
       border-radius: 9999px;
       border: 2px solid var(--accent);
       opacity: 0;
-      animation: daycountRingPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: daycountRingPulse 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
+    /*
+      6s master sequence:
+      0% - 22% (0s - 1.32s): Dot pulses in place
+      22% - 62% (1.32s - 3.72s): Dot travels out & traces around "Daycount"
+      62% - 88% (3.72s - 5.28s): "Daycount" pulses with glow + expanding aura ring
+      88% - 100% (5.28s - 6.0s): Settle before repeating
+    */
     @keyframes daycountCorePulse {
-      0%, 100% {
-        transform: scale(1);
+      0% {
+        transform: translate(0, 0) scale(1);
         opacity: 1;
       }
-      50% {
-        transform: scale(1.18);
-        opacity: 0.85;
+      11% {
+        transform: translate(0, 0) scale(1.24);
+        opacity: 0.9;
+      }
+      22% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      26% {
+        transform: translate(23px, -13px) scale(0.95);
+        opacity: 1;
+      }
+      38% {
+        transform: translate(116px, -13px) scale(0.95);
+        opacity: 1;
+      }
+      44% {
+        transform: translate(116px, 13px) scale(0.95);
+        opacity: 1;
+      }
+      56% {
+        transform: translate(23px, 13px) scale(0.95);
+        opacity: 1;
+      }
+      61% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
       }
     }
 
     @keyframes daycountRingPulse {
       0% {
         transform: scale(0.55);
-        opacity: 0.75;
+        opacity: 0.85;
       }
-      75%, 100% {
-        transform: scale(1.38);
+      18%, 100% {
+        transform: scale(1.42);
         opacity: 0;
       }
     }
 
     .brand-title {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.02em;
       margin: 0;
+      padding: 2px 6px;
+      border-radius: 10px;
+      animation: daycountTitlePulse 6s ease-in-out infinite;
+    }
+
+    .brand-title::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 12px;
+      border: 2px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
+      animation: daycountTitleRingPulse 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes daycountTitlePulse {
+      0%, 60% {
+        transform: scale(1);
+        text-shadow: 0 0 0 transparent;
+      }
+      71% {
+        transform: scale(1.06);
+        text-shadow: 0 0 12px var(--accent-border);
+      }
+      84%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 0 transparent;
+      }
+    }
+
+    @keyframes daycountTitleRingPulse {
+      0%, 60% {
+        transform: scale(0.92);
+        opacity: 0;
+      }
+      63% {
+        transform: scale(0.98);
+        opacity: 0.8;
+      }
+      82%, 100% {
+        transform: scale(1.16, 1.32);
+        opacity: 0;
+      }
     }
 
     .topbar-actions {
@@ -1344,7 +1428,6 @@
       const ICON_MOON = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
       const ICON_SUN = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
 
-      // Event-specific simple line icons
       const EVENT_ICONS = {
         christmas_tree: `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 6 9 10 9 5 15 9 15 4 20 20 20 15 15 19 15 14 9 18 9 12 2"></polygon><line x1="12" y1="20" x2="12" y2="23"></line></svg>`,
         present: `<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5" rx="1"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>`,
@@ -1374,7 +1457,6 @@
         const id = (entry.id || "").toLowerCase();
         const name = (entry.name || "").toLowerCase();
 
-        // Specific IDs first
         if (id === "vic_xmas" || name.includes("christmas")) return EVENT_ICONS.christmas_tree;
         if (id === "vic_boxing" || name.includes("boxing day")) return EVENT_ICONS.present;
         if (id === "vic_nyd" || name.includes("new year")) return EVENT_ICONS.fireworks;
@@ -1389,13 +1471,11 @@
         if (id === "vic_afl" || name.includes("afl") || name.includes("grand final") || name.includes("footy")) return EVENT_ICONS.football;
         if (id === "vic_cup" || name.includes("melbourne cup") || name.includes("cup day")) return EVENT_ICONS.trophy;
 
-        // School terms
         if (id.startsWith("vic_term_") || name.includes("term ")) {
           if (name.includes("ends")) return EVENT_ICONS.sun_umbrella;
           return EVENT_ICONS.backpack;
         }
 
-        // General custom special events by keyword
         if (name.includes("anniversary") || name.includes("wedding") || name.includes("valentine")) return EVENT_ICONS.heart;
         if (name.includes("mother") || name.includes("father")) return EVENT_ICONS.flower;
         if (name.includes("halloween")) return EVENT_ICONS.ghost;
