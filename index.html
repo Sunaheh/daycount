@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#f5f6f7">
+    <meta name="theme-color" content="#f5f7f8">
     <title>Daycount — Age & Event Tracker</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -26,24 +26,24 @@
     </script>
     <style>
         /* =====================================================================
-           DESIGN TOKENS: Light Mode (Default) & Dark Mode + Accent Themes
+           DESIGN TOKENS: Light Mode (Default) & AMOLED Dark Mode + Accent Themes
            ===================================================================== */
         :root {
-            --bg-app: #f4f5f7;
+            --bg-app: #f5f7f8;
             --bg-surface: #ffffff;
-            --bg-subtle: #eef0f3;
-            --bg-pill-active: #e5e7eb;
-            --border-color: #e4e7ec;
+            --bg-subtle: #eef1f4;
+            --bg-pill-active: #e5e8ec;
+            --border-color: #e3e7ec;
             --text-primary: #111827;
             --text-secondary: #6b7280;
             --text-muted: #9ca3af;
             --shadow-card: 0 2px 10px rgba(17, 24, 39, 0.035);
 
-            /* Default Teal/Cyan Accent matching screenshot */
-            --accent: #008ca8;
-            --accent-hover: #00748c;
-            --accent-soft: rgba(0, 140, 168, 0.09);
-            --accent-border: rgba(0, 140, 168, 0.35);
+            /* Default Teal/Cyan Accent */
+            --accent: #0891b2;
+            --accent-hover: #0e7490;
+            --accent-soft: rgba(8, 145, 178, 0.09);
+            --accent-border: rgba(8, 145, 178, 0.35);
             --accent-contrast: #ffffff;
         }
 
@@ -59,12 +59,12 @@
             --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.45);
         }
 
-        /* Accent Theme Overrides */
+        /* Selectable Accent Color Themes */
         [data-accent="teal"] {
-            --accent: #008ca8;
-            --accent-hover: #00748c;
-            --accent-soft: rgba(0, 140, 168, 0.09);
-            --accent-border: rgba(0, 140, 168, 0.35);
+            --accent: #0891b2;
+            --accent-hover: #0e7490;
+            --accent-soft: rgba(8, 145, 178, 0.09);
+            --accent-border: rgba(8, 145, 178, 0.35);
         }
         [data-accent="orange"] {
             --accent: #ff6b00;
@@ -166,7 +166,6 @@
             border-color: var(--border-color);
         }
 
-        /* Custom subtle scrollbars */
         ::-webkit-scrollbar {
             width: 5px;
             height: 5px;
@@ -187,11 +186,11 @@
 </head>
 <body class="min-h-screen w-full max-w-full overflow-x-hidden flex justify-center">
 
-    <!-- Mobile-First App Shell (~480px centered container) -->
+    <!-- Mobile-First Centered App Shell -->
     <div class="w-full max-w-[480px] min-w-0 overflow-x-hidden min-h-screen flex flex-col relative" style="background-color: var(--bg-app);">
 
         <!-- =================================================================
-             1. TOP HEADER BAR
+             1. STICKY TOP HEADER BAR
              ================================================================= -->
         <header class="sticky top-0 z-30 w-full max-w-full min-w-0 px-4 py-3 flex items-center justify-between gap-2 border-b border-theme backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-app) 92%, transparent);">
             <!-- Left Logo + Title -->
@@ -204,7 +203,7 @@
 
             <!-- Right Actions: Backup, Theme Toggle, Settings Gear -->
             <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openBackupModal()" class="surface-card px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition">
+                <button type="button" onclick="openBackupModal()" class="surface-card px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition">
                     <svg class="w-3.5 h-3.5 text-sec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M7 10l5-6 5 6"></path>
                         <path d="M12 4v12"></path>
@@ -213,8 +212,7 @@
                     <span>Backup</span>
                 </button>
 
-                <button onclick="toggleTheme()" id="btn-theme-toggle" title="Toggle Dark/Light Mode" class="w-9 h-9 rounded-xl flex items-center justify-center text-sec hover:opacity-80 active:scale-95 transition">
-                    <!-- Moon icon (Light mode) / Sun icon (Dark mode) -->
+                <button type="button" onclick="toggleTheme()" id="btn-theme-toggle" title="Toggle Dark/Light Mode" class="w-9 h-9 rounded-xl flex items-center justify-center text-sec hover:opacity-80 active:scale-95 transition">
                     <svg id="icon-moon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
@@ -231,7 +229,7 @@
                     </svg>
                 </button>
 
-                <button onclick="openSettingsModal()" title="Appearance & Settings" class="w-9 h-9 rounded-xl flex items-center justify-center text-sec hover:opacity-80 active:scale-95 transition">
+                <button type="button" onclick="openSettingsModal()" title="Appearance & Settings" class="w-9 h-9 rounded-xl flex items-center justify-center text-sec hover:opacity-80 active:scale-95 transition">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="3"></circle>
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -241,7 +239,7 @@
         </header>
 
         <!-- =================================================================
-             MAIN CONTENT CONTAINER
+             2. MAIN CONTENT CONTAINER
              ================================================================= -->
         <main class="flex-1 w-full max-w-full min-w-0 px-4 pt-3.5 pb-28">
 
@@ -250,55 +248,54 @@
                  ============================================================= -->
             <section id="view-directory" class="w-full max-w-full min-w-0 space-y-3.5">
 
-                <!-- NEXT UP Hero Card -->
+                <!-- NEXT UP Hero Card (100% Dynamic) -->
                 <div id="next-up-card" onclick="openNextUpEvent()" class="surface-card w-full max-w-full min-w-0 rounded-3xl p-5 cursor-pointer active:scale-[0.99] transition">
                     <div class="flex items-start justify-between gap-3 min-w-0">
                         <div class="min-w-0 flex-1">
                             <p class="text-[11px] font-extrabold uppercase tracking-wider accent-text">NEXT UP</p>
-                            <h2 id="hero-title" class="text-[22px] font-extrabold tracking-tight mt-0.5 leading-snug truncate">Mia Jessica</h2>
-                            <p id="hero-subtitle" class="text-xs text-sec mt-1 font-medium truncate">Wednesday, 16 Dec 2026 · Turns 6</p>
+                            <h2 id="hero-title" class="text-[22px] font-extrabold tracking-tight mt-0.5 leading-snug truncate">—</h2>
+                            <p id="hero-subtitle" class="text-xs text-sec mt-1 font-medium truncate">Loading events...</p>
                         </div>
                         <span id="hero-badge" class="accent-pill px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide shrink-0">
-                            IN 3 DAYS
+                            —
                         </span>
                     </div>
 
-                    <!-- Full-Width Accent Progress Bar -->
+                    <!-- Horizontal Year-Progress Bar -->
                     <div class="w-full h-1.5 rounded-full mt-4 overflow-hidden" style="background-color: var(--bg-subtle);">
-                        <div id="hero-progress-bar" class="h-full rounded-full accent-bg transition-all duration-500" style="width: 99%;"></div>
+                        <div id="hero-progress-bar" class="h-full rounded-full accent-bg transition-all duration-500" style="width: 0%;"></div>
                     </div>
 
-                    <!-- Divider -->
                     <div class="border-t border-theme my-4"></div>
 
-                    <!-- 3-Column Summary Row -->
+                    <!-- 3-Column Summary Footer -->
                     <div class="grid grid-cols-3 gap-2 min-w-0">
                         <div class="min-w-0">
-                            <p id="stat-next-30" class="text-base font-extrabold leading-tight truncate">5</p>
+                            <p id="stat-next-30" class="text-base font-extrabold leading-tight truncate">0</p>
                             <p class="text-[11px] text-sec mt-0.5 truncate">Next 30 days</p>
                         </div>
                         <div class="min-w-0">
-                            <p id="stat-total-living" class="text-base font-extrabold leading-tight truncate">27</p>
-                            <p id="stat-living-sub" class="text-[11px] text-sec mt-0.5 truncate">27 people · 0 pets</p>
+                            <p id="stat-total-living" class="text-base font-extrabold leading-tight truncate">0</p>
+                            <p id="stat-living-sub" class="text-[11px] text-sec mt-0.5 truncate">0 people · 0 pets</p>
                         </div>
                         <div class="min-w-0">
-                            <p id="stat-second-title" class="text-sm font-extrabold leading-tight truncate">Christmas Day</p>
-                            <p id="stat-second-sub" class="text-[11px] text-sec mt-0.5 truncate">25 Dec · 12 days</p>
+                            <p id="stat-second-title" class="text-sm font-extrabold leading-tight truncate">—</p>
+                            <p id="stat-second-sub" class="text-[11px] text-sec mt-0.5 truncate">—</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Inline Alert Banner Card -->
-                <div id="inline-alert-card" class="accent-soft-box w-full max-w-full min-w-0 rounded-2xl p-4 transition">
+                <!-- Dismissible Inline Alert Banner Card -->
+                <div id="inline-alert-card" class="hidden accent-soft-box w-full max-w-full min-w-0 rounded-2xl p-4 transition">
                     <div class="flex items-center justify-between gap-2 min-w-0">
                         <div class="flex items-center gap-2 accent-text font-bold text-xs min-w-0">
                             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                                 <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                             </svg>
-                            <span id="inline-alert-count" class="truncate">1 Alert</span>
+                            <span id="inline-alert-count" class="truncate">0 Alerts</span>
                         </div>
-                        <button onclick="toggleInlineAlertCollapse()" id="btn-inline-alert-toggle" class="accent-pill px-3 py-1 rounded-xl text-xs font-semibold shrink-0 active:scale-95 transition">
+                        <button type="button" onclick="toggleInlineAlertCollapse()" id="btn-inline-alert-toggle" class="accent-pill px-3 py-1 rounded-xl text-xs font-semibold shrink-0 active:scale-95 transition">
                             Hide
                         </button>
                     </div>
@@ -308,18 +305,18 @@
                     </div>
                 </div>
 
-                <!-- Segmented Filter Bar: All (count), People, Pets, Special -->
+                <!-- Segmented Filter Pills: All (N), People, Pets, Special -->
                 <div class="surface-card w-full max-w-full min-w-0 rounded-2xl p-1 grid grid-cols-4 gap-1">
-                    <button onclick="setDirectoryFilter('all')" data-filter="all" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-bold transition truncate" style="background-color: var(--bg-pill-active);">
-                        All (41)
+                    <button type="button" onclick="setDirectoryFilter('all')" data-filter="all" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-bold transition truncate" style="background-color: var(--bg-pill-active);">
+                        All (0)
                     </button>
-                    <button onclick="setDirectoryFilter('people')" data-filter="people" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
+                    <button type="button" onclick="setDirectoryFilter('people')" data-filter="people" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
                         People
                     </button>
-                    <button onclick="setDirectoryFilter('pets')" data-filter="pets" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
+                    <button type="button" onclick="setDirectoryFilter('pets')" data-filter="pets" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
                         Pets
                     </button>
-                    <button onclick="setDirectoryFilter('special')" data-filter="special" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
+                    <button type="button" onclick="setDirectoryFilter('special')" data-filter="special" class="dir-filter-btn min-w-0 py-2 px-1 rounded-xl text-xs font-semibold text-sec transition truncate">
                         Special
                     </button>
                 </div>
@@ -332,8 +329,9 @@
                     <div class="relative shrink-0">
                         <select id="directory-sort" onchange="renderDirectory()" class="surface-card appearance-none pl-3 pr-7 py-2.5 rounded-xl text-xs font-semibold focus:outline-none cursor-pointer">
                             <option value="soonest">Soonest</option>
-                            <option value="name">Name</option>
-                            <option value="age">Age / Date</option>
+                            <option value="name">Name (A-Z)</option>
+                            <option value="age">Age / Years</option>
+                            <option value="category">Category</option>
                         </select>
                         <svg class="w-3.5 h-3.5 text-sec absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="6 9 12 15 18 9"></polyline>
@@ -342,9 +340,7 @@
                 </div>
 
                 <!-- Event Cards List -->
-                <div id="directory-list" class="w-full max-w-full min-w-0 space-y-3">
-                    <!-- Rendered dynamically -->
-                </div>
+                <div id="directory-list" class="w-full max-w-full min-w-0 space-y-3"></div>
 
                 <div id="directory-empty" class="hidden surface-card rounded-3xl p-8 text-center">
                     <p class="text-sm font-bold">No matching entries</p>
@@ -353,36 +349,36 @@
             </section>
 
             <!-- =============================================================
-                 TAB 2: CALENDAR VIEW (Vertically Scrolling Monthly Calendar)
+                 TAB 2: VERTICALLY SCROLLING MONTHLY CALENDAR VIEW
                  ============================================================= -->
             <section id="view-calendar" class="hidden w-full max-w-full min-w-0 space-y-3">
-                <!-- Calendar Top Bar with Legend & Today Button -->
-                <div class="surface-card w-full max-w-full min-w-0 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2.5 min-w-0 text-[11px] font-semibold text-sec">
-                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full accent-bg"></span>People</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Pets</span>
-                        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-500"></span>Special</span>
+                <!-- Sticky Legend & Quick-Scroll Today Bar -->
+                <div class="sticky top-[61px] z-20 space-y-2">
+                    <div class="surface-card w-full max-w-full min-w-0 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 backdrop-blur-md">
+                        <div class="flex flex-wrap items-center gap-2.5 min-w-0 text-[11px] font-semibold text-sec">
+                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full accent-bg"></span>People</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>Pets</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Special</span>
+                        </div>
+                        <button type="button" onclick="scrollToTodayMonth(false)" class="accent-pill px-3 py-1 rounded-xl text-xs font-bold active:scale-95 transition shrink-0">
+                            Today
+                        </button>
                     </div>
-                    <button onclick="scrollToTodayMonth(false)" class="accent-pill px-3 py-1 rounded-xl text-xs font-bold active:scale-95 transition shrink-0">
-                        Today
-                    </button>
+
+                    <!-- Mon - Sun Weekday Header -->
+                    <div class="w-full max-w-full min-w-0 rounded-xl py-2 px-2 grid grid-cols-7 text-center text-[11px] font-bold text-sec border border-theme backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 94%, transparent);">
+                        <div class="min-w-0">Mon</div>
+                        <div class="min-w-0">Tue</div>
+                        <div class="min-w-0">Wed</div>
+                        <div class="min-w-0">Thu</div>
+                        <div class="min-w-0">Fri</div>
+                        <div class="min-w-0">Sat</div>
+                        <div class="min-w-0">Sun</div>
+                    </div>
                 </div>
 
-                <!-- Sticky Mon - Sun Weekday Header -->
-                <div class="sticky top-[61px] z-20 w-full max-w-full min-w-0 rounded-xl py-2 px-2 grid grid-cols-7 text-center text-[11px] font-bold text-sec border border-theme backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);">
-                    <div class="min-w-0">Mon</div>
-                    <div class="min-w-0">Tue</div>
-                    <div class="min-w-0">Wed</div>
-                    <div class="min-w-0">Thu</div>
-                    <div class="min-w-0">Fri</div>
-                    <div class="min-w-0">Sat</div>
-                    <div class="min-w-0">Sun</div>
-                </div>
-
-                <!-- Vertically Scrolling Months Stack (-12 months to +24 months) -->
-                <div id="calendar-months-stack" class="w-full max-w-full min-w-0 space-y-3.5 pb-4">
-                    <!-- Rendered dynamically -->
-                </div>
+                <!-- Continuous Vertically Scrolling Months (-6 months to +24 months) -->
+                <div id="calendar-months-stack" class="w-full max-w-full min-w-0 space-y-3.5 pb-4"></div>
             </section>
 
             <!-- =============================================================
@@ -395,15 +391,13 @@
                             <h2 class="text-base font-extrabold truncate">Upcoming Alerts</h2>
                             <p id="alerts-window-desc" class="text-xs text-sec mt-0.5 truncate">Events occurring within the next 7 days</p>
                         </div>
-                        <button onclick="restoreDismissedAlerts()" id="btn-restore-alerts" class="hidden accent-pill px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 active:scale-95 transition">
+                        <button type="button" onclick="restoreDismissedAlerts()" id="btn-restore-alerts" class="hidden accent-pill px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0 active:scale-95 transition">
                             Restore Dismissed
                         </button>
                     </div>
                 </div>
 
-                <div id="alerts-tab-list" class="w-full max-w-full min-w-0 space-y-3">
-                    <!-- Rendered dynamically -->
-                </div>
+                <div id="alerts-tab-list" class="w-full max-w-full min-w-0 space-y-3"></div>
 
                 <div id="alerts-tab-empty" class="hidden surface-card rounded-3xl p-8 text-center">
                     <p class="text-sm font-bold">No upcoming alerts</p>
@@ -412,13 +406,13 @@
             </section>
 
             <!-- =============================================================
-                 TAB 4: CHECK VIEW (Date Difference & Target Date Inspector)
+                 TAB 4: CHECK ANY DATE VIEW
                  ============================================================= -->
             <section id="view-check" class="hidden w-full max-w-full min-w-0 space-y-3.5">
                 <div class="surface-card w-full max-w-full min-w-0 rounded-3xl p-4 space-y-4">
                     <div class="min-w-0">
-                        <h2 class="text-base font-extrabold">Date Check</h2>
-                        <p class="text-xs text-sec mt-0.5">Calculate days between dates and check ages or events on any day</p>
+                        <h2 class="text-base font-extrabold">Check Any Date</h2>
+                        <p class="text-xs text-sec mt-0.5">Calculate days away and check exact ages or holidays on any date</p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2.5 min-w-0">
@@ -439,18 +433,16 @@
                         <button type="button" onclick="applyCheckPreset(365)" class="subtle-box px-2.5 py-1 rounded-lg text-[11px] font-semibold hover:opacity-80 transition">+1 year</button>
                     </div>
 
-                    <div id="check-result-box" class="accent-soft-box rounded-2xl p-4">
-                        <!-- Summary populated via JS -->
-                    </div>
+                    <div id="check-result-box" class="accent-soft-box rounded-2xl p-4"></div>
                 </div>
 
                 <div class="space-y-2">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-sec px-1">Events on Target Date</h3>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-sec px-1">Holidays & Events on Target Date</h3>
                     <div id="check-events-list" class="space-y-2"></div>
                 </div>
 
                 <div class="space-y-2">
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-sec px-1">Ages on Target Date</h3>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-sec px-1">Ages & Milestones on Target Date</h3>
                     <div id="check-ages-list" class="space-y-2"></div>
                 </div>
             </section>
@@ -458,13 +450,12 @@
         </main>
 
         <!-- =================================================================
-             3. BOTTOM NAVIGATION BAR + FLOATING '+' BUTTON
-             (4 Tabs: Directory, Calendar, Alerts, Check + '+' Button)
+             3. BOTTOM NAVIGATION BAR (4 Tabs + Floating '+' Button)
              ================================================================= -->
         <nav class="fixed bottom-0 left-0 right-0 mx-auto w-full max-w-[480px] min-w-0 z-30 border-t border-theme px-2.5 py-2 flex items-center gap-1.5 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-surface) 95%, transparent);">
             <div class="flex-1 min-w-0 grid grid-cols-4 gap-0.5">
                 <!-- 1. Directory -->
-                <button id="nav-directory" onclick="switchTab('directory')" class="nav-tab-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl transition font-bold" style="background-color: var(--bg-pill-active);">
+                <button type="button" id="nav-directory" onclick="switchTab('directory')" class="nav-tab-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl transition font-bold" style="background-color: var(--bg-pill-active);">
                     <svg class="w-5 h-5 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                         <circle cx="9" cy="7" r="4"></circle>
@@ -474,8 +465,8 @@
                     <span class="text-[10px] sm:text-[11px] truncate max-w-full">Directory</span>
                 </button>
 
-                <!-- 2. Calendar (Replacing Upcoming; Milestones removed) -->
-                <button id="nav-calendar" onclick="switchTab('calendar')" class="nav-tab-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-sec transition font-semibold">
+                <!-- 2. Calendar (Replaces Upcoming) -->
+                <button type="button" id="nav-calendar" onclick="switchTab('calendar')" class="nav-tab-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-sec transition font-semibold">
                     <svg class="w-5 h-5 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="4" width="18" height="18" rx="3" ry="3"></rect>
                         <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -485,22 +476,22 @@
                     <span class="text-[10px] sm:text-[11px] truncate max-w-full">Calendar</span>
                 </button>
 
-                <!-- 3. Alerts with Accent Count Badge -->
-                <button id="nav-alerts" onclick="switchTab('alerts')" class="nav-tab-btn min-w-0 relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-sec transition font-semibold">
+                <!-- 3. Alerts with Live Accent Count Badge -->
+                <button type="button" id="nav-alerts" onclick="switchTab('alerts')" class="nav-tab-btn min-w-0 relative flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-sec transition font-semibold">
                     <div class="relative">
                         <svg class="w-5 h-5 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                         </svg>
-                        <span id="nav-alert-badge" class="accent-bg absolute -top-1 -right-2 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-extrabold flex items-center justify-center">
-                            1
+                        <span id="nav-alert-badge" class="hidden accent-bg absolute -top-1 -right-2 min-w-[15px] h-[15px] px-1 rounded-full text-[9px] font-extrabold flex items-center justify-center">
+                            0
                         </span>
                     </div>
                     <span class="text-[10px] sm:text-[11px] truncate max-w-full">Alerts</span>
                 </button>
 
                 <!-- 4. Check -->
-                <button id="nav-check" onclick="switchTab('check')" class="nav-tab-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-sec transition font-semibold">
+                <button type="button" id="nav-check" onclick="switchTab('check')" class="nav-tab-btn min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-2xl text-sec transition font-semibold">
                     <svg class="w-5 h-5 mb-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="4" y="2" width="16" height="20" rx="2"></rect>
                         <line x1="8" y1="6" x2="16" y2="6"></line>
@@ -517,8 +508,8 @@
                 </button>
             </div>
 
-            <!-- Floating Rounded-Square '+' Button on Far Right -->
-            <button onclick="openEventModal()" aria-label="Add Event" class="accent-bg w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg active:scale-95 transition shrink-0">
+            <!-- Floating Rounded-Square '+' Button -->
+            <button type="button" onclick="openEventModal()" aria-label="Add Event" class="accent-bg w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-lg active:scale-95 transition shrink-0">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="12" y1="5" x2="12" y2="19"></line>
                     <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -539,10 +530,10 @@
                 <p id="sheet-date-sub" class="text-xs font-bold accent-text mt-0.5"></p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <button id="sheet-add-btn" class="accent-pill px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95 transition">
-                    + Add on this date
+                <button type="button" id="sheet-add-btn" class="accent-pill px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95 transition">
+                    + Add event on this date
                 </button>
-                <button onclick="closeDaySheet()" class="subtle-box p-1.5 rounded-xl text-sec hover:opacity-80 transition">
+                <button type="button" onclick="closeDaySheet()" class="subtle-box p-1.5 rounded-xl text-sec hover:opacity-80 transition">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -560,7 +551,7 @@
         <div class="surface-card rounded-3xl w-full max-w-[440px] overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-5 py-4 border-b border-theme">
                 <h2 id="event-modal-title" class="text-base font-extrabold">Add Entry</h2>
-                <button onclick="closeEventModal()" class="subtle-box p-1.5 rounded-xl text-sec hover:opacity-80 transition">
+                <button type="button" onclick="closeEventModal()" class="subtle-box p-1.5 rounded-xl text-sec hover:opacity-80 transition">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -595,7 +586,7 @@
                     </div>
                 </div>
 
-                <!-- Victorian Public Holiday Quick Preset (shown when Special is selected) -->
+                <!-- Victorian Public Holiday Preset Selector -->
                 <div id="vic-preset-box" class="hidden">
                     <label class="block text-[11px] font-bold text-sec mb-1">Victorian Holiday Preset (Optional)</label>
                     <select id="vic-preset-select" onchange="applyVicPreset()" class="subtle-box w-full px-3 py-2 rounded-xl text-xs font-medium focus:outline-none">
@@ -732,7 +723,7 @@
         <div class="surface-card rounded-3xl w-full max-w-[420px] overflow-hidden shadow-2xl">
             <div class="flex items-center justify-between px-5 py-4 border-b border-theme">
                 <h2 class="text-base font-extrabold">Settings & Appearance</h2>
-                <button onclick="closeSettingsModal()" class="subtle-box p-1.5 rounded-xl text-sec hover:opacity-80 transition">
+                <button type="button" onclick="closeSettingsModal()" class="subtle-box p-1.5 rounded-xl text-sec hover:opacity-80 transition">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -740,13 +731,13 @@
                 </button>
             </div>
 
-            <div class="p-5 space-y-5">
+            <div class="p-5 space-y-5 max-h-[82vh] overflow-y-auto">
                 <!-- Accent Color Picker -->
                 <div>
                     <label class="block text-xs font-bold text-sec mb-2.5">Accent Color Theme</label>
                     <div class="grid grid-cols-3 gap-2">
                         <button type="button" onclick="setAccentTheme('teal')" data-accent-opt="teal" class="accent-choice-btn subtle-box p-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold transition">
-                            <span class="w-4 h-4 rounded-full bg-[#008ca8] shrink-0"></span>
+                            <span class="w-4 h-4 rounded-full bg-[#0891b2] shrink-0"></span>
                             <span>Teal</span>
                         </button>
                         <button type="button" onclick="setAccentTheme('orange')" data-accent-opt="orange" class="accent-choice-btn subtle-box p-2.5 rounded-2xl flex items-center gap-2 text-xs font-bold transition">
@@ -773,12 +764,12 @@
                 </div>
 
                 <!-- Theme Mode Toggle -->
-                <div class="subtle-box rounded-2xl p-3.5 flex items-center justify-between">
+                <div class="subtle-box rounded-2xl p-3.5 flex items-center justify-between gap-2">
                     <div>
                         <p class="text-xs font-bold">Dark Mode (AMOLED Black)</p>
                         <p class="text-[11px] text-sec">Switch between clean Light Mode and pure Black Dark Mode</p>
                     </div>
-                    <button type="button" onclick="toggleTheme()" class="accent-pill px-3 py-1.5 rounded-xl text-xs font-bold">
+                    <button type="button" onclick="toggleTheme()" class="accent-pill px-3 py-1.5 rounded-xl text-xs font-bold shrink-0">
                         Toggle Mode
                     </button>
                 </div>
@@ -801,10 +792,11 @@
                 <div>
                     <label class="block text-xs font-bold text-sec mb-1.5">Default Alert Lead Window</label>
                     <select id="settings-alert-days" onchange="updateAlertDaysSetting()" class="subtle-box w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold focus:outline-none">
+                        <option value="1">Within 1 day</option>
+                        <option value="3">Within 3 days</option>
                         <option value="7">Within 7 days</option>
                         <option value="14">Within 14 days</option>
                         <option value="30">Within 30 days</option>
-                        <option value="60">Within 60 days</option>
                     </select>
                 </div>
             </div>
@@ -812,16 +804,16 @@
     </div>
 
     <!-- =================================================================
-         BACKUP & RESTORE MODAL (Multi-Format Export, Import & Recovery)
+         BACKUP, IMPORT & RECOVERY MODAL
          ================================================================= -->
     <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
         <div class="surface-card rounded-3xl w-full max-w-[450px] overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
             <div class="flex items-center justify-between px-5 py-4 border-b border-theme shrink-0">
                 <div>
                     <h2 class="text-base font-extrabold">Backup, Import & Recovery</h2>
-                    <p class="text-[11px] text-sec">Export or restore from JSON, CSV, iCal (.ics), text, or local storage</p>
+                    <p class="text-[11px] text-sec">Export, import, or recover saved browser storage keys</p>
                 </div>
-                <button onclick="closeBackupModal()" class="subtle-box p-1.5 rounded-xl text-sec hover:opacity-80 transition shrink-0">
+                <button type="button" onclick="closeBackupModal()" class="subtle-box p-1.5 rounded-xl text-sec hover:opacity-80 transition shrink-0">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -869,7 +861,7 @@
                     </div>
                 </div>
 
-                <!-- 2. IMPORT MODE TOGGLE -->
+                <!-- 2. IMPORT MODE TOGGLE & INPUTS -->
                 <div class="space-y-2 pt-2 border-t border-theme">
                     <div class="flex items-center justify-between gap-2">
                         <p class="text-[11px] font-extrabold uppercase tracking-wider text-sec">2. Import Data</p>
@@ -884,7 +876,6 @@
                     </div>
                     <p id="import-mode-hint" class="text-[11px] text-sec">Merge adds new entries and updates matching names without deleting existing data.</p>
 
-                    <!-- File Upload Buttons (JSON, CSV/TXT, ICS) -->
                     <div class="grid grid-cols-3 gap-2 pt-1">
                         <label class="accent-soft-box py-2.5 px-2 rounded-xl text-center cursor-pointer hover:opacity-90 active:scale-95 transition">
                             <span class="block text-xs font-extrabold accent-text">JSON File</span>
@@ -903,7 +894,6 @@
                         </label>
                     </div>
 
-                    <!-- Paste JSON or Bulk Text / CSV -->
                     <div class="pt-1 space-y-2">
                         <label class="block text-[11px] font-bold text-sec">Or Paste JSON, CSV, or Lines (e.g. <span class="font-mono">Mia Jessica, 2020-12-16, people</span>)</label>
                         <textarea id="backup-json-area" rows="4" placeholder="Paste Daycount JSON backup, CSV rows, or 'Name - DD/MM/YYYY' lines here..." class="subtle-box w-full p-3 rounded-xl text-[11px] font-mono focus:outline-none"></textarea>
@@ -913,26 +903,21 @@
                     </div>
                 </div>
 
-                <!-- 3. SCAN & RECOVER LOCAL STORAGE -->
+                <!-- 3. LIVE LOCALSTORAGE SCANNER & RECOVERY -->
                 <div class="space-y-2.5 pt-3 border-t border-theme">
                     <div class="flex items-center justify-between gap-2">
                         <div>
-                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-sec">3. Browser Storage Recovery</p>
-                            <p class="text-[11px] text-sec">Recover saved entries from previous versions in this browser</p>
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-sec">3. Browser Storage Scanner</p>
+                            <p class="text-[11px] text-sec">Inspect all localStorage keys in this browser & restore with 1 click</p>
                         </div>
                         <button type="button" onclick="scanLocalStorageBackups(true)" class="accent-pill px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 active:scale-95 transition">
                             Scan Storage
                         </button>
                     </div>
-                    <div id="storage-recovery-list" class="space-y-2">
-                        <!-- Populated dynamically when scanning localStorage -->
-                    </div>
+                    <div id="storage-recovery-list" class="space-y-2"></div>
                     <div class="pt-1 flex items-center justify-between gap-2">
                         <button type="button" onclick="restoreVicHolidays(true)" class="text-[11px] font-bold accent-text underline hover:opacity-80 transition">
-                            Restore VIC Holidays
-                        </button>
-                        <button type="button" onclick="resetToSampleData()" class="text-[11px] font-semibold text-sec underline hover:opacity-80 transition">
-                            Reset to default sample dataset
+                            Restore Missing VIC Holidays
                         </button>
                     </div>
                 </div>
@@ -946,31 +931,15 @@
     <script>
         /**
          * =====================================================================
-         * STATE & STORAGE KEYS
+         * STORAGE KEYS & APPLICATION STATE
          * =====================================================================
          */
-        const STORAGE_EVENTS = 'daycount_data_v6';
-        const STORAGE_PREFS = 'daycount_prefs_v6';
-        const LEGACY_KEYS = [
-            'daycount_events',
-            'daycount_data',
-            'daycount_entries',
-            'daycount_v1',
-            'daycount_v2',
-            'daycount_v3',
-            'daycount_v4',
-            'daycount_v5',
-            'daycount_data_v1',
-            'daycount_data_v2',
-            'daycount_data_v3',
-            'daycount_data_v4',
-            'daycount_data_v5',
-            'events',
-            'birthdays'
-        ];
+        const STORAGE_EVENTS = 'daycount_events_v1';
+        const STORAGE_PREFS = 'daycount_prefs_v1';
 
         let entries = [];
-        let importMode = 'merge'; // 'merge' (default safe) or 'replace'
+        let importMode = 'merge';
+        let currentHeroEventId = null;
         let prefs = {
             darkMode: false,
             accent: 'teal',
@@ -984,7 +953,9 @@
         let activeFilter = 'all';
 
         /**
-         * Complete Official Victorian (VIC, Australia) Public Holidays Catalog
+         * =====================================================================
+         * COMPLETE VICTORIAN (VIC, AUSTRALIA) PUBLIC HOLIDAYS CATALOG
+         * =====================================================================
          */
         function getVictorianHolidaysCatalog() {
             return [
@@ -1103,7 +1074,7 @@
                     ruleType: 'nth_weekday',
                     nth: -1,
                     weekday: 5,
-                    month: 8, // September (last Friday before final Saturday of Sept)
+                    month: 8, // September
                     recurring: true,
                     note: 'VIC Public Holiday · Friday before AFL Grand Final'
                 },
@@ -1148,106 +1119,6 @@
         }
 
         /**
-         * Pre-seeded Dataset: Mia Jessica + All 13 Official Victorian Public Holidays + People
-         */
-        function createSeedEntries() {
-            const items = [
-                {
-                    id: 'ev-mia',
-                    title: 'Mia Jessica',
-                    category: 'people',
-                    ruleType: 'fixed',
-                    date: '2020-12-16',
-                    recurring: true,
-                    observedWeekend: false,
-                    note: ''
-                },
-                ...getVictorianHolidaysCatalog(),
-                {
-                    id: 'ev-liam',
-                    title: 'Liam Carter',
-                    category: 'people',
-                    ruleType: 'fixed',
-                    date: '1994-01-05',
-                    recurring: true,
-                    observedWeekend: false,
-                    note: ''
-                },
-                {
-                    id: 'ev-chloe',
-                    title: 'Chloe Bennett',
-                    category: 'people',
-                    ruleType: 'fixed',
-                    date: '1991-01-11',
-                    recurring: true,
-                    observedWeekend: false,
-                    note: ''
-                },
-                {
-                    id: 'ev-noah',
-                    title: 'Noah Thompson',
-                    category: 'people',
-                    ruleType: 'fixed',
-                    date: '1988-03-22',
-                    recurring: true,
-                    observedWeekend: false,
-                    note: ''
-                },
-                {
-                    id: 'ev-olivia',
-                    title: 'Olivia Wilson',
-                    category: 'people',
-                    ruleType: 'fixed',
-                    date: '1996-05-14',
-                    recurring: true,
-                    observedWeekend: false,
-                    note: ''
-                }
-            ];
-
-            const extraPeople = [
-                ['Ethan Brooks', '1990-02-18'],
-                ['Sophie Taylor', '1995-04-09'],
-                ['Lucas Mitchell', '1987-06-27'],
-                ['Ava Robinson', '1999-07-19'],
-                ['Mason Walker', '1985-08-03'],
-                ['Isabella White', '1992-09-12'],
-                ['Jack Harris', '1989-10-29'],
-                ['Grace Martin', '1997-11-08'],
-                ['Henry Clark', '1983-01-30'],
-                ['Ruby Lewis', '2001-02-24'],
-                ['Leo Young', '1993-04-17'],
-                ['Harper King', '1998-06-05'],
-                ['Oscar Wright', '1986-07-21'],
-                ['Ella Scott', '1994-08-15'],
-                ['Charlie Green', '1991-09-28'],
-                ['Matilda Adams', '2002-10-11'],
-                ['Archie Baker', '1984-11-19'],
-                ['Zoe Nelson', '1996-03-07'],
-                ['Toby Hill', '1990-05-29'],
-                ['Sienna Campbell', '1999-08-31'],
-                ['Max Mitchell', '1988-11-25'],
-                ['Evie Roberts', '1995-07-02']
-            ];
-
-            extraPeople.forEach(([rawName, dob], i) => {
-                const name = rawName.charAt(0).toUpperCase() + rawName.slice(1);
-                items.push({
-                    id: `ev-person-${i + 1}`,
-                    title: name,
-                    category: 'people',
-                    ruleType: 'fixed',
-                    date: dob,
-                    recurring: true,
-                    observedWeekend: false,
-                    note: ''
-                });
-            });
-
-            return items;
-        }
-
-        /**
          * =====================================================================
          * DATE & CALCULATION HELPERS
          * =====================================================================
@@ -1288,9 +1159,6 @@
             return `${abs.toLocaleString()} days`;
         }
 
-        /**
-         * Exact Years, Months, Days calculation
-         */
         function getExactYMD(startDate, endDate) {
             if (endDate < startDate) return { years: 0, months: 0, days: 0, unborn: true };
             let years = endDate.getFullYear() - startDate.getFullYear();
@@ -1309,9 +1177,6 @@
             return { years, months, days, unborn: false };
         }
 
-        /**
-         * Nth Weekday of Month Solver (e.g., 2nd Monday of March, Last Friday of September)
-         */
         function getNthWeekdayOfMonth(year, month, weekday, nth) {
             if (nth === -1) {
                 const lastDay = new Date(year, month + 1, 0);
@@ -1324,9 +1189,6 @@
             return new Date(year, month, day);
         }
 
-        /**
-         * Anonymous Gregorian Computus Algorithm for Western Easter Sunday
-         */
         function getEasterSunday(year) {
             const a = year % 19;
             const b = Math.floor(year / 100);
@@ -1340,7 +1202,7 @@
             const k = c % 4;
             const l = (32 + 2 * e + 2 * i - h - k) % 7;
             const m = Math.floor((a + 11 * h + 22 * l) / 451);
-            const month = Math.floor((h + l - 7 * m + 114) / 31) - 1; // 0-indexed
+            const month = Math.floor((h + l - 7 * m + 114) / 31) - 1;
             const day = ((h + l - 7 * m + 114) % 31) + 1;
             return new Date(year, month, day);
         }
@@ -1350,9 +1212,6 @@
             return new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() + Number(offsetDays || 0));
         }
 
-        /**
-         * Observed Weekend Shift (Saturday -> Monday, Sunday -> Monday/Tuesday)
-         */
         function applyObservedRule(dateObj, enabled) {
             if (!enabled) return dateObj;
             const dow = dateObj.getDay();
@@ -1366,7 +1225,7 @@
         }
 
         /**
-         * Resolve Complete Display Metrics for an Entry
+         * Resolve Complete Display Metrics for Any Entry
          */
         function resolveEntry(ev) {
             const today = getToday();
@@ -1510,7 +1369,7 @@
                     daysText: formatDaysFull(daysUntil),
                     heroBadgeText: daysUntil === 0 ? 'TODAY' : `IN ${formatDaysFull(daysUntil).toUpperCase()}`,
                     rightSubLabel: weekdayName,
-                    subtitle: `${desc} · ${desc}`,
+                    subtitle: desc,
                     heroSub: `${nextFormatted} · ${weekdayName}`,
                     progressPct,
                     currentAge: null,
@@ -1542,9 +1401,6 @@
             };
         }
 
-        /**
-         * Find all entries occurring on a given calendar date
-         */
         function getEntriesOnDate(dateObj) {
             const y = dateObj.getFullYear();
             const m = dateObj.getMonth();
@@ -1580,81 +1436,7 @@
 
         /**
          * =====================================================================
-         * STORAGE & THEME INITIALIZATION
-         * =====================================================================
-         */
-        function loadState() {
-            try {
-                const savedEntries = localStorage.getItem(STORAGE_EVENTS);
-                if (savedEntries) {
-                    entries = JSON.parse(savedEntries);
-                } else {
-                    entries = createSeedEntries();
-                    saveEntries();
-                }
-
-                const savedPrefs = localStorage.getItem(STORAGE_PREFS);
-                if (savedPrefs) {
-                    prefs = { ...prefs, ...JSON.parse(savedPrefs) };
-                }
-            } catch (err) {
-                entries = createSeedEntries();
-            }
-            applyThemeAndAccent();
-        }
-
-        function saveEntries() {
-            localStorage.setItem(STORAGE_EVENTS, JSON.stringify(entries));
-        }
-
-        function savePrefs() {
-            localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
-        }
-
-        function applyThemeAndAccent() {
-            const html = document.documentElement;
-            html.setAttribute('data-accent', prefs.accent || 'teal');
-
-            if (prefs.darkMode) {
-                html.classList.add('dark');
-                document.getElementById('icon-moon').classList.add('hidden');
-                document.getElementById('icon-sun').classList.remove('hidden');
-            } else {
-                html.classList.remove('dark');
-                document.getElementById('icon-moon').classList.remove('hidden');
-                document.getElementById('icon-sun').classList.add('hidden');
-            }
-
-            // Highlight selected accent option in settings modal
-            document.querySelectorAll('.accent-choice-btn').forEach(btn => {
-                const isSelected = btn.getAttribute('data-accent-opt') === prefs.accent;
-                btn.style.borderColor = isSelected ? 'var(--accent)' : 'var(--border-color)';
-                btn.style.backgroundColor = isSelected ? 'var(--accent-soft)' : 'var(--bg-subtle)';
-            });
-        }
-
-        function toggleTheme() {
-            prefs.darkMode = !prefs.darkMode;
-            savePrefs();
-            applyThemeAndAccent();
-        }
-
-        function setAccentTheme(accentKey) {
-            prefs.accent = accentKey;
-            savePrefs();
-            applyThemeAndAccent();
-            showToast(`Accent set to ${accentKey.charAt(0).toUpperCase() + accentKey.slice(1)}`);
-        }
-
-        function updateAlertDaysSetting() {
-            prefs.alertDays = Number(document.getElementById('settings-alert-days').value);
-            savePrefs();
-            renderAll();
-        }
-
-        /**
-         * =====================================================================
-         * STORAGE, SCHEMA NORMALIZATION & AUTOMATIC LEGACY RECOVERY
+         * SCHEMA NORMALIZATION & NON-DESTRUCTIVE LOCALSTORAGE SCANNER
          * =====================================================================
          */
         function normalizeCategory(rawCat, rawType) {
@@ -1667,17 +1449,14 @@
         function normalizeDateString(raw) {
             if (!raw) return null;
             const s = String(raw).trim();
-            // YYYY-MM-DD or YYYY/MM/DD
             let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
             if (m) {
                 return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
             }
-            // DD/MM/YYYY or DD-MM-YYYY (Australian format)
             m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
             if (m) {
                 return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
             }
-            // YYYYMMDD (iCal DTSTART)
             m = s.match(/^(\d{4})(\d{2})(\d{2})/);
             if (m) {
                 return `${m[1]}-${m[2]}-${m[3]}`;
@@ -1733,9 +1512,10 @@
             }
 
             let dateISO = normalizeDateString(raw.date || raw.dob || raw.birthDate || raw.startDate);
-            if (!dateISO && raw.month && raw.day) {
+            if (!dateISO && raw.month !== undefined && raw.day !== undefined) {
                 const yr = raw.year || 2000;
-                dateISO = `${yr}-${String(raw.month).padStart(2, '0')}-${String(raw.day).padStart(2, '0')}`;
+                const mo = Number(raw.month) >= 1 && Number(raw.month) <= 12 ? Number(raw.month) : Number(raw.month) + 1;
+                dateISO = `${yr}-${String(mo).padStart(2, '0')}-${String(raw.day).padStart(2, '0')}`;
             }
             if (!dateISO) return null;
 
@@ -1752,6 +1532,49 @@
                 note: String(raw.note || raw.notes || raw.description || '').trim()
             };
         }
+
+        function extractEventsFromParsed(parsed) {
+            if (!parsed) return [];
+            let rawList = [];
+            if (Array.isArray(parsed)) {
+                rawList = parsed;
+            } else if (typeof parsed === 'object') {
+                if (Array.isArray(parsed.events)) rawList = parsed.events;
+                else if (Array.isArray(parsed.entries)) rawList = parsed.entries;
+                else if (Array.isArray(parsed.items)) rawList = parsed.items;
+                else if (Array.isArray(parsed.data)) rawList = parsed.data;
+            }
+            return rawList.map((item, i) => normalizeEventObject(item, i)).filter(Boolean);
+        }
+
+        /**
+         * Scans EVERY key in window.localStorage without modifying any existing keys
+         */
+        function findAllStorageBackups() {
+            const found = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (!key || key === STORAGE_PREFS) continue;
+                try {
+                    const rawVal = localStorage.getItem(key);
+                    if (!rawVal || (rawVal[0] !== '[' && rawVal[0] !== '{')) continue;
+                    const parsed = JSON.parse(rawVal);
+                    const items = extractEventsFromParsed(parsed);
+                    if (items.length > 0) {
+                        found.push({
+                            key,
+                            count: items.length,
+                            items,
+                            isCurrent: key === STORAGE_EVENTS
+                        });
+                    }
+                } catch (_) {
+                    // Skip non-JSON keys
+                }
+            }
+            return found;
+        }
+
         function ensureVictorianHolidaysSeeded(forceNotify = false) {
             const catalog = getVictorianHolidaysCatalog();
             let addedCount = 0;
@@ -1800,9 +1623,22 @@
             return entries.filter(ev => !ev.isVicHoliday && !(ev.id && ev.id.startsWith('vic-')));
         }
 
+        /**
+         * Non-Destructive Startup State Loader:
+         * 1. Checks STORAGE_EVENTS ('daycount_events_v1').
+         * 2. If empty, scans ALL localStorage keys on this origin and adopts the largest valid event dataset.
+         * 3. Seeds Victorian public holidays only if no Special/Holiday events exist yet.
+         */
         function loadState() {
-            let migratedCount = 0;
+            let recoveredSource = null;
+            let recoveredCount = 0;
+
             try {
+                const savedPrefs = localStorage.getItem(STORAGE_PREFS);
+                if (savedPrefs) {
+                    prefs = { ...prefs, ...JSON.parse(savedPrefs) };
+                }
+
                 const savedEntries = localStorage.getItem(STORAGE_EVENTS);
                 if (savedEntries) {
                     const parsed = extractEventsFromParsed(JSON.parse(savedEntries));
@@ -1811,33 +1647,93 @@
                     }
                 }
 
-                // Automatic Legacy Migration: check older keys if current store is empty
-                const backups = findAllStorageBackups().filter(b => !b.isCurrent);
-                if (backups.length > 0 && entries.length === 0) {
-                    backups.sort((a, b) => b.count - a.count);
-                    entries = backups[0].items;
-                    migratedCount = entries.length;
-                    saveEntries();
+                // Scan all legacy/other keys in localStorage without deleting them
+                if (entries.length === 0) {
+                    const allBackups = findAllStorageBackups().filter(b => !b.isCurrent);
+                    if (allBackups.length > 0) {
+                        allBackups.sort((a, b) => b.count - a.count);
+                        entries = allBackups[0].items;
+                        recoveredSource = allBackups[0].key;
+                        recoveredCount = entries.length;
+                        saveEntries();
+                    }
                 }
 
-                if (entries.length === 0) {
-                    entries = createSeedEntries();
-                    saveEntries();
-                } else {
-                    // Always auto-seed any missing official Victorian Public Holidays
+                // Auto-seed VIC holidays only if no Special/Holiday events exist yet
+                const hasAnySpecial = entries.some(e => e.category === 'special');
+                if (!hasAnySpecial) {
                     ensureVictorianHolidaysSeeded(false);
                 }
-
-                const savedPrefs = localStorage.getItem(STORAGE_PREFS);
-                if (savedPrefs) {
-                    prefs = { ...prefs, ...JSON.parse(savedPrefs) };
-                }
             } catch (err) {
-                entries = createSeedEntries();
+                console.error('Daycount loadState error:', err);
+                if (entries.length === 0) {
+                    ensureVictorianHolidaysSeeded(false);
+                }
             }
+
             applyThemeAndAccent();
-            if (migratedCount > 0) {
-                setTimeout(() => showToast(`Recovered ${migratedCount} saved entries`), 400);
+
+            if (recoveredCount > 0) {
+                setTimeout(() => showToast(`Recovered ${recoveredCount} entries from "${recoveredSource}"`), 400);
+            }
+        }
+
+        function saveEntries() {
+            localStorage.setItem(STORAGE_EVENTS, JSON.stringify(entries));
+        }
+
+        function savePrefs() {
+            localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+        }
+
+        function applyThemeAndAccent() {
+            const html = document.documentElement;
+            html.setAttribute('data-accent', prefs.accent || 'teal');
+
+            if (prefs.darkMode) {
+                html.classList.add('dark');
+                document.getElementById('icon-moon').classList.add('hidden');
+                document.getElementById('icon-sun').classList.remove('hidden');
+            } else {
+                html.classList.remove('dark');
+                document.getElementById('icon-moon').classList.remove('hidden');
+                document.getElementById('icon-sun').classList.add('hidden');
+            }
+
+            document.querySelectorAll('.accent-choice-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-accent-opt') === prefs.accent;
+                btn.style.borderColor = isSelected ? 'var(--accent)' : 'var(--border-color)';
+                btn.style.backgroundColor = isSelected ? 'var(--accent-soft)' : 'var(--bg-subtle)';
+            });
+        }
+
+        function toggleTheme() {
+            prefs.darkMode = !prefs.darkMode;
+            savePrefs();
+            applyThemeAndAccent();
+        }
+
+        function setAccentTheme(accentKey) {
+            prefs.accent = accentKey;
+            savePrefs();
+            applyThemeAndAccent();
+            showToast(`Accent set to ${accentKey.charAt(0).toUpperCase() + accentKey.slice(1)}`);
+        }
+
+        function updateAlertDaysSetting() {
+            prefs.alertDays = Number(document.getElementById('settings-alert-days').value);
+            savePrefs();
+            renderAll();
+        }
+
+        /**
+         * =====================================================================
+         * TAB 1: DIRECTORY VIEW RENDERING
+         * =====================================================================
+         */
+        function openNextUpEvent() {
+            if (currentHeroEventId) {
+                openEventModal(currentHeroEventId);
             }
         }
 
@@ -1884,12 +1780,10 @@
             const visibleEntries = getVisibleEntries();
             const resolvedAll = visibleEntries.map(ev => ({ ev, meta: resolveEntry(ev) }));
 
-            // Sort soonest upcoming first
             const upcomingSorted = [...resolvedAll]
                 .filter(item => item.meta.daysUntil >= 0)
                 .sort((a, b) => a.meta.daysUntil - b.meta.daysUntil);
 
-            // 1. Update NEXT UP Hero Card
             const heroItem = upcomingSorted[0];
             const secondItem = upcomingSorted[1];
             const next30Count = upcomingSorted.filter(item => item.meta.daysUntil <= 30).length;
@@ -1902,6 +1796,12 @@
                 document.getElementById('hero-subtitle').textContent = heroItem.meta.heroSub;
                 document.getElementById('hero-badge').textContent = heroItem.meta.heroBadgeText;
                 document.getElementById('hero-progress-bar').style.width = `${heroItem.meta.progressPct}%`;
+            } else {
+                currentHeroEventId = null;
+                document.getElementById('hero-title').textContent = 'No upcoming events';
+                document.getElementById('hero-subtitle').textContent = 'Tap + below to add your first person, pet, or event';
+                document.getElementById('hero-badge').textContent = 'EMPTY';
+                document.getElementById('hero-progress-bar').style.width = '0%';
             }
 
             document.getElementById('stat-next-30').textContent = String(next30Count);
@@ -1912,31 +1812,16 @@
                 const shortDate = secondItem.meta.nextDate.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
                 document.getElementById('stat-second-title').textContent = secondItem.ev.title;
                 document.getElementById('stat-second-sub').textContent = `${shortDate} · ${secondItem.meta.daysText}`;
+            } else {
+                document.getElementById('stat-second-title').textContent = '—';
+                document.getElementById('stat-second-sub').textContent = '—';
             }
 
-            // Update "All (count)" label
             const allBtn = document.querySelector('.dir-filter-btn[data-filter="all"]');
             if (allBtn) {
                 allBtn.textContent = `All (${visibleEntries.length})`;
             }
 
-            document.getElementById('stat-next-30').textContent = String(next30Count);
-            document.getElementById('stat-total-living').textContent = String(peopleCount + petsCount);
-            document.getElementById('stat-living-sub').textContent = `${peopleCount} people · ${petsCount} pets`;
-
-            if (secondItem) {
-                const shortDate = secondItem.meta.nextDate.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
-                document.getElementById('stat-second-title').textContent = secondItem.ev.title;
-                document.getElementById('stat-second-sub').textContent = `${shortDate} · ${secondItem.meta.daysText}`;
-            }
-
-            // Update "All (count)" label
-            const allBtn = document.querySelector('.dir-filter-btn[data-filter="all"]');
-            if (allBtn) {
-                allBtn.textContent = `All (${entries.length})`;
-            }
-
-            // 2. Filter & Sort Directory List
             const query = (document.getElementById('directory-search').value || '').trim().toLowerCase();
             const sortBy = document.getElementById('directory-sort').value;
 
@@ -1955,7 +1840,10 @@
                 if (sortBy === 'age') {
                     return (b.meta.currentAge ?? -1) - (a.meta.currentAge ?? -1);
                 }
-                // Default: Soonest
+                if (sortBy === 'category') {
+                    const catCmp = a.ev.category.localeCompare(b.ev.category);
+                    if (catCmp !== 0) return catCmp;
+                }
                 const aFuture = a.meta.daysUntil >= 0 ? a.meta.daysUntil : 99999 + Math.abs(a.meta.daysUntil);
                 const bFuture = b.meta.daysUntil >= 0 ? b.meta.daysUntil : 99999 + Math.abs(b.meta.daysUntil);
                 return aFuture - bFuture;
@@ -2025,7 +1913,7 @@
 
         /**
          * =====================================================================
-         * ALERTS UI (Inline Alert Card + Alerts Tab + Bottom Nav Badge)
+         * ALERTS UI (Inline Banner + Alerts Tab + Bottom Nav Badge)
          * =====================================================================
          */
         function renderAlertsUI() {
@@ -2035,7 +1923,6 @@
                 .filter(({ ev, meta }) => meta.daysUntil >= 0 && meta.daysUntil <= leadDays && !prefs.dismissedAlerts.includes(ev.id))
                 .sort((a, b) => a.meta.daysUntil - b.meta.daysUntil);
 
-            // Bottom Nav Badge
             const navBadge = document.getElementById('nav-alert-badge');
             if (activeAlerts.length > 0) {
                 navBadge.textContent = String(activeAlerts.length);
@@ -2044,7 +1931,6 @@
                 navBadge.classList.add('hidden');
             }
 
-            // Inline Alert Banner in Directory
             const inlineCard = document.getElementById('inline-alert-card');
             const inlineBody = document.getElementById('inline-alert-body');
             const toggleBtn = document.getElementById('btn-inline-alert-toggle');
@@ -2079,7 +1965,7 @@
                                 </p>
                                 <p class="text-xs text-sec mt-0.5 truncate">${dateStr}</p>
                             </div>
-                            <button onclick="dismissAlert('${ev.id}')" class="surface-card px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 hover:opacity-85 active:scale-95 transition">
+                            <button type="button" onclick="dismissAlert('${ev.id}')" class="surface-card px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 hover:opacity-85 active:scale-95 transition">
                                 Dismiss
                             </button>
                         `;
@@ -2088,7 +1974,6 @@
                 }
             }
 
-            // Alerts Tab List
             const tabList = document.getElementById('alerts-tab-list');
             const tabEmpty = document.getElementById('alerts-tab-empty');
             const restoreBtn = document.getElementById('btn-restore-alerts');
@@ -2121,7 +2006,7 @@
                             </div>
                             <p class="text-xs text-sec mt-1 truncate">${dateStr} · ${meta.rightSubLabel}</p>
                         </div>
-                        <button onclick="dismissAlert('${ev.id}')" class="subtle-box px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 hover:opacity-85 active:scale-95 transition">
+                        <button type="button" onclick="dismissAlert('${ev.id}')" class="subtle-box px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 hover:opacity-85 active:scale-95 transition">
                             Dismiss
                         </button>
                     `;
@@ -2132,7 +2017,7 @@
 
         /**
          * =====================================================================
-         * TAB 2: VERTICALLY SCROLLING MONTHLY CALENDAR (Replacing Upcoming)
+         * TAB 2: VERTICALLY SCROLLING MONTHLY CALENDAR (6 months past -> 24 ahead)
          * =====================================================================
          */
         function renderVerticalCalendar() {
@@ -2144,8 +2029,7 @@
             const baseYear = today.getFullYear();
             const baseMonth = today.getMonth();
 
-            // 12 months past to 24 months future
-            for (let offset = -12; offset <= 24; offset++) {
+            for (let offset = -6; offset <= 24; offset++) {
                 const monthDate = new Date(baseYear, baseMonth + offset, 1);
                 const year = monthDate.getFullYear();
                 const month = monthDate.getMonth();
@@ -2170,7 +2054,6 @@
                     </div>
                 `;
 
-                // Monday-first grid alignment
                 const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
                 const daysInMonth = new Date(year, month + 1, 0).getDate();
 
@@ -2186,7 +2069,6 @@
                     const isToday = cellISO === todayISO;
                     const dayItems = getEntriesOnDate(cellDate);
 
-                    // Colored dots beneath date number
                     let dotsHTML = '<div class="h-1.5 mt-0.5"></div>';
                     if (dayItems.length > 0) {
                         const dots = dayItems.slice(0, 4).map(ev => {
@@ -2194,7 +2076,7 @@
                                 return '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>';
                             }
                             if (ev.category === 'special') {
-                                return '<span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>';
+                                return '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>';
                             }
                             return '<span class="w-1.5 h-1.5 rounded-full accent-bg"></span>';
                         }).join('');
@@ -2225,9 +2107,9 @@
         function scrollToTodayMonth(instant = false) {
             const el = document.getElementById('cal-current-month');
             if (!el) return;
-            const y = el.getBoundingClientRect().top + window.pageYOffset - 110;
+            const y = el.getBoundingClientRect().top + window.pageYOffset - 155;
             window.scrollTo({
-                top: y,
+                top: Math.max(0, y),
                 behavior: instant ? 'auto' : 'smooth'
             });
         }
@@ -2280,7 +2162,7 @@
                     const dotClass = ev.category === 'pets'
                         ? 'bg-amber-500'
                         : ev.category === 'special'
-                            ? 'bg-indigo-500'
+                            ? 'bg-emerald-500'
                             : 'accent-bg';
 
                     const row = document.createElement('div');
@@ -2322,7 +2204,7 @@
 
         /**
          * =====================================================================
-         * TAB 4: CHECK VIEW
+         * TAB 4: CHECK ANY DATE CALCULATOR
          * =====================================================================
          */
         function initCheckDates() {
@@ -2379,7 +2261,6 @@
                 </div>
             `;
 
-            // Events on target date
             const evList = document.getElementById('check-events-list');
             evList.innerHTML = '';
             const matches = getEntriesOnDate(toDate);
@@ -2397,22 +2278,30 @@
                 });
             }
 
-            // Projected ages on target date
             const ageList = document.getElementById('check-ages-list');
             ageList.innerHTML = '';
-            const living = getVisibleEntries().filter(e => e.category === 'people' || e.category === 'pets').slice(0, 8);
-            living.forEach(ev => {
-                const dob = parseISO(ev.date);
-                const ymdAge = getExactYMD(dob, toDate);
-                const ageStr = ymdAge.unborn ? 'Not born yet' : `${ymdAge.years}y ${ymdAge.months}m`;
-                const row = document.createElement('div');
-                row.className = 'surface-card rounded-2xl p-3.5 flex items-center justify-between';
-                row.innerHTML = `
-                    <span class="text-xs font-extrabold">${escapeHTML(ev.title)}</span>
-                    <span class="text-xs font-bold text-sec">${ageStr}</span>
-                `;
-                ageList.appendChild(row);
-            });
+            const living = getVisibleEntries().filter(e => e.category === 'people' || e.category === 'pets');
+            if (living.length === 0) {
+                ageList.innerHTML = '<div class="surface-card rounded-2xl p-3.5 text-xs text-sec">No people or pets saved yet.</div>';
+            } else {
+                living.forEach(ev => {
+                    const dob = parseISO(ev.date);
+                    const ymdAge = getExactYMD(dob, toDate);
+                    const isBday = !ymdAge.unborn && dob.getMonth() === toDate.getMonth() && dob.getDate() === toDate.getDate();
+                    const ageStr = ymdAge.unborn
+                        ? 'Not born yet'
+                        : isBday
+                            ? `Turns ${ymdAge.years} today`
+                            : `${ymdAge.years}y ${ymdAge.months}m`;
+                    const row = document.createElement('div');
+                    row.className = 'surface-card rounded-2xl p-3.5 flex items-center justify-between';
+                    row.innerHTML = `
+                        <span class="text-xs font-extrabold">${escapeHTML(ev.title)}</span>
+                        <span class="text-xs font-bold ${isBday ? 'accent-text' : 'text-sec'}">${ageStr}</span>
+                    `;
+                    ageList.appendChild(row);
+                });
+            }
         }
 
         /**
@@ -2454,7 +2343,7 @@
 
         /**
          * =====================================================================
-         * ADD / EDIT EVENT MODAL & PRESETS
+         * ADD / EDIT EVENT MODAL & RULES
          * =====================================================================
          */
         function openEventModal(id = null, presetISO = null) {
@@ -2590,113 +2479,6 @@
             updateEventFormFields();
         }
 
-        function updateEasterPreview() {
-            const offset = Number(document.getElementById('rule-easter-offset').value);
-            const today = getToday();
-            let next = getEasterOffsetDate(today.getFullYear(), offset);
-            if (next < today) {
-                next = getEasterOffsetDate(today.getFullYear() + 1, offset);
-            }
-            const str = next.toLocaleDateString('en-AU', {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric'
-            });
-            document.getElementById('easter-preview-text').textContent = `Next occurrence: ${str}`;
-        }
-
-                delBtn.classList.remove('hidden');
-            } else {
-                document.getElementById('event-modal-title').textContent = 'Add Entry';
-                document.getElementById('ev-id').value = '';
-                document.getElementById('ev-category').value = 'people';
-                document.getElementById('ev-rule-type').value = 'fixed';
-                document.getElementById('ev-date').value = presetISO || formatISO(getToday());
-                document.getElementById('ev-recurring').checked = true;
-                document.getElementById('ev-observed').checked = false;
-                delBtn.classList.add('hidden');
-            }
-
-            updateEventFormFields();
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeEventModal() {
-            const modal = document.getElementById('event-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function updateEventFormFields() {
-            const category = document.getElementById('ev-category').value;
-            const ruleType = document.getElementById('ev-rule-type').value;
-
-            const vicBox = document.getElementById('vic-preset-box');
-            const fixedSec = document.getElementById('fixed-date-section');
-            const floatSec = document.getElementById('floating-rule-section');
-            const observedBox = document.getElementById('observed-weekend-box');
-            const recurringBox = document.getElementById('recurring-box');
-            const dateLabel = document.getElementById('ev-date-label');
-
-            vicBox.classList.toggle('hidden', category !== 'special');
-
-            if (ruleType === 'nth_weekday') {
-                fixedSec.classList.add('hidden');
-                floatSec.classList.remove('hidden');
-                updateFloatingPreview();
-            } else {
-                fixedSec.classList.remove('hidden');
-                floatSec.classList.add('hidden');
-
-                if (category === 'people' || category === 'pets') {
-                    dateLabel.textContent = 'Birth Date';
-                    observedBox.classList.add('hidden');
-                    recurringBox.classList.add('hidden');
-                } else {
-                    dateLabel.textContent = 'Date';
-                    observedBox.classList.remove('hidden');
-                    recurringBox.classList.remove('hidden');
-                }
-            }
-        }
-
-        function applyVicPreset() {
-            const val = document.getElementById('vic-preset-select').value;
-            if (!val) return;
-
-            const presets = {
-                new_year: { title: "New Year's Day", ruleType: 'fixed', date: '2000-01-01', observed: true, note: '1 January' },
-                australia_day: { title: 'Australia Day', ruleType: 'fixed', date: '2000-01-26', observed: true, note: '26 January' },
-                labour_day: { title: 'Labour Day (VIC)', ruleType: 'nth_weekday', nth: 2, weekday: 1, month: 2, note: '2nd Monday of March' },
-                anzac_day: { title: 'ANZAC Day', ruleType: 'fixed', date: '2000-04-25', observed: false, note: '25 April' },
-                kings_bday: { title: "King's Birthday (VIC)", ruleType: 'nth_weekday', nth: 2, weekday: 1, month: 5, note: '2nd Monday of June' },
-                afl_friday: { title: 'AFL Grand Final Friday', ruleType: 'nth_weekday', nth: -1, weekday: 5, month: 8, note: 'Last Friday of September' },
-                melb_cup: { title: 'Melbourne Cup Day', ruleType: 'nth_weekday', nth: 1, weekday: 2, month: 10, note: '1st Tuesday of November' },
-                christmas: { title: 'Christmas Day', ruleType: 'fixed', date: '2000-12-25', observed: false, note: '25 December' },
-                boxing_day: { title: 'Boxing Day', ruleType: 'fixed', date: '2000-12-26', observed: true, note: '26 Dec (observed Mon/Tue if weekend)' }
-            };
-
-            const p = presets[val];
-            if (!p) return;
-
-            document.getElementById('ev-title').value = p.title;
-            document.getElementById('ev-rule-type').value = p.ruleType;
-            document.getElementById('ev-note').value = p.note;
-
-            if (p.ruleType === 'nth_weekday') {
-                document.getElementById('rule-nth').value = String(p.nth);
-                document.getElementById('rule-weekday').value = String(p.weekday);
-                document.getElementById('rule-month').value = String(p.month);
-            } else {
-                document.getElementById('ev-date').value = p.date;
-                document.getElementById('ev-observed').checked = Boolean(p.observed);
-                document.getElementById('ev-recurring').checked = true;
-            }
-            updateEventFormFields();
-        }
-
         function updateFloatingPreview() {
             const nth = Number(document.getElementById('rule-nth').value);
             const weekday = Number(document.getElementById('rule-weekday').value);
@@ -2715,6 +2497,22 @@
                 year: 'numeric'
             });
             document.getElementById('floating-preview-text').textContent = `Next occurrence: ${str}`;
+        }
+
+        function updateEasterPreview() {
+            const offset = Number(document.getElementById('rule-easter-offset').value);
+            const today = getToday();
+            let next = getEasterOffsetDate(today.getFullYear(), offset);
+            if (next < today) {
+                next = getEasterOffsetDate(today.getFullYear() + 1, offset);
+            }
+            const str = next.toLocaleDateString('en-AU', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            document.getElementById('easter-preview-text').textContent = `Next occurrence: ${str}`;
         }
 
         function handleSaveEvent(e) {
@@ -2779,7 +2577,7 @@
 
         /**
          * =====================================================================
-         * SETTINGS & BACKUP MODALS
+         * SETTINGS & BACKUP / IMPORT / STORAGE SCANNER MODALS
          * =====================================================================
          */
         function openSettingsModal() {
@@ -2845,7 +2643,6 @@
                 return;
             }
 
-            // Merge mode: match by lowercase title + category
             let added = 0;
             let updated = 0;
             valid.forEach(inc => {
@@ -2880,7 +2677,7 @@
         function downloadBackupJSON() {
             const payload = {
                 app: 'Daycount',
-                version: 6,
+                version: 1,
                 exportedAt: new Date().toISOString(),
                 prefs,
                 events: entries
@@ -2896,7 +2693,11 @@
                 `"${String(ev.title || '').replace(/"/g, '""')}"`,
                 ev.category || 'people',
                 ev.ruleType || 'fixed',
-                ev.ruleType === 'nth_weekday' ? `nth:${ev.nth}|wd:${ev.weekday}|m:${ev.month}` : (ev.date || ''),
+                ev.ruleType === 'nth_weekday'
+                    ? `nth:${ev.nth}|wd:${ev.weekday}|m:${ev.month}`
+                    : ev.ruleType === 'easter_offset'
+                        ? `easter:${ev.easterOffset}`
+                        : (ev.date || ''),
                 ev.recurring ? 'true' : 'false',
                 ev.observedWeekend ? 'true' : 'false',
                 `"${String(ev.note || '').replace(/"/g, '""')}"`
@@ -2953,16 +2754,13 @@
             const results = [];
 
             lines.forEach((line, idx) => {
-                // Skip header row
                 if (idx === 0 && /^(name|title)\s*[,\t|]/i.test(line)) return;
 
-                // CSV / Tab / Pipe format
                 if (line.includes(',') || line.includes('\t') || line.includes('|')) {
                     const sep = line.includes('\t') ? '\t' : line.includes('|') ? '|' : ',';
                     const parts = line.split(sep).map(p => p.replace(/^"|"$/g, '').trim());
                     if (parts.length >= 2) {
                         const title = parts[0];
-                        // Find date column
                         let dateStr = null;
                         let catStr = 'people';
                         let noteStr = '';
@@ -2991,7 +2789,6 @@
                     return;
                 }
 
-                // Quick line format: "Name - DD/MM/YYYY" or "Name: YYYY-MM-DD"
                 const dashMatch = line.match(/^(.+?)\s*[-–:]\s*(\d{1,4}[-/]\d{1,2}[-/]\d{1,4})(?:\s*\((.+)\))?$/);
                 if (dashMatch) {
                     const dateStr = normalizeDateString(dashMatch[2]);
@@ -3071,7 +2868,6 @@
                 return;
             }
 
-            // Try JSON first
             if (raw.startsWith('{') || raw.startsWith('[')) {
                 try {
                     const parsed = JSON.parse(raw);
@@ -3083,14 +2879,12 @@
                 }
             }
 
-            // Try iCal if pasted
             if (raw.includes('BEGIN:VEVENT')) {
                 const extracted = parseICSContent(raw);
                 commitImportedEvents(extracted, 'pasted iCal');
                 return;
             }
 
-            // Parse CSV / quick text lines
             const extracted = parseCSVOrLines(raw);
             commitImportedEvents(extracted, 'pasted text');
         }
@@ -3115,7 +2909,7 @@
                     </div>
                     ${b.isCurrent
                         ? '<span class="text-[11px] font-bold text-sec shrink-0">In Use</span>'
-                        : `<button type="button" onclick="recoverFromStorageKey('${escapeHTML(b.key)}')" class="accent-bg px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">Recover</button>`
+                        : `<button type="button" onclick="recoverFromStorageKey('${escapeHTML(b.key)}')" class="accent-bg px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition">Merge / Restore</button>`
                     }
                 `;
                 container.appendChild(row);
@@ -3136,16 +2930,6 @@
             } catch (_) {
                 showToast('Unable to recover from ' + key);
             }
-        }
-
-        function resetToSampleData() {
-            entries = createSeedEntries();
-            prefs.dismissedAlerts = [];
-            saveEntries();
-            savePrefs();
-            closeBackupModal();
-            renderAll();
-            showToast('Sample dataset restored');
         }
 
         /**
@@ -3177,7 +2961,7 @@
             toast.textContent = msg;
             toast.classList.remove('hidden');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
