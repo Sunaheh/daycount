@@ -1067,6 +1067,13 @@
             <option value="special">Special / Holiday / Event</option>
           </select>
         </div>
+        <div id="petOptionsGroup" class="form-group hidden">
+          <label class="label" for="entryPetType">Pet Type</label>
+          <select class="input" id="entryPetType">
+            <option value="other">Other Pet</option>
+            <option value="dog">Dog (Show Dog Years)</option>
+          </select>
+        </div>
         <div class="form-group">
           <label class="label" for="entryRuleType">Date Rule</label>
           <select class="input" id="entryRuleType">
@@ -1474,6 +1481,13 @@
         return dt;
       }
 
+      function computeDogYears(exactCalendarYears) {
+        if (exactCalendarYears <= 0) return 0;
+        if (exactCalendarYears <= 1) return exactCalendarYears * 15;
+        if (exactCalendarYears <= 2) return 15 + (exactCalendarYears - 1) * 9;
+        return 24 + (exactCalendarYears - 2) * 5;
+      }
+
       function computeEntryMetrics(entry, refDate) {
         const today = startOfDay(refDate || new Date());
         const year = today.getFullYear();
@@ -1495,6 +1509,7 @@
         let currentAgeText = "";
         let exactAgeBreakdown = "";
         let totalDaysAlive = null;
+        let dogYearsText = "";
         const birthDate = entry.hasBirthYear && entry.date ? parseIsoDate(entry.date) : null;
 
         if (birthDate) {
@@ -1518,6 +1533,13 @@
 
             currentAgeText = `${yrs}y ${mos}m`;
             exactAgeBreakdown = `${yrs}y • ${mos}m • ${formatDaysLabel(dys)}`;
+
+            if (entry.category === "pet" && entry.petType === "dog") {
+              const exactCalYears = totalDaysAlive / 365.2425;
+              const dogYrs = Math.round(computeDogYears(exactCalYears));
+              dogYearsText = `${dogYrs} dog years`;
+              currentAgeText = `${yrs}y ${mos}m · ${dogYrs} dog yrs`;
+            }
           } else {
             currentAgeText = "Upcoming birth";
           }
@@ -1531,6 +1553,7 @@
           currentAgeText,
           exactAgeBreakdown,
           totalDaysAlive,
+          dogYearsText,
           birthDate
         };
       }
@@ -1545,6 +1568,7 @@
         if (catRaw.includes("pet") || catRaw.includes("dog") || catRaw.includes("cat")) category = "pet";
         else if (catRaw.includes("spec") || catRaw.includes("hol") || catRaw.includes("event")) category = "special";
 
+        const petType = raw.petType || (catRaw.includes("dog") ? "dog" : "other");
         const ruleType = raw.ruleType || (raw.termKey ? "vic_term" : (raw.nth !== undefined ? "nth_weekday" : (raw.offset !== undefined ? "easter_offset" : "fixed")));
         const dateStr = raw.date || raw.dob || raw.birthDate || raw.targetDate || "";
         const parsed = parseIsoDate(dateStr);
@@ -1553,6 +1577,7 @@
           id: String(raw.id || `entry_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`),
           name,
           category,
+          petType: category === "pet" ? petType : "other",
           ruleType,
           termKey: raw.termKey || "",
           date: parsed ? toIsoDate(parsed) : "",
@@ -1825,10 +1850,14 @@
                 : metrics.nextDate.toLocaleDateString("en-AU", { weekday: "long" });
 
             const isPersonOrPet = entry.category === "person" || entry.category === "pet";
+            const dogLineHtml = metrics.dogYearsText
+              ? `<div class="entry-age-total">${escapeHtml(metrics.dogYearsText)}</div>`
+              : "";
             const footerRightHtml =
               isPersonOrPet && metrics.totalDaysAlive !== null
                 ? `<div class="entry-age-right">
                     <div>${escapeHtml(metrics.exactAgeBreakdown)}</div>
+                    ${dogLineHtml}
                     <div class="entry-age-total">${metrics.totalDaysAlive.toLocaleString("en-AU")} days</div>
                   </div>`
                 : "";
@@ -2035,6 +2064,11 @@
         document.getElementById(id).classList.remove("open");
       }
 
+      function updatePetOptionsVisibility() {
+        const cat = document.getElementById("entryCategory").value;
+        document.getElementById("petOptionsGroup").classList.toggle("hidden", cat !== "pet");
+      }
+
       function updateRuleFieldsVisibility() {
         const rule = document.getElementById("entryRuleType").value;
         document.getElementById("ruleFixedFields").classList.toggle("hidden", rule !== "fixed");
@@ -2052,6 +2086,7 @@
           document.getElementById("entryId").value = entry.id;
           document.getElementById("entryName").value = entry.name;
           document.getElementById("entryCategory").value = entry.category;
+          document.getElementById("entryPetType").value = entry.petType || "other";
           document.getElementById("entryRuleType").value = entry.ruleType === "vic_term" ? "fixed" : (entry.ruleType || "fixed");
           const resolvedDate = entry.ruleType === "vic_term"
             ? toIsoDate(resolveOccurrenceForYear(entry, new Date().getFullYear()))
@@ -2068,12 +2103,14 @@
           document.getElementById("entryModalTitle").textContent = "Add Entry";
           document.getElementById("entryId").value = "";
           document.getElementById("entryCategory").value = "person";
+          document.getElementById("entryPetType").value = "other";
           document.getElementById("entryRuleType").value = "fixed";
           document.getElementById("entryDate").value = presetDateIso || toIsoDate(new Date());
           document.getElementById("entryHasBirthYear").checked = !presetDateIso;
           delBtn.classList.add("hidden");
         }
 
+        updatePetOptionsVisibility();
         updateRuleFieldsVisibility();
         openModal("entryModalBackdrop");
       }
@@ -2346,11 +2383,14 @@
         openModal("settingsModalBackdrop");
       });
 
+      document.getElementById("entryCategory").addEventListener("change", updatePetOptionsVisibility);
       document.getElementById("entryRuleType").addEventListener("change", updateRuleFieldsVisibility);
 
       document.getElementById("entryForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const id = document.getElementById("entryId").value;
+        const category = document.getElementById("entryCategory").value;
+        const petType = category === "pet" ? document.getElementById("entryPetType").value : "other";
         const ruleType = document.getElementById("entryRuleType").value;
         const dateVal = document.getElementById("entryDate").value;
         const parsedDate = parseIsoDate(dateVal);
@@ -2358,7 +2398,8 @@
         const payload = {
           id: id || `entry_${Date.now()}`,
           name: document.getElementById("entryName").value.trim(),
-          category: document.getElementById("entryCategory").value,
+          category,
+          petType,
           ruleType,
           date: parsedDate ? toIsoDate(parsedDate) : "",
           month: ruleType === "nth_weekday" ? Number(document.getElementById("entryMonth").value) : parsedDate ? parsedDate.getMonth() + 1 : 1,
