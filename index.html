@@ -520,13 +520,25 @@
 
     .entry-footer {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+      gap: 10px;
       margin-top: 10px;
       padding-top: 8px;
       border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--text-muted);
+    }
+
+    .entry-age-right {
+      text-align: right;
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+
+    .entry-age-total {
+      font-size: 11px;
+      opacity: 0.85;
     }
 
     /* Vertically Scrolling Monthly Calendar */
@@ -1409,19 +1421,31 @@
 
         let turningAge = null;
         let currentAgeText = "";
+        let exactAgeBreakdown = "";
+        let totalDaysAlive = null;
         const birthDate = entry.hasBirthYear && entry.date ? parseIsoDate(entry.date) : null;
 
         if (birthDate) {
           turningAge = nextDate.getFullYear() - birthDate.getFullYear();
-          let yrs = today.getFullYear() - birthDate.getFullYear();
-          let mos = today.getMonth() - birthDate.getMonth();
-          if (today.getDate() < birthDate.getDate()) mos--;
-          if (mos < 0) {
-            yrs--;
-            mos += 12;
-          }
-          if (yrs >= 0) {
+          if (today >= birthDate) {
+            totalDaysAlive = Math.round((today - birthDate) / msPerDay);
+
+            let yrs = today.getFullYear() - birthDate.getFullYear();
+            let mos = today.getMonth() - birthDate.getMonth();
+            let dys = today.getDate() - birthDate.getDate();
+
+            if (dys < 0) {
+              mos--;
+              const daysInPrevMonth = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+              dys += daysInPrevMonth;
+            }
+            if (mos < 0) {
+              yrs--;
+              mos += 12;
+            }
+
             currentAgeText = `${yrs}y ${mos}m`;
+            exactAgeBreakdown = `${yrs}y • ${mos}m • ${formatDaysLabel(dys)}`;
           } else {
             currentAgeText = "Upcoming birth";
           }
@@ -1433,6 +1457,8 @@
           progressPct,
           turningAge,
           currentAgeText,
+          exactAgeBreakdown,
+          totalDaysAlive,
           birthDate
         };
       }
@@ -1710,6 +1736,15 @@
                 ? `Turns ${metrics.turningAge}`
                 : metrics.nextDate.toLocaleDateString("en-AU", { weekday: "long" });
 
+            const isPersonOrPet = entry.category === "person" || entry.category === "pet";
+            const footerRightHtml =
+              isPersonOrPet && metrics.totalDaysAlive !== null
+                ? `<div class="entry-age-right">
+                    <div>${escapeHtml(metrics.exactAgeBreakdown)}</div>
+                    <div class="entry-age-total">${metrics.totalDaysAlive.toLocaleString("en-AU")} days</div>
+                  </div>`
+                : "";
+
             return `
               <div class="entry-card" data-edit-id="${escapeHtml(entry.id)}">
                 <div class="entry-main">
@@ -1725,7 +1760,7 @@
                 </div>
                 <div class="entry-footer">
                   <span>${formatFullDate(metrics.nextDate)}</span>
-                  <span>${metrics.progressPct}%</span>
+                  ${footerRightHtml}
                 </div>
               </div>
             `;
