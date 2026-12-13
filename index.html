@@ -1246,6 +1246,16 @@
           Restore Missing VIC Public Holidays
         </button>
       </div>
+
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;">
+          <input type="checkbox" id="showVicTermsCheck" checked />
+          <span>Show Victorian (VIC) School Terms</span>
+        </label>
+        <button type="button" class="btn-secondary" style="margin-top:8px;width:100%;" id="btnRestoreVicTerms">
+          Restore Missing VIC School Terms
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1270,6 +1280,57 @@
         { id: "vic_boxing", name: "Boxing Day", category: "special", ruleType: "fixed", month: 12, day: 26, observedWeekend: true, notes: "26 Dec (observed Mon/Tue if weekend)" }
       ];
 
+      // Official Victorian Government school term dates (2025–2030)
+      const VIC_SCHOOL_TERM_DATES = {
+        2025: {
+          t1_start: "2025-01-28", t1_end: "2025-04-04",
+          t2_start: "2025-04-22", t2_end: "2025-07-04",
+          t3_start: "2025-07-21", t3_end: "2025-09-19",
+          t4_start: "2025-10-06", t4_end: "2025-12-19"
+        },
+        2026: {
+          t1_start: "2026-01-27", t1_end: "2026-04-02",
+          t2_start: "2026-04-20", t2_end: "2026-06-26",
+          t3_start: "2026-07-13", t3_end: "2026-09-18",
+          t4_start: "2026-10-05", t4_end: "2026-12-18"
+        },
+        2027: {
+          t1_start: "2027-01-27", t1_end: "2027-03-25",
+          t2_start: "2027-04-12", t2_end: "2027-06-25",
+          t3_start: "2027-07-12", t3_end: "2027-09-17",
+          t4_start: "2027-10-04", t4_end: "2027-12-17"
+        },
+        2028: {
+          t1_start: "2028-01-27", t1_end: "2028-03-31",
+          t2_start: "2028-04-18", t2_end: "2028-06-30",
+          t3_start: "2028-07-17", t3_end: "2028-09-22",
+          t4_start: "2028-10-09", t4_end: "2028-12-21"
+        },
+        2029: {
+          t1_start: "2029-01-29", t1_end: "2029-03-29",
+          t2_start: "2029-04-16", t2_end: "2029-06-29",
+          t3_start: "2029-07-16", t3_end: "2029-09-21",
+          t4_start: "2029-10-08", t4_end: "2029-12-21"
+        },
+        2030: {
+          t1_start: "2030-01-29", t1_end: "2030-04-05",
+          t2_start: "2030-04-23", t2_end: "2030-06-28",
+          t3_start: "2030-07-15", t3_end: "2030-09-20",
+          t4_start: "2030-10-07", t4_end: "2030-12-20"
+        }
+      };
+
+      const VIC_SCHOOL_TERMS = [
+        { id: "vic_term_1_start", name: "Term 1 Starts (VIC)", category: "special", ruleType: "vic_term", termKey: "t1_start", notes: "VIC Government Schools · Term 1 begins" },
+        { id: "vic_term_1_end", name: "Term 1 Ends (VIC)", category: "special", ruleType: "vic_term", termKey: "t1_end", notes: "VIC Government Schools · Autumn holidays begin" },
+        { id: "vic_term_2_start", name: "Term 2 Starts (VIC)", category: "special", ruleType: "vic_term", termKey: "t2_start", notes: "VIC Government Schools · Term 2 begins" },
+        { id: "vic_term_2_end", name: "Term 2 Ends (VIC)", category: "special", ruleType: "vic_term", termKey: "t2_end", notes: "VIC Government Schools · Winter holidays begin" },
+        { id: "vic_term_3_start", name: "Term 3 Starts (VIC)", category: "special", ruleType: "vic_term", termKey: "t3_start", notes: "VIC Government Schools · Term 3 begins" },
+        { id: "vic_term_3_end", name: "Term 3 Ends (VIC)", category: "special", ruleType: "vic_term", termKey: "t3_end", notes: "VIC Government Schools · Spring holidays begin" },
+        { id: "vic_term_4_start", name: "Term 4 Starts (VIC)", category: "special", ruleType: "vic_term", termKey: "t4_start", notes: "VIC Government Schools · Term 4 begins" },
+        { id: "vic_term_4_end", name: "Term 4 Ends (VIC)", category: "special", ruleType: "vic_term", termKey: "t4_end", notes: "VIC Government Schools · Summer holidays begin" }
+      ];
+
       const ICON_STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`;
       const ICON_PAW = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path></svg>`;
       const ICON_BELL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>`;
@@ -1283,6 +1344,7 @@
           accent: "#0891b2",
           alertLeadDays: 7,
           showVicHolidays: true,
+          showVicTerms: true,
           dismissedAlerts: {}
         },
         activeTab: "directory",
@@ -1376,6 +1438,16 @@
       }
 
       function resolveOccurrenceForYear(entry, year) {
+        if (entry.ruleType === "vic_term" && entry.termKey) {
+          const yrTable = VIC_SCHOOL_TERM_DATES[year] || VIC_SCHOOL_TERM_DATES[2026];
+          const iso = yrTable && yrTable[entry.termKey];
+          if (iso) {
+            const parsed = parseIsoDate(iso);
+            if (parsed) {
+              return new Date(year, parsed.getMonth(), parsed.getDate());
+            }
+          }
+        }
         if (entry.ruleType === "nth_weekday") {
           return getNthWeekdayOfMonth(year, Number(entry.month), Number(entry.weekday), Number(entry.nth));
         }
@@ -1473,7 +1545,7 @@
         if (catRaw.includes("pet") || catRaw.includes("dog") || catRaw.includes("cat")) category = "pet";
         else if (catRaw.includes("spec") || catRaw.includes("hol") || catRaw.includes("event")) category = "special";
 
-        const ruleType = raw.ruleType || (raw.nth !== undefined ? "nth_weekday" : (raw.offset !== undefined ? "easter_offset" : "fixed"));
+        const ruleType = raw.ruleType || (raw.termKey ? "vic_term" : (raw.nth !== undefined ? "nth_weekday" : (raw.offset !== undefined ? "easter_offset" : "fixed")));
         const dateStr = raw.date || raw.dob || raw.birthDate || raw.targetDate || "";
         const parsed = parseIsoDate(dateStr);
 
@@ -1482,6 +1554,7 @@
           name,
           category,
           ruleType,
+          termKey: raw.termKey || "",
           date: parsed ? toIsoDate(parsed) : "",
           month: raw.month || (parsed ? parsed.getMonth() + 1 : 1),
           day: raw.day || (parsed ? parsed.getDate() : 1),
@@ -1538,12 +1611,22 @@
           }
         }
 
-        const hasAnyHoliday = loaded.some((e) => e.id && e.id.startsWith("vic_"));
+        const hasAnyHoliday = loaded.some((e) => e.id && e.id.startsWith("vic_") && !e.id.startsWith("vic_term_"));
         if (!hasAnyHoliday) {
           const existingNames = new Set(loaded.map((e) => e.name.toLowerCase()));
           VIC_HOLIDAYS.forEach((h) => {
             if (!existingNames.has(h.name.toLowerCase())) {
               loaded.push({ ...h, hasBirthYear: false });
+            }
+          });
+        }
+
+        const hasAnyTerm = loaded.some((e) => e.id && e.id.startsWith("vic_term_"));
+        if (!hasAnyTerm) {
+          const existingNames = new Set(loaded.map((e) => e.name.toLowerCase()));
+          VIC_SCHOOL_TERMS.forEach((t) => {
+            if (!existingNames.has(t.name.toLowerCase())) {
+              loaded.push({ ...t, hasBirthYear: false });
             }
           });
         }
@@ -1588,7 +1671,12 @@
 
       function getVisibleEntries() {
         return state.entries.filter((e) => {
-          if (!state.settings.showVicHolidays && e.id && e.id.startsWith("vic_")) return false;
+          if (e.id && e.id.startsWith("vic_term_")) {
+            return state.settings.showVicTerms !== false;
+          }
+          if (e.id && e.id.startsWith("vic_")) {
+            return state.settings.showVicHolidays !== false;
+          }
           return true;
         });
       }
@@ -1964,9 +2052,11 @@
           document.getElementById("entryId").value = entry.id;
           document.getElementById("entryName").value = entry.name;
           document.getElementById("entryCategory").value = entry.category;
-          document.getElementById("entryRuleType").value = entry.ruleType || "fixed";
-          document.getElementById("entryDate").value =
-            entry.date || `${new Date().getFullYear()}-${String(entry.month || 1).padStart(2, "0")}-${String(entry.day || 1).padStart(2, "0")}`;
+          document.getElementById("entryRuleType").value = entry.ruleType === "vic_term" ? "fixed" : (entry.ruleType || "fixed");
+          const resolvedDate = entry.ruleType === "vic_term"
+            ? toIsoDate(resolveOccurrenceForYear(entry, new Date().getFullYear()))
+            : (entry.date || `${new Date().getFullYear()}-${String(entry.month || 1).padStart(2, "0")}-${String(entry.day || 1).padStart(2, "0")}`);
+          document.getElementById("entryDate").value = resolvedDate;
           document.getElementById("entryHasBirthYear").checked = Boolean(entry.hasBirthYear);
           document.getElementById("entryNth").value = String(entry.nth ?? 1);
           document.getElementById("entryWeekday").value = String(entry.weekday ?? 1);
@@ -2252,6 +2342,7 @@
       document.getElementById("btnOpenSettings").addEventListener("click", () => {
         document.getElementById("alertLeadDaysInput").value = String(state.settings.alertLeadDays ?? 7);
         document.getElementById("showVicHolidaysCheck").checked = state.settings.showVicHolidays !== false;
+        document.getElementById("showVicTermsCheck").checked = state.settings.showVicTerms !== false;
         openModal("settingsModalBackdrop");
       });
 
@@ -2353,6 +2444,29 @@
         saveEntries();
         renderAll();
         showToast(added ? `Restored ${added} VIC holidays` : "All VIC holidays already present");
+      });
+
+      document.getElementById("showVicTermsCheck").addEventListener("change", (e) => {
+        state.settings.showVicTerms = e.target.checked;
+        saveSettings();
+        renderAll();
+        if (state.activeTab === "calendar") renderCalendar();
+      });
+
+      document.getElementById("btnRestoreVicTerms").addEventListener("click", () => {
+        const existingIds = new Set(state.entries.map((x) => x.id));
+        const existingNames = new Set(state.entries.map((x) => x.name.toLowerCase()));
+        let added = 0;
+        VIC_SCHOOL_TERMS.forEach((t) => {
+          if (!existingIds.has(t.id) && !existingNames.has(t.name.toLowerCase())) {
+            state.entries.push({ ...t, hasBirthYear: false });
+            added++;
+          }
+        });
+        saveEntries();
+        renderAll();
+        if (state.activeTab === "calendar") renderCalendar();
+        showToast(added ? `Restored ${added} VIC school terms` : "All VIC school terms already present");
       });
 
       document.getElementById("btnExportJson").addEventListener("click", () => {
