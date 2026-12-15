@@ -816,6 +816,33 @@
       margin: 0;
     }
 
+    .calc-mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface-pill);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .calc-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .calc-mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
     .calc-ac-btn {
       padding: 6px 12px;
       border-radius: 10px;
@@ -893,6 +920,45 @@
       color: var(--text-muted);
       font-weight: 600;
       margin-top: 1px;
+    }
+
+    .calc-vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .calc-vs-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      min-width: 0;
+    }
+
+    .calc-vs-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .calc-vs-dob {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .calc-vs-age {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
     }
 
     .calc-field-row {
@@ -1282,53 +1348,97 @@
           <button type="button" class="calc-ac-btn" id="btnCalcClearAll" title="Clear All Fields">AC · Clear</button>
         </div>
 
+        <div class="calc-mode-bar" id="calcModeTabs">
+          <button type="button" class="calc-mode-btn active" data-calc-mode="date">Date & Age Check</button>
+          <button type="button" class="calc-mode-btn" data-calc-mode="compare">Compare Two People</button>
+        </div>
+
         <div id="checkDisplayScreen" class="calc-display"></div>
 
-        <div class="form-group">
-          <label class="label" for="checkPersonSelect">1. Person / Pet / Event (Optional)</label>
-          <div class="calc-field-row">
-            <select class="input" id="checkPersonSelect">
-              <option value="">— None (Compare Any Two Dates) —</option>
-            </select>
-            <button type="button" class="calc-clear-field" id="btnClearPerson" title="Clear Person">Clear</button>
+        <!-- MODE 1: DATE & AGE CHECK -->
+        <div id="calcSingleModeFields">
+          <div class="form-group">
+            <label class="label" for="checkPersonSelect">1. Person / Pet / Event (Optional)</label>
+            <div class="calc-field-row">
+              <select class="input" id="checkPersonSelect">
+                <option value="">— None (Compare Any Two Dates) —</option>
+              </select>
+              <button type="button" class="calc-clear-field" id="btnClearPerson" title="Clear Person">Clear</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="label" for="checkSearchInput">Or Filter / Search Name</label>
+            <div class="calc-field-row">
+              <input type="text" class="input" id="checkSearchInput" placeholder="Type name to filter..." />
+              <button type="button" class="calc-clear-field" id="btnClearSearch" title="Clear Search">Clear</button>
+            </div>
+          </div>
+
+          <div class="form-group" id="checkFromDateGroup">
+            <label class="label" for="checkFromDateInput">2. Start / Birth Date</label>
+            <div class="calc-field-row">
+              <input type="date" class="input" id="checkFromDateInput" />
+              <button type="button" class="calc-clear-field" id="btnClearFromDate" title="Clear Start Date">Clear</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="label" for="checkDateInput">3. Target Date (Past or Future)</label>
+            <div class="calc-field-row">
+              <input type="date" class="input" id="checkDateInput" />
+              <button type="button" class="calc-clear-field" id="btnClearTargetDate" title="Clear Target Date">Clear</button>
+            </div>
+          </div>
+
+          <div class="calc-keypad">
+            <button type="button" class="calc-key" data-calc-step="-365">-1 Yr</button>
+            <button type="button" class="calc-key" data-calc-step="-30">-30d</button>
+            <button type="button" class="calc-key" data-calc-step="-7">-7d</button>
+            <button type="button" class="calc-key" data-calc-step="-1">-1d</button>
+            <button type="button" class="calc-key" data-calc-step="1">+1d</button>
+            <button type="button" class="calc-key" data-calc-step="7">+7d</button>
+            <button type="button" class="calc-key" data-calc-step="30">+30d</button>
+            <button type="button" class="calc-key" data-calc-step="365">+1 Yr</button>
+            <button type="button" class="calc-key accent" id="btnCalcToday" style="grid-column: span 2;">Today</button>
+            <button type="button" class="calc-key danger" id="btnCalcKeypadClear" style="grid-column: span 2;">Clear All (AC)</button>
           </div>
         </div>
 
-        <div class="form-group">
-          <label class="label" for="checkSearchInput">Or Filter / Search Name</label>
-          <div class="calc-field-row">
-            <input type="text" class="input" id="checkSearchInput" placeholder="Type name to filter..." />
-            <button type="button" class="calc-clear-field" id="btnClearSearch" title="Clear Search">Clear</button>
+        <!-- MODE 2: COMPARE TWO PEOPLE -->
+        <div id="calcCompareModeFields" class="hidden">
+          <div class="form-group">
+            <label class="label" for="checkComparePersonA">1. First Person / Pet</label>
+            <div class="calc-field-row">
+              <select class="input" id="checkComparePersonA">
+                <option value="">— Select First Person or Pet —</option>
+              </select>
+              <button type="button" class="calc-clear-field" id="btnClearCompareA" title="Clear First Person">Clear</button>
+            </div>
           </div>
-        </div>
 
-        <div class="form-group" id="checkFromDateGroup">
-          <label class="label" for="checkFromDateInput">2. Start / Birth Date</label>
-          <div class="calc-field-row">
-            <input type="date" class="input" id="checkFromDateInput" />
-            <button type="button" class="calc-clear-field" id="btnClearFromDate" title="Clear Start Date">Clear</button>
+          <div class="form-group">
+            <label class="label" for="checkComparePersonB">2. Second Person / Pet</label>
+            <div class="calc-field-row">
+              <select class="input" id="checkComparePersonB">
+                <option value="">— Select Second Person or Pet —</option>
+              </select>
+              <button type="button" class="calc-clear-field" id="btnClearCompareB" title="Clear Second Person">Clear</button>
+            </div>
           </div>
-        </div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <label class="label" for="checkDateInput">3. Target Date (Past or Future)</label>
-          <div class="calc-field-row">
-            <input type="date" class="input" id="checkDateInput" />
-            <button type="button" class="calc-clear-field" id="btnClearTargetDate" title="Clear Target Date">Clear</button>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="label" for="checkCompareRefDate">3. Reference Date (Optional — Defaults to Today)</label>
+            <div class="calc-field-row">
+              <input type="date" class="input" id="checkCompareRefDate" />
+              <button type="button" class="calc-clear-field" id="btnClearCompareRefDate" title="Clear Reference Date">Clear</button>
+            </div>
           </div>
-        </div>
 
-        <div class="calc-keypad">
-          <button type="button" class="calc-key" data-calc-step="-365">-1 Yr</button>
-          <button type="button" class="calc-key" data-calc-step="-30">-30d</button>
-          <button type="button" class="calc-key" data-calc-step="-7">-7d</button>
-          <button type="button" class="calc-key" data-calc-step="-1">-1d</button>
-          <button type="button" class="calc-key" data-calc-step="1">+1d</button>
-          <button type="button" class="calc-key" data-calc-step="7">+7d</button>
-          <button type="button" class="calc-key" data-calc-step="30">+30d</button>
-          <button type="button" class="calc-key" data-calc-step="365">+1 Yr</button>
-          <button type="button" class="calc-key accent" id="btnCalcToday" style="grid-column: span 2;">Today</button>
-          <button type="button" class="calc-key danger" id="btnCalcKeypadClear" style="grid-column: span 2;">Clear All (AC)</button>
+          <div class="calc-keypad">
+            <button type="button" class="calc-key accent" id="btnSwapComparePeople" style="grid-column: span 2;">⇅ Swap People</button>
+            <button type="button" class="calc-key danger" id="btnClearCompareAll" style="grid-column: span 2;">Clear All (AC)</button>
+          </div>
         </div>
       </div>
 
@@ -1766,8 +1876,11 @@
         sortBy: "soonest",
         alertBannerHidden: false,
         selectedDayIso: null,
+        checkMode: "date",
         checkSelectedId: "",
-        checkSearchQuery: ""
+        checkSearchQuery: "",
+        checkCompareIdA: "",
+        checkCompareIdB: ""
       };
 
       function showToast(msg) {
@@ -2447,35 +2560,180 @@
       }
 
       function populateCheckDropdown() {
-        const sel = document.getElementById("checkPersonSelect");
-        if (!sel) return;
         const visible = [...getVisibleEntries()].sort((a, b) => a.name.localeCompare(b.name));
         const people = visible.filter((e) => e.category === "person");
         const pets = visible.filter((e) => e.category === "pet");
         const specials = visible.filter((e) => e.category === "special");
 
-        let opts = `<option value="">— None (Compare Any Two Dates) —</option>`;
-        if (people.length) {
-          opts += `<optgroup label="People">` + people.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
-        }
-        if (pets.length) {
-          opts += `<optgroup label="Pets">` + pets.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
-        }
-        if (specials.length) {
-          opts += `<optgroup label="Special & Holidays">` + specials.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("") + `</optgroup>`;
+        const sel = document.getElementById("checkPersonSelect");
+        if (sel) {
+          let opts = `<option value="">— None (Compare Any Two Dates) —</option>`;
+          if (people.length) {
+            opts += `<optgroup label="People">` + people.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
+          }
+          if (pets.length) {
+            opts += `<optgroup label="Pets">` + pets.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
+          }
+          if (specials.length) {
+            opts += `<optgroup label="Special & Holidays">` + specials.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("") + `</optgroup>`;
+          }
+          sel.innerHTML = opts;
+          if (state.checkSelectedId && visible.some((e) => e.id === state.checkSelectedId)) {
+            sel.value = state.checkSelectedId;
+          } else {
+            state.checkSelectedId = "";
+            sel.value = "";
+          }
         }
 
-        sel.innerHTML = opts;
-        if (state.checkSelectedId && visible.some((e) => e.id === state.checkSelectedId)) {
-          sel.value = state.checkSelectedId;
-        } else {
-          state.checkSelectedId = "";
-          sel.value = "";
+        const peopleAndPets = [...people, ...pets].sort((a, b) => a.name.localeCompare(b.name));
+        const buildPeopleOptions = (placeholder) => {
+          let html = `<option value="">${placeholder}</option>`;
+          const pList = peopleAndPets.filter((e) => e.category === "person");
+          const petList = peopleAndPets.filter((e) => e.category === "pet");
+          if (pList.length) {
+            html += `<optgroup label="People">` + pList.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
+          }
+          if (petList.length) {
+            html += `<optgroup label="Pets">` + petList.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
+          }
+          return html;
+        };
+
+        const selA = document.getElementById("checkComparePersonA");
+        const selB = document.getElementById("checkComparePersonB");
+        if (selA) {
+          selA.innerHTML = buildPeopleOptions("— Select First Person or Pet —");
+          if (state.checkCompareIdA && peopleAndPets.some((e) => e.id === state.checkCompareIdA)) {
+            selA.value = state.checkCompareIdA;
+          } else {
+            state.checkCompareIdA = "";
+            selA.value = "";
+          }
         }
+        if (selB) {
+          selB.innerHTML = buildPeopleOptions("— Select Second Person or Pet —");
+          if (state.checkCompareIdB && peopleAndPets.some((e) => e.id === state.checkCompareIdB)) {
+            selB.value = state.checkCompareIdB;
+          } else {
+            state.checkCompareIdB = "";
+            selB.value = "";
+          }
+        }
+      }
+
+      function renderComparePeopleDisplay() {
+        const displayEl = document.getElementById("checkDisplayScreen");
+        const dirCard = document.getElementById("checkDirectoryCard");
+        dirCard.classList.add("hidden");
+
+        const visible = getVisibleEntries();
+        const personA = state.checkCompareIdA ? visible.find((e) => e.id === state.checkCompareIdA) : null;
+        const personB = state.checkCompareIdB ? visible.find((e) => e.id === state.checkCompareIdB) : null;
+        const refInput = document.getElementById("checkCompareRefDate");
+        const refDate = parseIsoDate(refInput.value) || startOfDay(new Date());
+
+        if (!personA && !personB) {
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">COMPARE TWO PEOPLE · READY</div>
+            <div class="calc-display-main">0y • 0m • 0 days</div>
+            <div class="calc-display-sub">Select two people or pets below to see their exact age gap</div>
+          `;
+          return;
+        }
+
+        if (!personA || !personB) {
+          const chosen = personA || personB;
+          const m = computeEntryMetrics(chosen, refDate);
+          const dobStr = m.birthDate ? `${formatShortDate(m.birthDate)} ${m.birthDate.getFullYear()}` : "No birth year";
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">1 OF 2 SELECTED · ${escapeHtml(chosen.name)}</div>
+            <div class="calc-display-main">${m.birthDate ? escapeHtml(m.exactAgeBreakdown || m.currentAgeText) : dobStr}</div>
+            <div class="calc-display-sub">Born ${dobStr} · Select a second person or pet to compare</div>
+          `;
+          return;
+        }
+
+        const dobA = personA.hasBirthYear && personA.date ? parseIsoDate(personA.date) : null;
+        const dobB = personB.hasBirthYear && personB.date ? parseIsoDate(personB.date) : null;
+
+        if (!dobA || !dobB) {
+          const missingName = !dobA ? personA.name : personB.name;
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">${escapeHtml(personA.name)} vs ${escapeHtml(personB.name)}</div>
+            <div class="calc-display-main">Birth year needed</div>
+            <div class="calc-display-sub">${escapeHtml(missingName)} does not have a birth year recorded</div>
+          `;
+          return;
+        }
+
+        const span = calculateDateSpan(dobA, dobB);
+        const mA = computeEntryMetrics(personA, refDate);
+        const mB = computeEntryMetrics(personB, refDate);
+
+        let gapSummary = "";
+        if (span.totalDays === 0) {
+          gapSummary = `${personA.name} and ${personB.name} were born on the exact same day`;
+        } else if (span.totalDays > 0) {
+          gapSummary = `${personA.name} is older than ${personB.name}`;
+        } else {
+          gapSummary = `${personB.name} is older than ${personA.name}`;
+        }
+
+        const ageTextA = mA.isBeforeBirth
+          ? "Not yet born"
+          : `${Math.max(0, (mA.turningAge || 1) - 1)}y (${mA.exactAgeBreakdown})`;
+        const ageTextB = mB.isBeforeBirth
+          ? "Not yet born"
+          : `${Math.max(0, (mB.turningAge || 1) - 1)}y (${mB.exactAgeBreakdown})`;
+
+        displayEl.innerHTML = `
+          <div class="calc-display-kicker">${escapeHtml(personA.name)} VS ${escapeHtml(personB.name)}</div>
+          <div class="calc-display-main">${escapeHtml(span.breakdown)}</div>
+          <div class="calc-display-sub">${escapeHtml(gapSummary)}</div>
+          <div class="calc-display-metrics">
+            <div class="calc-metric-item">
+              <div class="calc-metric-val">${span.absDays.toLocaleString("en-AU")}</div>
+              <div class="calc-metric-lbl">Days Apart</div>
+            </div>
+            <div class="calc-metric-item">
+              <div class="calc-metric-val">${span.weeks.toLocaleString("en-AU")}w ${span.remDays}d</div>
+              <div class="calc-metric-lbl">Weeks Apart</div>
+            </div>
+            <div class="calc-metric-item">
+              <div class="calc-metric-val">${(span.yrs * 12 + span.mos).toLocaleString("en-AU")}m ${span.dys}d</div>
+              <div class="calc-metric-lbl">Months Apart</div>
+            </div>
+          </div>
+          <div class="calc-vs-grid">
+            <div class="calc-vs-card">
+              <div class="calc-vs-name">${escapeHtml(personA.name)}</div>
+              <div class="calc-vs-dob">Born ${formatShortDate(dobA)} ${dobA.getFullYear()}</div>
+              <div class="calc-vs-age">${escapeHtml(ageTextA)}</div>
+            </div>
+            <div class="calc-vs-card">
+              <div class="calc-vs-name">${escapeHtml(personB.name)}</div>
+              <div class="calc-vs-dob">Born ${formatShortDate(dobB)} ${dobB.getFullYear()}</div>
+              <div class="calc-vs-age">${escapeHtml(ageTextB)}</div>
+            </div>
+          </div>
+        `;
       }
 
       function renderCheckView() {
         populateCheckDropdown();
+
+        const isCompareMode = state.checkMode === "compare";
+        document.querySelectorAll("#calcModeTabs .calc-mode-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.calcMode === state.checkMode);
+        });
+        document.getElementById("calcSingleModeFields").classList.toggle("hidden", isCompareMode);
+        document.getElementById("calcCompareModeFields").classList.toggle("hidden", !isCompareMode);
+
+        if (isCompareMode) {
+          renderComparePeopleDisplay();
+          return;
+        }
 
         const fromInput = document.getElementById("checkFromDateInput");
         const targetInput = document.getElementById("checkDateInput");
@@ -2668,10 +2926,15 @@
       function clearAllCheckFields() {
         state.checkSelectedId = "";
         state.checkSearchQuery = "";
+        state.checkCompareIdA = "";
+        state.checkCompareIdB = "";
         document.getElementById("checkPersonSelect").value = "";
         document.getElementById("checkSearchInput").value = "";
         document.getElementById("checkFromDateInput").value = "";
         document.getElementById("checkDateInput").value = "";
+        document.getElementById("checkComparePersonA").value = "";
+        document.getElementById("checkComparePersonB").value = "";
+        document.getElementById("checkCompareRefDate").value = "";
         renderCheckView();
       }
 
@@ -2940,6 +3203,13 @@
           return;
         }
 
+        const calcModeBtn = e.target.closest("#calcModeTabs .calc-mode-btn");
+        if (calcModeBtn) {
+          state.checkMode = calcModeBtn.dataset.calcMode;
+          renderCheckView();
+          return;
+        }
+
         const entryCard = e.target.closest("[data-edit-id]");
         if (entryCard) {
           const found = state.entries.find((x) => x.id === entryCard.dataset.editId);
@@ -3197,6 +3467,49 @@
           document.getElementById("checkPersonSelect").value = "";
         }
         renderCheckView();
+      });
+
+      // Compare Two People Listeners
+      document.getElementById("checkComparePersonA").addEventListener("change", (e) => {
+        state.checkCompareIdA = e.target.value;
+        renderCheckView();
+      });
+
+      document.getElementById("checkComparePersonB").addEventListener("change", (e) => {
+        state.checkCompareIdB = e.target.value;
+        renderCheckView();
+      });
+
+      document.getElementById("checkCompareRefDate").addEventListener("change", renderCheckView);
+      document.getElementById("checkCompareRefDate").addEventListener("input", renderCheckView);
+
+      document.getElementById("btnClearCompareA").addEventListener("click", () => {
+        state.checkCompareIdA = "";
+        document.getElementById("checkComparePersonA").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearCompareB").addEventListener("click", () => {
+        state.checkCompareIdB = "";
+        document.getElementById("checkComparePersonB").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearCompareRefDate").addEventListener("click", () => {
+        document.getElementById("checkCompareRefDate").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnSwapComparePeople").addEventListener("click", () => {
+        const tmp = state.checkCompareIdA;
+        state.checkCompareIdA = state.checkCompareIdB;
+        state.checkCompareIdB = tmp;
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearCompareAll").addEventListener("click", () => {
+        clearAllCheckFields();
+        showToast("Calculator cleared");
       });
 
       document.getElementById("alertLeadDaysInput").addEventListener("change", (e) => {
