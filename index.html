@@ -659,6 +659,39 @@
       height: 6px;
     }
 
+    /* Check Tab Styles */
+    .check-summary-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .check-summary-date {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .check-summary-rel {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .check-quick-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
@@ -984,12 +1017,34 @@
       <div class="card">
         <h2 style="margin:0 0 6px;font-size:17px;font-weight:800;">Date & Age Checker</h2>
         <p style="margin:0 0 14px;font-size:13px;color:var(--text-muted);">
-          Pick any target date to see exact ages and countdowns across your directory.
+          Pick any date in the past or future, and optionally filter or pick a person, pet, or event to check exact ages and countdowns.
         </p>
+
         <div class="form-group">
-          <label class="label" for="checkDateInput">Target Date</label>
+          <label class="label" for="checkDateInput">Target Date (Past or Future)</label>
           <input type="date" class="input" id="checkDateInput" />
         </div>
+
+        <div class="check-quick-row">
+          <button type="button" class="btn-xs" id="btnCheckToday">Today</button>
+          <button type="button" class="btn-xs" data-check-offset="-365">-1 Year</button>
+          <button type="button" class="btn-xs" data-check-offset="365">+1 Year</button>
+          <button type="button" class="btn-xs" data-check-offset="1826">+5 Years</button>
+        </div>
+
+        <div class="form-group">
+          <label class="label" for="checkPersonSelect">Choose Person / Pet / Event (Optional)</label>
+          <select class="input" id="checkPersonSelect">
+            <option value="">All People, Pets & Events</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="label" for="checkSearchInput">Or Search by Name</label>
+          <input type="search" class="input" id="checkSearchInput" placeholder="Search person, pet, or event..." />
+        </div>
+
+        <div id="checkSummaryBox"></div>
         <div id="checkResultsList"></div>
       </div>
     </section>
@@ -1419,7 +1474,9 @@
         searchQuery: "",
         sortBy: "soonest",
         alertBannerHidden: false,
-        selectedDayIso: null
+        selectedDayIso: null,
+        checkSelectedId: "",
+        checkSearchQuery: ""
       };
 
       function showToast(msg) {
@@ -1570,6 +1627,7 @@
         let exactAgeBreakdown = "";
         let totalDaysAlive = null;
         let dogYearsText = "";
+        let isBeforeBirth = false;
         const birthDate = entry.hasBirthYear && entry.date ? parseIsoDate(entry.date) : null;
 
         if (birthDate) {
@@ -1601,7 +1659,9 @@
               currentAgeText = `${yrs}y ${mos}m · ${dogYrs} dog yrs`;
             }
           } else {
-            currentAgeText = "Upcoming birth";
+            isBeforeBirth = true;
+            const daysBeforeBirth = Math.round((birthDate - today) / msPerDay);
+            currentAgeText = `Not yet born (${formatDaysLabel(daysBeforeBirth)} before birth)`;
           }
         }
 
@@ -1614,7 +1674,8 @@
           exactAgeBreakdown,
           totalDaysAlive,
           dogYearsText,
-          birthDate
+          birthDate,
+          isBeforeBirth
         };
       }
 
@@ -2037,13 +2098,72 @@
           .join("");
       }
 
+      function populateCheckDropdown() {
+        const sel = document.getElementById("checkPersonSelect");
+        if (!sel) return;
+        const visible = [...getVisibleEntries()].sort((a, b) => a.name.localeCompare(b.name));
+        const people = visible.filter((e) => e.category === "person");
+        const pets = visible.filter((e) => e.category === "pet");
+        const specials = visible.filter((e) => e.category === "special");
+
+        let opts = `<option value="">All People, Pets & Events</option>`;
+        if (people.length) {
+          opts += `<optgroup label="People">` + people.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
+        }
+        if (pets.length) {
+          opts += `<optgroup label="Pets">` + pets.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
+        }
+        if (specials.length) {
+          opts += `<optgroup label="Special & Holidays">` + specials.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("") + `</optgroup>`;
+        }
+
+        sel.innerHTML = opts;
+        if (state.checkSelectedId && visible.some((e) => e.id === state.checkSelectedId)) {
+          sel.value = state.checkSelectedId;
+        } else {
+          state.checkSelectedId = "";
+          sel.value = "";
+        }
+      }
+
       function renderCheckView() {
         const input = document.getElementById("checkDateInput");
         if (!input.value) {
           input.value = toIsoDate(new Date());
         }
-        const target = parseIsoDate(input.value) || new Date();
-        const enriched = getVisibleEntries()
+        const target = parseIsoDate(input.value) || startOfDay(new Date());
+        const today = startOfDay(new Date());
+        const diffFromToday = Math.round((target - today) / 86400000);
+
+        let relLabel = "Today";
+        if (diffFromToday === 1) relLabel = "Tomorrow (1 day from today)";
+        else if (diffFromToday === -1) relLabel = "Yesterday (1 day ago)";
+        else if (diffFromToday > 1) relLabel = `${diffFromToday.toLocaleString("en-AU")} days in the future`;
+        else if (diffFromToday < -1) relLabel = `${Math.abs(diffFromToday).toLocaleString("en-AU")} days in the past`;
+
+        const summaryBox = document.getElementById("checkSummaryBox");
+        summaryBox.innerHTML = `
+          <div class="check-summary-banner">
+            <div>
+              <div class="check-summary-date">${formatFullDate(target)}</div>
+              <div class="check-summary-rel">${relLabel}</div>
+            </div>
+          </div>
+        `;
+
+        populateCheckDropdown();
+
+        const q = (state.checkSearchQuery || "").trim().toLowerCase();
+        const selectedId = state.checkSelectedId;
+
+        let entriesToShow = getVisibleEntries();
+        if (selectedId) {
+          entriesToShow = entriesToShow.filter((e) => e.id === selectedId);
+        } else if (q) {
+          entriesToShow = entriesToShow.filter((e) => e.name.toLowerCase().includes(q) || (e.notes || "").toLowerCase().includes(q));
+        }
+
+        const enriched = entriesToShow
           .map((entry) => ({
             entry,
             metrics: computeEntryMetrics(entry, target)
@@ -2051,17 +2171,46 @@
           .sort((a, b) => a.metrics.daysUntil - b.metrics.daysUntil);
 
         const list = document.getElementById("checkResultsList");
+        if (enriched.length === 0) {
+          list.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:12px 0;text-align:center;">No matching person, pet, or event found.</div>`;
+          return;
+        }
+
         list.innerHTML = enriched
           .map(({ entry, metrics }) => {
-            const ageNote = metrics.turningAge !== null ? `Turns ${metrics.turningAge} (${metrics.currentAgeText})` : entry.category;
+            const isPersonOrPet = entry.category === "person" || entry.category === "pet";
+            let detailLine = "";
+            let rightTop = formatDaysLabel(metrics.daysUntil);
+            let rightBottom = `Next: ${formatShortDate(metrics.nextDate)} ${metrics.nextDate.getFullYear()}`;
+
+            if (isPersonOrPet && metrics.birthDate) {
+              if (metrics.isBeforeBirth) {
+                detailLine = `Born ${formatShortDate(metrics.birthDate)} ${metrics.birthDate.getFullYear()} · ${metrics.currentAgeText}`;
+                rightTop = `Born in ${formatDaysLabel(Math.round((metrics.birthDate - target) / 86400000))}`;
+                rightBottom = "";
+              } else {
+                const ageOnDate = Math.max(0, (metrics.turningAge || 1) - 1);
+                const exactStr = metrics.exactAgeBreakdown ? ` (${metrics.exactAgeBreakdown})` : "";
+                const dogStr = metrics.dogYearsText ? ` · ${metrics.dogYearsText}` : "";
+                detailLine = `Age on date: ${ageOnDate}y${exactStr}${dogStr}`;
+                rightTop = metrics.daysUntil === 0 ? `Turns ${metrics.turningAge} today!` : `${formatDaysLabel(metrics.daysUntil)} to ${metrics.turningAge}`;
+                rightBottom = `${metrics.totalDaysAlive.toLocaleString("en-AU")} days old`;
+              }
+            } else {
+              detailLine = `${formatFullDate(metrics.nextDate)}`;
+              rightTop = metrics.daysUntil === 0 ? "On this date!" : formatDaysLabel(metrics.daysUntil);
+              rightBottom = entry.notes || "";
+            }
+
             return `
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);gap:10px;">
                 <div style="min-width:0;">
-                  <div style="font-weight:700;font-size:14px;">${escapeHtml(entry.name)}</div>
-                  <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(ageNote)}</div>
+                  <div style="font-weight:700;font-size:14.5px;">${escapeHtml(entry.name)}</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(detailLine)}</div>
                 </div>
-                <div style="font-weight:800;font-size:13px;color:var(--accent);white-space:nowrap;">
-                  ${formatDaysLabel(metrics.daysUntil)}
+                <div style="text-align:right;flex-shrink:0;">
+                  <div style="font-weight:800;font-size:13px;color:var(--accent);white-space:nowrap;">${escapeHtml(rightTop)}</div>
+                  ${rightBottom ? `<div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${escapeHtml(rightBottom)}</div>` : ""}
                 </div>
               </div>
             `;
@@ -2092,6 +2241,8 @@
             const cur = document.getElementById("calCurrentMonth");
             if (cur) cur.scrollIntoView({ block: "start" });
           });
+        } else if (tab === "check") {
+          renderCheckView();
         }
       }
 
@@ -2376,6 +2527,17 @@
           return;
         }
 
+        const checkOffsetBtn = e.target.closest("[data-check-offset]");
+        if (checkOffsetBtn) {
+          const input = document.getElementById("checkDateInput");
+          const base = parseIsoDate(input.value) || startOfDay(new Date());
+          const offsetDays = Number(checkOffsetBtn.dataset.checkOffset || 0);
+          const next = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offsetDays);
+          input.value = toIsoDate(next);
+          renderCheckView();
+          return;
+        }
+
         const recoverBtn = e.target.closest("[data-recover-key]");
         if (recoverBtn) {
           try {
@@ -2497,6 +2659,30 @@
       });
 
       document.getElementById("checkDateInput").addEventListener("change", renderCheckView);
+      document.getElementById("checkDateInput").addEventListener("input", renderCheckView);
+
+      document.getElementById("btnCheckToday").addEventListener("click", () => {
+        document.getElementById("checkDateInput").value = toIsoDate(new Date());
+        renderCheckView();
+      });
+
+      document.getElementById("checkPersonSelect").addEventListener("change", (e) => {
+        state.checkSelectedId = e.target.value;
+        if (state.checkSelectedId) {
+          state.checkSearchQuery = "";
+          document.getElementById("checkSearchInput").value = "";
+        }
+        renderCheckView();
+      });
+
+      document.getElementById("checkSearchInput").addEventListener("input", (e) => {
+        state.checkSearchQuery = e.target.value;
+        if (state.checkSearchQuery) {
+          state.checkSelectedId = "";
+          document.getElementById("checkPersonSelect").value = "";
+        }
+        renderCheckView();
+      });
 
       document.getElementById("alertLeadDaysInput").addEventListener("change", (e) => {
         state.settings.alertLeadDays = Math.max(0, Number(e.target.value || 7));
