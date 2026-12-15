@@ -253,48 +253,181 @@
       min-width: 0;
     }
 
-    /* Hero Card */
+    /* Hero Card — Distinct Spotlight Design */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 72%, #090d16) 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 22px;
+      padding: 20px 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px -8px color-mix(in srgb, var(--accent) 55%, transparent),
+                  0 4px 10px -2px rgba(15, 23, 42, 0.12);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .hero-card:active {
+      transform: scale(0.99);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -48px;
+      right: -36px;
+      width: 170px;
+      height: 170px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      bottom: -60px;
+      left: -30px;
+      width: 150px;
+      height: 150px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
     .hero-top {
+      position: relative;
+      z-index: 1;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
+    }
+
+    .hero-left {
+      min-width: 0;
+      flex: 1;
     }
 
     .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-weight: 800;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 4px;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px 9px;
+      border-radius: 9999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-kicker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 6px #ffffff;
     }
 
     .hero-name {
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: #ffffff;
       margin: 0;
       word-break: break-word;
     }
 
-    .hero-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 3px;
+    .hero-date-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 6px;
     }
 
-    .hero-badge {
-      padding: 6px 12px;
-      border-radius: 9999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      white-space: nowrap;
+    .hero-date-row svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
       flex-shrink: 0;
+      opacity: 0.9;
+    }
+
+    .hero-milestone-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero-countdown-box {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 82px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .hero-countdown-num {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .hero-countdown-num.is-today {
+      font-size: 18px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .hero-countdown-unit {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 4px;
+    }
+
+    .hero-empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+      text-align: center;
+      color: var(--text-muted);
     }
 
     /* Alert Banner */
@@ -1092,7 +1225,7 @@
   <main class="container">
     <!-- DIRECTORY VIEW -->
     <section id="viewDirectory">
-      <div class="card" id="heroCard"></div>
+      <div id="heroCard"></div>
       <div id="alertBannerContainer"></div>
 
       <div class="seg-bar" id="categoryTabs">
@@ -2039,20 +2172,39 @@
         const nextUp = sortedSoonest[0];
 
         if (nextUp) {
-          const badgeText = nextUp.metrics.daysUntil === 0 ? "TODAY" : `IN ${formatDaysLabel(nextUp.metrics.daysUntil).toUpperCase()}`;
-          const turnStr = nextUp.metrics.turningAge !== null ? ` · Turns ${nextUp.metrics.turningAge}` : "";
+          const isToday = nextUp.metrics.daysUntil === 0;
+          const countNum = isToday ? "Today" : String(nextUp.metrics.daysUntil);
+          const countUnit = isToday ? "Happening" : (nextUp.metrics.daysUntil === 1 ? "Day Left" : "Days Left");
+          const turnBadge = nextUp.metrics.turningAge !== null
+            ? `<span class="hero-milestone-pill">Turns ${nextUp.metrics.turningAge}</span>`
+            : "";
+
           heroEl.innerHTML = `
-            <div class="hero-top">
-              <div style="min-width:0;">
-                <div class="hero-kicker">NEXT UP</div>
-                <h2 class="hero-name">${escapeHtml(nextUp.entry.name)}</h2>
-                <div class="hero-sub">${formatFullDate(nextUp.metrics.nextDate)}${turnStr}</div>
+            <div class="hero-card" data-edit-id="${escapeHtml(nextUp.entry.id)}">
+              <div class="hero-top">
+                <div class="hero-left">
+                  <div class="hero-kicker"><span class="hero-kicker-dot"></span><span>Next Up</span></div>
+                  <h2 class="hero-name">${escapeHtml(nextUp.entry.name)}</h2>
+                  <div class="hero-date-row">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>${formatFullDate(nextUp.metrics.nextDate)}</span>
+                    ${turnBadge}
+                  </div>
+                </div>
+                <div class="hero-countdown-box">
+                  <div class="hero-countdown-num ${isToday ? "is-today" : ""}">${countNum}</div>
+                  <div class="hero-countdown-unit">${countUnit}</div>
+                </div>
               </div>
-              <div class="hero-badge">${badgeText}</div>
             </div>
           `;
         } else {
-          heroEl.innerHTML = `<div style="text-align:center;padding:12px;color:var(--text-muted);">No entries yet. Tap <strong>+</strong> to add your first date.</div>`;
+          heroEl.innerHTML = `<div class="hero-empty">No entries yet. Tap <strong>+</strong> to add your first date.</div>`;
         }
 
         const leadDays = Number(state.settings.alertLeadDays ?? 7);
@@ -2336,7 +2488,6 @@
           ? getVisibleEntries().find((e) => e.id === state.checkSelectedId)
           : null;
 
-        // If a person/pet/event is chosen, lock Start Date to their birth/event date automatically
         if (selectedEntry) {
           if (selectedEntry.date) {
             fromInput.value = selectedEntry.date;
@@ -2349,7 +2500,6 @@
         const fromDate = parseIsoDate(fromInput.value);
         const targetDate = parseIsoDate(targetInput.value);
 
-        // Calculator LCD Display Output
         if (selectedEntry && targetDate) {
           const m = computeEntryMetrics(selectedEntry, targetDate);
           const isPersonOrPet = selectedEntry.category === "person" || selectedEntry.category === "pet";
@@ -2442,7 +2592,6 @@
           `;
         }
 
-        // Directory list below calculator (only shown when a target date or search query is entered)
         const q = (state.checkSearchQuery || "").trim().toLowerCase();
         if (!targetDate && !q && !selectedEntry) {
           dirCard.classList.add("hidden");
