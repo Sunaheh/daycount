@@ -659,37 +659,166 @@
       height: 6px;
     }
 
-    /* Check Tab Styles */
-    .check-summary-banner {
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-radius: 14px;
-      padding: 12px 14px;
+    /* Calculator Check Tab */
+    .calc-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 14px;
       margin-bottom: 14px;
+    }
+
+    .calc-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .check-summary-date {
+    .calc-title {
       font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .calc-ac-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .calc-ac-btn:active {
+      transform: scale(0.97);
+    }
+
+    .calc-display {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .calc-display-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .calc-display-main {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .calc-display-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .calc-display-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .calc-metric-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+
+    .calc-metric-val {
+      font-size: 14px;
       font-weight: 800;
       color: var(--text);
     }
 
-    .check-summary-rel {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--accent);
-      margin-top: 2px;
+    .calc-metric-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 1px;
     }
 
-    .check-quick-row {
-      display: flex;
+    .calc-field-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .calc-clear-field {
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-pill);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .calc-clear-field:hover {
+      color: var(--text);
+    }
+
+    .calc-keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .calc-key {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .calc-key:active {
+      transform: scale(0.97);
+    }
+
+    .calc-key.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .calc-key.danger {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #ef4444;
     }
 
     /* Bottom Navigation */
@@ -1012,39 +1141,68 @@
       </div>
     </section>
 
-    <!-- CHECK VIEW -->
+    <!-- CHECK VIEW (DATE & AGE CALCULATOR) -->
     <section id="viewCheck" class="hidden">
-      <div class="card">
-        <h2 style="margin:0 0 6px;font-size:17px;font-weight:800;">Date & Age Checker</h2>
-        <p style="margin:0 0 14px;font-size:13px;color:var(--text-muted);">
-          Pick any date in the past or future, and optionally filter or pick a person, pet, or event to check exact ages and countdowns.
-        </p>
-
-        <div class="form-group">
-          <label class="label" for="checkDateInput">Target Date (Past or Future)</label>
-          <input type="date" class="input" id="checkDateInput" />
+      <div class="calc-shell">
+        <div class="calc-header">
+          <h2 class="calc-title">Date & Age Calculator</h2>
+          <button type="button" class="calc-ac-btn" id="btnCalcClearAll" title="Clear All Fields">AC · Clear</button>
         </div>
 
-        <div class="check-quick-row">
-          <button type="button" class="btn-xs" id="btnCheckToday">Today</button>
-          <button type="button" class="btn-xs" data-check-offset="-365">-1 Year</button>
-          <button type="button" class="btn-xs" data-check-offset="365">+1 Year</button>
-          <button type="button" class="btn-xs" data-check-offset="1826">+5 Years</button>
-        </div>
+        <div id="checkDisplayScreen" class="calc-display"></div>
 
         <div class="form-group">
-          <label class="label" for="checkPersonSelect">Choose Person / Pet / Event (Optional)</label>
-          <select class="input" id="checkPersonSelect">
-            <option value="">All People, Pets & Events</option>
-          </select>
+          <label class="label" for="checkPersonSelect">1. Person / Pet / Event (Optional)</label>
+          <div class="calc-field-row">
+            <select class="input" id="checkPersonSelect">
+              <option value="">— None (Compare Any Two Dates) —</option>
+            </select>
+            <button type="button" class="calc-clear-field" id="btnClearPerson" title="Clear Person">Clear</button>
+          </div>
         </div>
 
         <div class="form-group">
-          <label class="label" for="checkSearchInput">Or Search by Name</label>
-          <input type="search" class="input" id="checkSearchInput" placeholder="Search person, pet, or event..." />
+          <label class="label" for="checkSearchInput">Or Filter / Search Name</label>
+          <div class="calc-field-row">
+            <input type="text" class="input" id="checkSearchInput" placeholder="Type name to filter..." />
+            <button type="button" class="calc-clear-field" id="btnClearSearch" title="Clear Search">Clear</button>
+          </div>
         </div>
 
-        <div id="checkSummaryBox"></div>
+        <div class="form-group" id="checkFromDateGroup">
+          <label class="label" for="checkFromDateInput">2. Start / Birth Date</label>
+          <div class="calc-field-row">
+            <input type="date" class="input" id="checkFromDateInput" />
+            <button type="button" class="calc-clear-field" id="btnClearFromDate" title="Clear Start Date">Clear</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="label" for="checkDateInput">3. Target Date (Past or Future)</label>
+          <div class="calc-field-row">
+            <input type="date" class="input" id="checkDateInput" />
+            <button type="button" class="calc-clear-field" id="btnClearTargetDate" title="Clear Target Date">Clear</button>
+          </div>
+        </div>
+
+        <div class="calc-keypad">
+          <button type="button" class="calc-key" data-calc-step="-365">-1 Yr</button>
+          <button type="button" class="calc-key" data-calc-step="-30">-30d</button>
+          <button type="button" class="calc-key" data-calc-step="-7">-7d</button>
+          <button type="button" class="calc-key" data-calc-step="-1">-1d</button>
+          <button type="button" class="calc-key" data-calc-step="1">+1d</button>
+          <button type="button" class="calc-key" data-calc-step="7">+7d</button>
+          <button type="button" class="calc-key" data-calc-step="30">+30d</button>
+          <button type="button" class="calc-key" data-calc-step="365">+1 Yr</button>
+          <button type="button" class="calc-key accent" id="btnCalcToday" style="grid-column: span 2;">Today</button>
+          <button type="button" class="calc-key danger" id="btnCalcKeypadClear" style="grid-column: span 2;">Clear All (AC)</button>
+        </div>
+      </div>
+
+      <div class="card" id="checkDirectoryCard">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="font-size:13px;font-weight:800;" id="checkListHeader">Directory Ages on Target Date</div>
+        </div>
         <div id="checkResultsList"></div>
       </div>
     </section>
@@ -1527,6 +1685,44 @@
           day: "numeric",
           month: "short"
         });
+      }
+
+      function calculateDateSpan(fromDate, toDate) {
+        const d1 = startOfDay(fromDate);
+        const d2 = startOfDay(toDate);
+        const msPerDay = 86400000;
+        const totalDays = Math.round((d2 - d1) / msPerDay);
+        const absDays = Math.abs(totalDays);
+        const start = totalDays >= 0 ? d1 : d2;
+        const end = totalDays >= 0 ? d2 : d1;
+
+        let yrs = end.getFullYear() - start.getFullYear();
+        let mos = end.getMonth() - start.getMonth();
+        let dys = end.getDate() - start.getDate();
+
+        if (dys < 0) {
+          mos--;
+          const daysInPrevMonth = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+          dys += daysInPrevMonth;
+        }
+        if (mos < 0) {
+          yrs--;
+          mos += 12;
+        }
+
+        const weeks = Math.floor(absDays / 7);
+        const remDays = absDays % 7;
+
+        return {
+          totalDays,
+          absDays,
+          yrs,
+          mos,
+          dys,
+          weeks,
+          remDays,
+          breakdown: `${yrs}y • ${mos}m • ${dys === 1 ? "1 day" : `${dys} days`}`
+        };
       }
 
       function getEasterSunday(year) {
@@ -2106,7 +2302,7 @@
         const pets = visible.filter((e) => e.category === "pet");
         const specials = visible.filter((e) => e.category === "special");
 
-        let opts = `<option value="">All People, Pets & Events</option>`;
+        let opts = `<option value="">— None (Compare Any Two Dates) —</option>`;
         if (people.length) {
           opts += `<optgroup label="People">` + people.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
         }
@@ -2127,38 +2323,141 @@
       }
 
       function renderCheckView() {
-        const input = document.getElementById("checkDateInput");
-        if (!input.value) {
-          input.value = toIsoDate(new Date());
-        }
-        const target = parseIsoDate(input.value) || startOfDay(new Date());
-        const today = startOfDay(new Date());
-        const diffFromToday = Math.round((target - today) / 86400000);
-
-        let relLabel = "Today";
-        if (diffFromToday === 1) relLabel = "Tomorrow (1 day from today)";
-        else if (diffFromToday === -1) relLabel = "Yesterday (1 day ago)";
-        else if (diffFromToday > 1) relLabel = `${diffFromToday.toLocaleString("en-AU")} days in the future`;
-        else if (diffFromToday < -1) relLabel = `${Math.abs(diffFromToday).toLocaleString("en-AU")} days in the past`;
-
-        const summaryBox = document.getElementById("checkSummaryBox");
-        summaryBox.innerHTML = `
-          <div class="check-summary-banner">
-            <div>
-              <div class="check-summary-date">${formatFullDate(target)}</div>
-              <div class="check-summary-rel">${relLabel}</div>
-            </div>
-          </div>
-        `;
-
         populateCheckDropdown();
 
+        const fromInput = document.getElementById("checkFromDateInput");
+        const targetInput = document.getElementById("checkDateInput");
+        const displayEl = document.getElementById("checkDisplayScreen");
+        const dirCard = document.getElementById("checkDirectoryCard");
+        const listEl = document.getElementById("checkResultsList");
+        const listHeader = document.getElementById("checkListHeader");
+
+        const selectedEntry = state.checkSelectedId
+          ? getVisibleEntries().find((e) => e.id === state.checkSelectedId)
+          : null;
+
+        // If a person/pet/event is chosen, lock Start Date to their birth/event date automatically
+        if (selectedEntry) {
+          if (selectedEntry.date) {
+            fromInput.value = selectedEntry.date;
+          } else {
+            const occ = resolveOccurrenceForYear(selectedEntry, new Date().getFullYear());
+            fromInput.value = toIsoDate(occ);
+          }
+        }
+
+        const fromDate = parseIsoDate(fromInput.value);
+        const targetDate = parseIsoDate(targetInput.value);
+
+        // Calculator LCD Display Output
+        if (selectedEntry && targetDate) {
+          const m = computeEntryMetrics(selectedEntry, targetDate);
+          const isPersonOrPet = selectedEntry.category === "person" || selectedEntry.category === "pet";
+          if (isPersonOrPet && m.birthDate) {
+            if (m.isBeforeBirth) {
+              const daysBefore = Math.round((m.birthDate - targetDate) / 86400000);
+              displayEl.innerHTML = `
+                <div class="calc-display-kicker">${escapeHtml(selectedEntry.name)} · TARGET: ${formatShortDate(targetDate)} ${targetDate.getFullYear()}</div>
+                <div class="calc-display-main">Not yet born</div>
+                <div class="calc-display-sub">${formatDaysLabel(daysBefore)} before birth (${formatFullDate(m.birthDate)})</div>
+              `;
+            } else {
+              const ageOnDate = Math.max(0, (m.turningAge || 1) - 1);
+              const dogHtml = m.dogYearsText ? ` · ${escapeHtml(m.dogYearsText)}` : "";
+              displayEl.innerHTML = `
+                <div class="calc-display-kicker">${escapeHtml(selectedEntry.name)} · ON ${formatShortDate(targetDate).toUpperCase()} ${targetDate.getFullYear()}</div>
+                <div class="calc-display-main">${escapeHtml(m.exactAgeBreakdown)}</div>
+                <div class="calc-display-sub">Age ${ageOnDate}${dogHtml} · ${m.daysUntil === 0 ? `Turns ${m.turningAge} on this date!` : `${formatDaysLabel(m.daysUntil)} until turns ${m.turningAge}`}</div>
+                <div class="calc-display-metrics">
+                  <div class="calc-metric-item">
+                    <div class="calc-metric-val">${m.totalDaysAlive.toLocaleString("en-AU")}</div>
+                    <div class="calc-metric-lbl">Total Days</div>
+                  </div>
+                  <div class="calc-metric-item">
+                    <div class="calc-metric-val">${Math.floor(m.totalDaysAlive / 7).toLocaleString("en-AU")}w ${m.totalDaysAlive % 7}d</div>
+                    <div class="calc-metric-lbl">Weeks</div>
+                  </div>
+                  <div class="calc-metric-item">
+                    <div class="calc-metric-val">${m.turningAge}</div>
+                    <div class="calc-metric-lbl">Next Milestone</div>
+                  </div>
+                </div>
+              `;
+            }
+          } else {
+            displayEl.innerHTML = `
+              <div class="calc-display-kicker">${escapeHtml(selectedEntry.name)} · FROM ${formatShortDate(targetDate).toUpperCase()} ${targetDate.getFullYear()}</div>
+              <div class="calc-display-main">${m.daysUntil === 0 ? "Happens on this date!" : formatDaysLabel(m.daysUntil)}</div>
+              <div class="calc-display-sub">${formatFullDate(m.nextDate)}</div>
+            `;
+          }
+        } else if (fromDate && targetDate) {
+          const span = calculateDateSpan(fromDate, targetDate);
+          const dirLabel =
+            span.totalDays === 0
+              ? "Same date (0 days)"
+              : span.totalDays > 0
+              ? `${span.absDays.toLocaleString("en-AU")} days later`
+              : `${span.absDays.toLocaleString("en-AU")} days earlier`;
+
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">${formatShortDate(fromDate)} ${fromDate.getFullYear()} → ${formatShortDate(targetDate)} ${targetDate.getFullYear()}</div>
+            <div class="calc-display-main">${escapeHtml(span.breakdown)}</div>
+            <div class="calc-display-sub">${dirLabel}</div>
+            <div class="calc-display-metrics">
+              <div class="calc-metric-item">
+                <div class="calc-metric-val">${span.absDays.toLocaleString("en-AU")}</div>
+                <div class="calc-metric-lbl">Total Days</div>
+              </div>
+              <div class="calc-metric-item">
+                <div class="calc-metric-val">${span.weeks.toLocaleString("en-AU")}w ${span.remDays}d</div>
+                <div class="calc-metric-lbl">Weeks</div>
+              </div>
+              <div class="calc-metric-item">
+                <div class="calc-metric-val">${(span.yrs * 12 + span.mos).toLocaleString("en-AU")}m ${span.dys}d</div>
+                <div class="calc-metric-lbl">Months</div>
+              </div>
+            </div>
+          `;
+        } else if (targetDate) {
+          const today = startOfDay(new Date());
+          const span = calculateDateSpan(today, targetDate);
+          const relLabel =
+            span.totalDays === 0
+              ? "Today"
+              : span.totalDays > 0
+              ? `${span.absDays.toLocaleString("en-AU")} days in the future`
+              : `${span.absDays.toLocaleString("en-AU")} days in the past`;
+
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">TARGET DATE SELECTED</div>
+            <div class="calc-display-main">${formatFullDate(targetDate)}</div>
+            <div class="calc-display-sub">${relLabel} · Choose a person or start date above to calculate exact age</div>
+          `;
+        } else {
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">READY · ALL FIELDS CLEARED</div>
+            <div class="calc-display-main">0y • 0m • 0 days</div>
+            <div class="calc-display-sub">Pick a person, start date, or target date below to calculate</div>
+          `;
+        }
+
+        // Directory list below calculator (only shown when a target date or search query is entered)
         const q = (state.checkSearchQuery || "").trim().toLowerCase();
-        const selectedId = state.checkSelectedId;
+        if (!targetDate && !q && !selectedEntry) {
+          dirCard.classList.add("hidden");
+          return;
+        }
+
+        dirCard.classList.remove("hidden");
+        const refForList = targetDate || startOfDay(new Date());
+        listHeader.textContent = targetDate
+          ? `Directory Ages on ${formatShortDate(targetDate)} ${targetDate.getFullYear()}`
+          : "Matching Directory Entries";
 
         let entriesToShow = getVisibleEntries();
-        if (selectedId) {
-          entriesToShow = entriesToShow.filter((e) => e.id === selectedId);
+        if (selectedEntry) {
+          entriesToShow = [selectedEntry];
         } else if (q) {
           entriesToShow = entriesToShow.filter((e) => e.name.toLowerCase().includes(q) || (e.notes || "").toLowerCase().includes(q));
         }
@@ -2166,17 +2465,16 @@
         const enriched = entriesToShow
           .map((entry) => ({
             entry,
-            metrics: computeEntryMetrics(entry, target)
+            metrics: computeEntryMetrics(entry, refForList)
           }))
           .sort((a, b) => a.metrics.daysUntil - b.metrics.daysUntil);
 
-        const list = document.getElementById("checkResultsList");
         if (enriched.length === 0) {
-          list.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:12px 0;text-align:center;">No matching person, pet, or event found.</div>`;
+          listEl.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:12px 0;text-align:center;">No matching person, pet, or event found.</div>`;
           return;
         }
 
-        list.innerHTML = enriched
+        listEl.innerHTML = enriched
           .map(({ entry, metrics }) => {
             const isPersonOrPet = entry.category === "person" || entry.category === "pet";
             let detailLine = "";
@@ -2186,7 +2484,7 @@
             if (isPersonOrPet && metrics.birthDate) {
               if (metrics.isBeforeBirth) {
                 detailLine = `Born ${formatShortDate(metrics.birthDate)} ${metrics.birthDate.getFullYear()} · ${metrics.currentAgeText}`;
-                rightTop = `Born in ${formatDaysLabel(Math.round((metrics.birthDate - target) / 86400000))}`;
+                rightTop = `Born in ${formatDaysLabel(Math.round((metrics.birthDate - refForList) / 86400000))}`;
                 rightBottom = "";
               } else {
                 const ageOnDate = Math.max(0, (metrics.turningAge || 1) - 1);
@@ -2203,7 +2501,7 @@
             }
 
             return `
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);gap:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);gap:10px;cursor:pointer;" data-pick-check-id="${escapeHtml(entry.id)}">
                 <div style="min-width:0;">
                   <div style="font-weight:700;font-size:14.5px;">${escapeHtml(entry.name)}</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(detailLine)}</div>
@@ -2216,6 +2514,16 @@
             `;
           })
           .join("");
+      }
+
+      function clearAllCheckFields() {
+        state.checkSelectedId = "";
+        state.checkSearchQuery = "";
+        document.getElementById("checkPersonSelect").value = "";
+        document.getElementById("checkSearchInput").value = "";
+        document.getElementById("checkFromDateInput").value = "";
+        document.getElementById("checkDateInput").value = "";
+        renderCheckView();
       }
 
       function renderAll() {
@@ -2527,13 +2835,22 @@
           return;
         }
 
-        const checkOffsetBtn = e.target.closest("[data-check-offset]");
-        if (checkOffsetBtn) {
+        const calcStepBtn = e.target.closest("[data-calc-step]");
+        if (calcStepBtn) {
           const input = document.getElementById("checkDateInput");
           const base = parseIsoDate(input.value) || startOfDay(new Date());
-          const offsetDays = Number(checkOffsetBtn.dataset.checkOffset || 0);
-          const next = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offsetDays);
+          const stepDays = Number(calcStepBtn.dataset.calcStep || 0);
+          const next = new Date(base.getFullYear(), base.getMonth(), base.getDate() + stepDays);
           input.value = toIsoDate(next);
+          renderCheckView();
+          return;
+        }
+
+        const pickCheckRow = e.target.closest("[data-pick-check-id]");
+        if (pickCheckRow) {
+          state.checkSelectedId = pickCheckRow.dataset.pickCheckId;
+          state.checkSearchQuery = "";
+          document.getElementById("checkSearchInput").value = "";
           renderCheckView();
           return;
         }
@@ -2658,11 +2975,58 @@
         showToast("Alerts reset");
       });
 
+      // Calculator Check Tab Listeners
       document.getElementById("checkDateInput").addEventListener("change", renderCheckView);
       document.getElementById("checkDateInput").addEventListener("input", renderCheckView);
 
-      document.getElementById("btnCheckToday").addEventListener("click", () => {
+      document.getElementById("checkFromDateInput").addEventListener("change", () => {
+        state.checkSelectedId = "";
+        document.getElementById("checkPersonSelect").value = "";
+        renderCheckView();
+      });
+      document.getElementById("checkFromDateInput").addEventListener("input", () => {
+        state.checkSelectedId = "";
+        document.getElementById("checkPersonSelect").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnCalcToday").addEventListener("click", () => {
         document.getElementById("checkDateInput").value = toIsoDate(new Date());
+        renderCheckView();
+      });
+
+      document.getElementById("btnCalcClearAll").addEventListener("click", () => {
+        clearAllCheckFields();
+        showToast("Calculator cleared");
+      });
+
+      document.getElementById("btnCalcKeypadClear").addEventListener("click", () => {
+        clearAllCheckFields();
+        showToast("Calculator cleared");
+      });
+
+      document.getElementById("btnClearPerson").addEventListener("click", () => {
+        state.checkSelectedId = "";
+        document.getElementById("checkPersonSelect").value = "";
+        document.getElementById("checkFromDateInput").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearSearch").addEventListener("click", () => {
+        state.checkSearchQuery = "";
+        document.getElementById("checkSearchInput").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearFromDate").addEventListener("click", () => {
+        state.checkSelectedId = "";
+        document.getElementById("checkPersonSelect").value = "";
+        document.getElementById("checkFromDateInput").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearTargetDate").addEventListener("click", () => {
+        document.getElementById("checkDateInput").value = "";
         renderCheckView();
       });
 
@@ -2671,6 +3035,8 @@
         if (state.checkSelectedId) {
           state.checkSearchQuery = "";
           document.getElementById("checkSearchInput").value = "";
+        } else {
+          document.getElementById("checkFromDateInput").value = "";
         }
         renderCheckView();
       });
