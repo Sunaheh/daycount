@@ -416,7 +416,7 @@
     }
 
     .hero-countdown-num.is-today {
-      font-size: 18px;
+      font-size: 16px;
       letter-spacing: 0.02em;
       text-transform: uppercase;
     }
@@ -1944,7 +1944,6 @@
         const H = window.innerHeight;
         const particles = [];
 
-        // Left & Right cannon bursts + top streamer shower
         const totalConfetti = 95;
         const totalStreamers = 26;
 
@@ -2094,7 +2093,6 @@
         return new Date(year, month1Based, 0).getDate();
       }
 
-      // Safely constructs a local calendar date clamping Feb 29 to Feb 28 on non-leap years
       function makeSafeLocalDate(year, month1Based, day) {
         const maxDay = getDaysInMonth(year, month1Based);
         const safeDay = Math.min(Math.max(1, day), maxDay);
@@ -2184,7 +2182,6 @@
         };
       }
 
-      // Anonymous Gregorian Computus for Easter Sunday in any year
       function getEasterSunday(year) {
         const a = year % 19;
         const b = Math.floor(year / 100);
@@ -2218,7 +2215,6 @@
       }
 
       function resolveOccurrenceForYear(entry, year) {
-        // Check exact gazetted Victorian override table first (e.g. AFL Grand Final Friday)
         if (entry.id && VIC_HOLIDAY_EXACT_OVERRIDES[entry.id] && VIC_HOLIDAY_EXACT_OVERRIDES[entry.id][year]) {
           const overrideParsed = parseIsoDate(VIC_HOLIDAY_EXACT_OVERRIDES[entry.id][year]);
           if (overrideParsed) return overrideParsed;
@@ -2253,14 +2249,9 @@
         }
         if (!m || !d) return new Date(year, 0, 1);
 
-        // Leap-year aware date construction (e.g., Feb 29 -> Feb 29 on leap years, Feb 28 on non-leap years)
         const dt = makeSafeLocalDate(year, m, d);
 
-        // Victorian public holiday weekend substitution rules
         if (entry.observedWeekend === "boxing") {
-          // Boxing Day (Dec 26):
-          // If Dec 26 is Saturday -> Monday Dec 28 is additional/substitute day
-          // If Dec 26 is Sunday -> Tuesday Dec 28 is substitute day (since Monday Dec 27 is Christmas additional day)
           const dow = dt.getDay();
           if (dow === 6) dt.setDate(dt.getDate() + 2);
           else if (dow === 0) dt.setDate(dt.getDate() + 2);
@@ -2412,7 +2403,6 @@
           if (e.id) byId.set(e.id, e);
         });
 
-        // Always keep built-in VIC public holidays accurate and up-to-date with VIC statutory rules
         VIC_HOLIDAYS.forEach((h) => {
           if (byId.has(h.id)) {
             const idx = entriesList.findIndex((x) => x.id === h.id);
@@ -2543,8 +2533,8 @@
         if (nextUp) {
           const isToday = nextUp.metrics.daysUntil === 0;
           const isBirthdayToday = isToday && (nextUp.entry.category === "person" || nextUp.entry.category === "pet");
-          const countNum = isToday ? "Today" : String(nextUp.metrics.daysUntil);
-          const countUnit = isToday ? (isBirthdayToday ? "Birthday!" : "Happening") : (nextUp.metrics.daysUntil === 1 ? "Day Left" : "Days Left");
+          const countNum = isToday ? (isBirthdayToday ? "Birthday today!" : "Today") : String(nextUp.metrics.daysUntil);
+          const countUnit = isToday ? (isBirthdayToday ? "Celebrate" : "Happening") : (nextUp.metrics.daysUntil === 1 ? "Day Left" : "Days Left");
           const turnBadge = nextUp.metrics.turningAge !== null
             ? `<span class="hero-milestone-pill">Turns ${nextUp.metrics.turningAge}</span>`
             : "";
@@ -3624,7 +3614,6 @@
         if (state.activeTab === "calendar") renderCalendar();
         showToast("Saved");
 
-        // Trigger birthday celebration if saved person/pet has birthday today
         if (category === "person" || category === "pet") {
           const m = computeEntryMetrics(payload, new Date());
           if (m.daysUntil === 0) {
