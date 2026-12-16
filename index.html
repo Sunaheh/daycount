@@ -57,6 +57,16 @@
       padding-bottom: 92px;
     }
 
+    /* Confetti & Streamer Overlay Canvas */
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
     /* Header */
     .topbar {
       position: sticky;
@@ -576,6 +586,11 @@
 
     .entry-card:active {
       transform: scale(0.99);
+    }
+
+    .entry-card.is-birthday-today {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-border), var(--shadow);
     }
 
     .entry-main {
@@ -1258,6 +1273,8 @@
   </style>
 </head>
 <body>
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
   <header class="topbar">
     <div class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
@@ -1729,20 +1746,33 @@
       const STORAGE_KEY = "daycount_entries_v1";
       const SETTINGS_KEY = "daycount_settings_v1";
 
+      // Comprehensive Victorian (VIC) Public Holidays
+      // Covers statutory recurring rules + exact gazetted Victorian government dates (2025–2030)
+      const VIC_HOLIDAY_EXACT_OVERRIDES = {
+        "vic_afl": {
+          2025: "2025-09-26",
+          2026: "2026-09-25",
+          2027: "2027-09-24",
+          2028: "2028-09-29",
+          2029: "2029-09-28",
+          2030: "2030-09-27"
+        }
+      };
+
       const VIC_HOLIDAYS = [
-        { id: "vic_nyd", name: "New Year's Day", category: "special", ruleType: "fixed", month: 1, day: 1, observedWeekend: true, notes: "1 January" },
-        { id: "vic_aus", name: "Australia Day", category: "special", ruleType: "fixed", month: 1, day: 26, observedWeekend: true, notes: "26 January" },
-        { id: "vic_labour", name: "Labour Day", category: "special", ruleType: "nth_weekday", nth: 2, weekday: 1, month: 3, notes: "2nd Monday in March" },
-        { id: "vic_gf", name: "Good Friday", category: "special", ruleType: "easter_offset", offset: -2, notes: "Friday before Easter Sunday" },
-        { id: "vic_esat", name: "Saturday before Easter Sunday", category: "special", ruleType: "easter_offset", offset: -1, notes: "Easter Saturday" },
-        { id: "vic_esun", name: "Easter Sunday", category: "special", ruleType: "easter_offset", offset: 0, notes: "Easter Sunday" },
-        { id: "vic_emon", name: "Easter Monday", category: "special", ruleType: "easter_offset", offset: 1, notes: "Monday after Easter Sunday" },
-        { id: "vic_anzac", name: "ANZAC Day", category: "special", ruleType: "fixed", month: 4, day: 25, observedWeekend: false, notes: "25 April" },
-        { id: "vic_kings", name: "King's Birthday", category: "special", ruleType: "nth_weekday", nth: 2, weekday: 1, month: 6, notes: "2nd Monday in June" },
-        { id: "vic_afl", name: "Friday before the AFL Grand Final", category: "special", ruleType: "nth_weekday", nth: -1, weekday: 5, month: 9, notes: "Last Friday in September" },
-        { id: "vic_cup", name: "Melbourne Cup Day", category: "special", ruleType: "nth_weekday", nth: 1, weekday: 2, month: 11, notes: "1st Tuesday in November" },
-        { id: "vic_xmas", name: "Christmas Day", category: "special", ruleType: "fixed", month: 12, day: 25, observedWeekend: false, notes: "25 December" },
-        { id: "vic_boxing", name: "Boxing Day", category: "special", ruleType: "fixed", month: 12, day: 26, observedWeekend: true, notes: "26 Dec (observed Mon/Tue if weekend)" }
+        { id: "vic_nyd", name: "New Year's Day", category: "special", ruleType: "fixed", month: 1, day: 1, observedWeekend: true, notes: "VIC Public Holiday · 1 January (or substitute Monday)" },
+        { id: "vic_aus", name: "Australia Day", category: "special", ruleType: "fixed", month: 1, day: 26, observedWeekend: true, notes: "VIC Public Holiday · 26 January (or substitute Monday)" },
+        { id: "vic_labour", name: "Labour Day", category: "special", ruleType: "nth_weekday", nth: 2, weekday: 1, month: 3, notes: "VIC Public Holiday · 2nd Monday in March" },
+        { id: "vic_gf", name: "Good Friday", category: "special", ruleType: "easter_offset", offset: -2, notes: "VIC Public Holiday · Friday before Easter Sunday" },
+        { id: "vic_esat", name: "Saturday before Easter Sunday", category: "special", ruleType: "easter_offset", offset: -1, notes: "VIC Public Holiday · Easter Saturday" },
+        { id: "vic_esun", name: "Easter Sunday", category: "special", ruleType: "easter_offset", offset: 0, notes: "VIC Public Holiday · Easter Sunday" },
+        { id: "vic_emon", name: "Easter Monday", category: "special", ruleType: "easter_offset", offset: 1, notes: "VIC Public Holiday · Monday after Easter Sunday" },
+        { id: "vic_anzac", name: "ANZAC Day", category: "special", ruleType: "fixed", month: 4, day: 25, observedWeekend: false, notes: "VIC Public Holiday · 25 April (never substituted in VIC)" },
+        { id: "vic_kings", name: "King's Birthday", category: "special", ruleType: "nth_weekday", nth: 2, weekday: 1, month: 6, notes: "VIC Public Holiday · 2nd Monday in June" },
+        { id: "vic_afl", name: "Friday before the AFL Grand Final", category: "special", ruleType: "nth_weekday", nth: -1, weekday: 5, month: 9, notes: "VIC Public Holiday · Friday before AFL Grand Final" },
+        { id: "vic_cup", name: "Melbourne Cup Day", category: "special", ruleType: "nth_weekday", nth: 1, weekday: 2, month: 11, notes: "VIC Public Holiday · 1st Tuesday in November" },
+        { id: "vic_xmas", name: "Christmas Day", category: "special", ruleType: "fixed", month: 12, day: 25, observedWeekend: "additional", notes: "VIC Public Holiday · 25 December (plus additional Monday if weekend)" },
+        { id: "vic_boxing", name: "Boxing Day", category: "special", ruleType: "fixed", month: 12, day: 26, observedWeekend: "boxing", notes: "VIC Public Holiday · 26 December (plus substitute Mon/Tue if weekend)" }
       ];
 
       // Official Victorian Government school term dates (2025–2030)
@@ -1880,8 +1910,173 @@
         checkSelectedId: "",
         checkSearchQuery: "",
         checkCompareIdA: "",
-        checkCompareIdB: ""
+        checkCompareIdB: "",
+        celebratedDateKey: ""
       };
+
+      // Confetti & Streamers Engine (Triggers only when a Person or Pet has a birthday today)
+      function launchBirthdayCelebration() {
+        const canvas = document.getElementById("celebrationCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resizeCanvas() {
+          canvas.width = window.innerWidth * dpr;
+          canvas.height = window.innerHeight * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeCanvas();
+
+        const accent = state.settings.accent || "#0891b2";
+        const palette = [
+          accent,
+          "#f59e0b",
+          "#ec4899",
+          "#8b5cf6",
+          "#10b981",
+          "#3b82f6",
+          "#f97316",
+          "#eab308"
+        ];
+
+        const W = window.innerWidth;
+        const H = window.innerHeight;
+        const particles = [];
+
+        // Left & Right cannon bursts + top streamer shower
+        const totalConfetti = 95;
+        const totalStreamers = 26;
+
+        for (let i = 0; i < totalConfetti; i++) {
+          const fromLeft = i % 2 === 0;
+          const startX = fromLeft ? -10 : W + 10;
+          const startY = H * (0.25 + Math.random() * 0.45);
+          const angle = fromLeft
+            ? (-Math.PI * 0.42) + Math.random() * (Math.PI * 0.34)
+            : (-Math.PI * 0.92) + Math.random() * (Math.PI * 0.34);
+          const speed = 7 + Math.random() * 11;
+
+          particles.push({
+            kind: "confetti",
+            x: startX,
+            y: startY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            gravity: 0.22 + Math.random() * 0.08,
+            drag: 0.985,
+            w: 7 + Math.random() * 6,
+            h: 4 + Math.random() * 5,
+            color: palette[i % palette.length],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            wobble: Math.random() * Math.PI * 2,
+            vWobble: 0.06 + Math.random() * 0.06,
+            alpha: 1
+          });
+        }
+
+        for (let i = 0; i < totalStreamers; i++) {
+          const fromLeft = i % 2 === 0;
+          const startX = fromLeft ? 0 : W;
+          const startY = H * (0.18 + Math.random() * 0.4);
+          const angle = fromLeft
+            ? (-Math.PI * 0.38) + Math.random() * (Math.PI * 0.28)
+            : (-Math.PI * 0.90) + Math.random() * (Math.PI * 0.28);
+          const speed = 8 + Math.random() * 10;
+
+          particles.push({
+            kind: "streamer",
+            x: startX,
+            y: startY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.5,
+            gravity: 0.17 + Math.random() * 0.06,
+            drag: 0.982,
+            length: 28 + Math.random() * 24,
+            width: 3.2 + Math.random() * 1.8,
+            color: palette[(i + 2) % palette.length],
+            phase: Math.random() * Math.PI * 2,
+            freq: 0.14 + Math.random() * 0.08,
+            alpha: 1
+          });
+        }
+
+        const startTime = performance.now();
+        const durationMs = 4600;
+
+        function tick(now) {
+          const elapsed = now - startTime;
+          ctx.clearRect(0, 0, W, H);
+
+          const fadeStart = durationMs - 1100;
+          const globalFade = elapsed > fadeStart ? Math.max(0, 1 - (elapsed - fadeStart) / 1100) : 1;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.vx *= p.drag;
+            p.vy = p.vy * p.drag + p.gravity;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            ctx.save();
+            ctx.globalAlpha = p.alpha * globalFade;
+
+            if (p.kind === "confetti") {
+              p.rot += p.vRot;
+              p.wobble += p.vWobble;
+              const flipScale = Math.cos(p.wobble);
+              ctx.translate(p.x + Math.sin(p.wobble) * 3, p.y);
+              ctx.rotate(p.rot);
+              ctx.scale(1, flipScale);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            } else {
+              p.phase += p.freq;
+              ctx.strokeStyle = p.color;
+              ctx.lineWidth = p.width;
+              ctx.lineCap = "round";
+              ctx.beginPath();
+              const segments = 7;
+              for (let s = 0; s <= segments; s++) {
+                const t = s / segments;
+                const sx = p.x - p.vx * t * 3.2 + Math.sin(p.phase + t * 5.5) * 6;
+                const sy = p.y - p.vy * t * 3.2 + Math.cos(p.phase + t * 4.5) * 4;
+                if (s === 0) ctx.moveTo(sx, sy);
+                else ctx.lineTo(sx, sy);
+              }
+              ctx.stroke();
+            }
+
+            ctx.restore();
+          }
+
+          if (elapsed < durationMs) {
+            requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, W, H);
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      function checkAndTriggerBirthdayCelebration() {
+        const today = startOfDay(new Date());
+        const todayIso = toIsoDate(today);
+        if (state.celebratedDateKey === todayIso) return;
+
+        const birthdaysToday = getVisibleEntries().filter((entry) => {
+          if (entry.category !== "person" && entry.category !== "pet") return false;
+          const m = computeEntryMetrics(entry, today);
+          return m.daysUntil === 0;
+        });
+
+        if (birthdaysToday.length > 0) {
+          state.celebratedDateKey = todayIso;
+          requestAnimationFrame(() => launchBirthdayCelebration());
+        }
+      }
 
       function showToast(msg) {
         const el = document.getElementById("toast");
@@ -1889,6 +2084,21 @@
         el.classList.add("show");
         clearTimeout(el._t);
         el._t = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      function isLeapYear(year) {
+        return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+      }
+
+      function getDaysInMonth(year, month1Based) {
+        return new Date(year, month1Based, 0).getDate();
+      }
+
+      // Safely constructs a local calendar date clamping Feb 29 to Feb 28 on non-leap years
+      function makeSafeLocalDate(year, month1Based, day) {
+        const maxDay = getDaysInMonth(year, month1Based);
+        const safeDay = Math.min(Math.max(1, day), maxDay);
+        return new Date(year, month1Based - 1, safeDay);
       }
 
       function startOfDay(d) {
@@ -1906,7 +2116,10 @@
         if (!str || typeof str !== "string") return null;
         const m = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
         if (!m) return null;
-        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        const y = Number(m[1]);
+        const mo = Number(m[2]);
+        const d = Number(m[3]);
+        return makeSafeLocalDate(y, mo, d);
       }
 
       function formatDaysLabel(days) {
@@ -1971,6 +2184,7 @@
         };
       }
 
+      // Anonymous Gregorian Computus for Easter Sunday in any year
       function getEasterSunday(year) {
         const a = year % 19;
         const b = Math.floor(year / 100);
@@ -2004,13 +2218,19 @@
       }
 
       function resolveOccurrenceForYear(entry, year) {
+        // Check exact gazetted Victorian override table first (e.g. AFL Grand Final Friday)
+        if (entry.id && VIC_HOLIDAY_EXACT_OVERRIDES[entry.id] && VIC_HOLIDAY_EXACT_OVERRIDES[entry.id][year]) {
+          const overrideParsed = parseIsoDate(VIC_HOLIDAY_EXACT_OVERRIDES[entry.id][year]);
+          if (overrideParsed) return overrideParsed;
+        }
+
         if (entry.ruleType === "vic_term" && entry.termKey) {
           const yrTable = VIC_SCHOOL_TERM_DATES[year] || VIC_SCHOOL_TERM_DATES[2026];
           const iso = yrTable && yrTable[entry.termKey];
           if (iso) {
             const parsed = parseIsoDate(iso);
             if (parsed) {
-              return new Date(year, parsed.getMonth(), parsed.getDate());
+              return makeSafeLocalDate(year, parsed.getMonth() + 1, parsed.getDate());
             }
           }
         }
@@ -2021,18 +2241,30 @@
           const easter = getEasterSunday(year);
           return new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() + Number(entry.offset || 0));
         }
+
         let m = Number(entry.month);
         let d = Number(entry.day);
-        if ((!m || !d) && entry.date) {
-          const parsed = parseIsoDate(entry.date);
-          if (parsed) {
-            m = parsed.getMonth() + 1;
-            d = parsed.getDate();
+        if (entry.date) {
+          const rawMatch = String(entry.date).match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if (rawMatch) {
+            m = Number(rawMatch[2]);
+            d = Number(rawMatch[3]);
           }
         }
         if (!m || !d) return new Date(year, 0, 1);
-        const dt = new Date(year, m - 1, d);
-        if (entry.observedWeekend) {
+
+        // Leap-year aware date construction (e.g., Feb 29 -> Feb 29 on leap years, Feb 28 on non-leap years)
+        const dt = makeSafeLocalDate(year, m, d);
+
+        // Victorian public holiday weekend substitution rules
+        if (entry.observedWeekend === "boxing") {
+          // Boxing Day (Dec 26):
+          // If Dec 26 is Saturday -> Monday Dec 28 is additional/substitute day
+          // If Dec 26 is Sunday -> Tuesday Dec 28 is substitute day (since Monday Dec 27 is Christmas additional day)
+          const dow = dt.getDay();
+          if (dow === 6) dt.setDate(dt.getDate() + 2);
+          else if (dow === 0) dt.setDate(dt.getDate() + 2);
+        } else if (entry.observedWeekend === "additional" || entry.observedWeekend === true) {
           const dow = dt.getDay();
           if (dow === 6) dt.setDate(dt.getDate() + 2);
           else if (dow === 0) dt.setDate(dt.getDate() + 1);
@@ -2070,9 +2302,11 @@
         let totalDaysAlive = null;
         let dogYearsText = "";
         let isBeforeBirth = false;
+        let isLeapDayBaby = false;
         const birthDate = entry.hasBirthYear && entry.date ? parseIsoDate(entry.date) : null;
 
         if (birthDate) {
+          isLeapDayBaby = birthDate.getMonth() === 1 && birthDate.getDate() === 29;
           turningAge = nextDate.getFullYear() - birthDate.getFullYear();
           if (today >= birthDate) {
             totalDaysAlive = Math.round((today - birthDate) / msPerDay);
@@ -2117,7 +2351,8 @@
           totalDaysAlive,
           dogYearsText,
           birthDate,
-          isBeforeBirth
+          isBeforeBirth,
+          isLeapDayBaby
         };
       }
 
@@ -2134,6 +2369,7 @@
         const petType = raw.petType || (catRaw.includes("dog") ? "dog" : "other");
         const ruleType = raw.ruleType || (raw.termKey ? "vic_term" : (raw.nth !== undefined ? "nth_weekday" : (raw.offset !== undefined ? "easter_offset" : "fixed")));
         const dateStr = raw.date || raw.dob || raw.birthDate || raw.targetDate || "";
+        const rawMatch = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
         const parsed = parseIsoDate(dateStr);
 
         return {
@@ -2144,12 +2380,12 @@
           ruleType,
           termKey: raw.termKey || "",
           date: parsed ? toIsoDate(parsed) : "",
-          month: raw.month || (parsed ? parsed.getMonth() + 1 : 1),
-          day: raw.day || (parsed ? parsed.getDate() : 1),
+          month: raw.month || (rawMatch ? Number(rawMatch[2]) : (parsed ? parsed.getMonth() + 1 : 1)),
+          day: raw.day || (rawMatch ? Number(rawMatch[3]) : (parsed ? parsed.getDate() : 1)),
           nth: raw.nth !== undefined ? Number(raw.nth) : 1,
           weekday: raw.weekday !== undefined ? Number(raw.weekday) : 1,
           offset: raw.offset !== undefined ? Number(raw.offset) : 0,
-          observedWeekend: Boolean(raw.observedWeekend),
+          observedWeekend: raw.observedWeekend !== undefined ? raw.observedWeekend : false,
           hasBirthYear: raw.hasBirthYear !== undefined ? Boolean(raw.hasBirthYear) : (Boolean(parsed) && category !== "special"),
           notes: String(raw.notes || raw.subtitle || "")
         };
@@ -2168,6 +2404,44 @@
         }
         if (!arr) return [];
         return arr.map((item, i) => normalizeEntry(item, i)).filter(Boolean);
+      }
+
+      function syncCanonicalVicPublicHolidaysAndTerms(entriesList) {
+        const byId = new Map();
+        entriesList.forEach((e) => {
+          if (e.id) byId.set(e.id, e);
+        });
+
+        // Always keep built-in VIC public holidays accurate and up-to-date with VIC statutory rules
+        VIC_HOLIDAYS.forEach((h) => {
+          if (byId.has(h.id)) {
+            const idx = entriesList.findIndex((x) => x.id === h.id);
+            if (idx !== -1) {
+              entriesList[idx] = { ...entriesList[idx], ...h, hasBirthYear: false };
+            }
+          } else {
+            const existingByName = entriesList.some((x) => x.name.toLowerCase() === h.name.toLowerCase());
+            if (!existingByName) {
+              entriesList.push({ ...h, hasBirthYear: false });
+            }
+          }
+        });
+
+        VIC_SCHOOL_TERMS.forEach((t) => {
+          if (byId.has(t.id)) {
+            const idx = entriesList.findIndex((x) => x.id === t.id);
+            if (idx !== -1) {
+              entriesList[idx] = { ...entriesList[idx], ...t, hasBirthYear: false };
+            }
+          } else {
+            const existingByName = entriesList.some((x) => x.name.toLowerCase() === t.name.toLowerCase());
+            if (!existingByName) {
+              entriesList.push({ ...t, hasBirthYear: false });
+            }
+          }
+        });
+
+        return entriesList;
       }
 
       function loadState() {
@@ -2199,25 +2473,7 @@
           }
         }
 
-        const hasAnyHoliday = loaded.some((e) => e.id && e.id.startsWith("vic_") && !e.id.startsWith("vic_term_"));
-        if (!hasAnyHoliday) {
-          const existingNames = new Set(loaded.map((e) => e.name.toLowerCase()));
-          VIC_HOLIDAYS.forEach((h) => {
-            if (!existingNames.has(h.name.toLowerCase())) {
-              loaded.push({ ...h, hasBirthYear: false });
-            }
-          });
-        }
-
-        const hasAnyTerm = loaded.some((e) => e.id && e.id.startsWith("vic_term_"));
-        if (!hasAnyTerm) {
-          const existingNames = new Set(loaded.map((e) => e.name.toLowerCase()));
-          VIC_SCHOOL_TERMS.forEach((t) => {
-            if (!existingNames.has(t.name.toLowerCase())) {
-              loaded.push({ ...t, hasBirthYear: false });
-            }
-          });
-        }
+        loaded = syncCanonicalVicPublicHolidaysAndTerms(loaded);
 
         state.entries = loaded;
         saveEntries();
@@ -2286,8 +2542,9 @@
 
         if (nextUp) {
           const isToday = nextUp.metrics.daysUntil === 0;
+          const isBirthdayToday = isToday && (nextUp.entry.category === "person" || nextUp.entry.category === "pet");
           const countNum = isToday ? "Today" : String(nextUp.metrics.daysUntil);
-          const countUnit = isToday ? "Happening" : (nextUp.metrics.daysUntil === 1 ? "Day Left" : "Days Left");
+          const countUnit = isToday ? (isBirthdayToday ? "Birthday!" : "Happening") : (nextUp.metrics.daysUntil === 1 ? "Day Left" : "Days Left");
           const turnBadge = nextUp.metrics.turningAge !== null
             ? `<span class="hero-milestone-pill">Turns ${nextUp.metrics.turningAge}</span>`
             : "";
@@ -2296,7 +2553,7 @@
             <div class="hero-card" data-edit-id="${escapeHtml(nextUp.entry.id)}">
               <div class="hero-top">
                 <div class="hero-left">
-                  <div class="hero-kicker"><span class="hero-kicker-dot"></span><span>Next Up</span></div>
+                  <div class="hero-kicker"><span class="hero-kicker-dot"></span><span>${isBirthdayToday ? "Happy Birthday" : "Next Up"}</span></div>
                   <h2 class="hero-name">${escapeHtml(nextUp.entry.name)}</h2>
                   <div class="hero-date-row">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2394,23 +2651,28 @@
 
         listEl.innerHTML = filtered
           .map(({ entry, metrics }) => {
+            const isPersonOrPet = entry.category === "person" || entry.category === "pet";
+            const isBirthdayToday = isPersonOrPet && metrics.daysUntil === 0;
             const avatarContent =
               metrics.turningAge !== null
-                ? Math.max(0, metrics.turningAge - 1)
+                ? (metrics.daysUntil === 0 ? metrics.turningAge : Math.max(0, metrics.turningAge - 1))
                 : entry.category === "pet"
                 ? ICON_PAW
                 : getEventLineIcon(entry);
 
+            const leapTag = metrics.isLeapDayBaby && !isLeapYear(metrics.nextDate.getFullYear())
+              ? " · Observed Feb 28"
+              : "";
+
             const subLine = metrics.birthDate
-              ? `Born ${formatShortDate(metrics.birthDate)} ${metrics.birthDate.getFullYear()} · ${metrics.currentAgeText}`
+              ? `Born ${formatShortDate(metrics.birthDate)} ${metrics.birthDate.getFullYear()} · ${metrics.currentAgeText}${leapTag}`
               : entry.notes || formatFullDate(metrics.nextDate);
 
             const rightSub =
               metrics.turningAge !== null
-                ? `Turns ${metrics.turningAge}`
+                ? (metrics.daysUntil === 0 ? `Turned ${metrics.turningAge}!` : `Turns ${metrics.turningAge}`)
                 : metrics.nextDate.toLocaleDateString("en-AU", { weekday: "long" });
 
-            const isPersonOrPet = entry.category === "person" || entry.category === "pet";
             const dogLineHtml = metrics.dogYearsText
               ? `<div class="entry-age-total">${escapeHtml(metrics.dogYearsText)}</div>`
               : "";
@@ -2424,7 +2686,7 @@
                 : "";
 
             return `
-              <div class="entry-card" data-edit-id="${escapeHtml(entry.id)}">
+              <div class="entry-card ${isBirthdayToday ? "is-birthday-today" : ""}" data-edit-id="${escapeHtml(entry.id)}">
                 <div class="entry-main">
                   <div class="entry-avatar">${avatarContent}</div>
                   <div class="entry-body">
@@ -2770,7 +3032,7 @@
                 <div class="calc-display-sub">${formatDaysLabel(daysBefore)} before birth (${formatFullDate(m.birthDate)})</div>
               `;
             } else {
-              const ageOnDate = Math.max(0, (m.turningAge || 1) - 1);
+              const ageOnDate = m.daysUntil === 0 ? m.turningAge : Math.max(0, (m.turningAge || 1) - 1);
               const dogHtml = m.dogYearsText ? ` · ${escapeHtml(m.dogYearsText)}` : "";
               displayEl.innerHTML = `
                 <div class="calc-display-kicker">${escapeHtml(selectedEntry.name)} · ON ${formatShortDate(targetDate).toUpperCase()} ${targetDate.getFullYear()}</div>
@@ -2894,7 +3156,7 @@
                 rightTop = `Born in ${formatDaysLabel(Math.round((metrics.birthDate - refForList) / 86400000))}`;
                 rightBottom = "";
               } else {
-                const ageOnDate = Math.max(0, (metrics.turningAge || 1) - 1);
+                const ageOnDate = metrics.daysUntil === 0 ? metrics.turningAge : Math.max(0, (metrics.turningAge || 1) - 1);
                 const exactStr = metrics.exactAgeBreakdown ? ` (${metrics.exactAgeBreakdown})` : "";
                 const dogStr = metrics.dogYearsText ? ` · ${metrics.dogYearsText}` : "";
                 detailLine = `Age on date: ${ageOnDate}y${exactStr}${dogStr}`;
@@ -3330,6 +3592,7 @@
         const petType = category === "pet" ? document.getElementById("entryPetType").value : "other";
         const ruleType = document.getElementById("entryRuleType").value;
         const dateVal = document.getElementById("entryDate").value;
+        const rawMatch = String(dateVal).match(/^(\d{4})-(\d{2})-(\d{2})/);
         const parsedDate = parseIsoDate(dateVal);
 
         const payload = {
@@ -3339,8 +3602,8 @@
           petType,
           ruleType,
           date: parsedDate ? toIsoDate(parsedDate) : "",
-          month: ruleType === "nth_weekday" ? Number(document.getElementById("entryMonth").value) : parsedDate ? parsedDate.getMonth() + 1 : 1,
-          day: parsedDate ? parsedDate.getDate() : 1,
+          month: ruleType === "nth_weekday" ? Number(document.getElementById("entryMonth").value) : (rawMatch ? Number(rawMatch[2]) : (parsedDate ? parsedDate.getMonth() + 1 : 1)),
+          day: rawMatch ? Number(rawMatch[3]) : (parsedDate ? parsedDate.getDate() : 1),
           nth: Number(document.getElementById("entryNth").value),
           weekday: Number(document.getElementById("entryWeekday").value),
           offset: Number(document.getElementById("entryEasterOffset").value),
@@ -3360,6 +3623,14 @@
         renderAll();
         if (state.activeTab === "calendar") renderCalendar();
         showToast("Saved");
+
+        // Trigger birthday celebration if saved person/pet has birthday today
+        if (category === "person" || category === "pet") {
+          const m = computeEntryMetrics(payload, new Date());
+          if (m.daysUntil === 0) {
+            launchBirthdayCelebration();
+          }
+        }
       });
 
       document.getElementById("btnDeleteEntry").addEventListener("click", () => {
@@ -3612,7 +3883,7 @@
         }
         const mode = document.getElementById("importModeSelect").value;
         if (mode === "replace") {
-          state.entries = imported;
+          state.entries = syncCanonicalVicPublicHolidaysAndTerms(imported);
         } else {
           const existingNames = new Set(state.entries.map((x) => x.name.toLowerCase()));
           imported.forEach((it) => {
@@ -3632,6 +3903,7 @@
 
       loadState();
       renderAll();
+      checkAndTriggerBirthdayCelebration();
     })();
   </script>
 </body>
