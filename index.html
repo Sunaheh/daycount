@@ -4,63 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Daycount</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f3ee;
-      --bg-mesh: radial-gradient(at 15% 10%, rgba(255, 255, 255, 0.85) 0px, transparent 55%),
-                 radial-gradient(at 85% 90%, rgba(232, 224, 212, 0.55) 0px, transparent 60%);
+      --bg: #f3f5f7;
       --surface: #ffffff;
-      --surface-elevated: #fcfbf9;
-      --surface-subtle: #f1ede6;
-      --surface-pill: #eae4da;
-      --border: rgba(24, 24, 27, 0.09);
-      --border-strong: rgba(24, 24, 27, 0.16);
-      --text: #18181b;
-      --text-secondary: #52525b;
-      --text-muted: #78716c;
-      --accent: #0f766e;
-      --accent-soft: rgba(15, 118, 110, 0.10);
-      --accent-border: rgba(15, 118, 110, 0.28);
-      --dot-people: #0f766e;
-      --dot-pets: #d97706;
-      --dot-special: #7c3aed;
-      --shadow-sm: 0 2px 8px -2px rgba(24, 24, 27, 0.05), 0 1px 2px -1px rgba(24, 24, 27, 0.03);
-      --shadow-md: 0 12px 32px -8px rgba(24, 24, 27, 0.09), 0 4px 10px -3px rgba(24, 24, 27, 0.04);
-      --glass: rgba(246, 243, 238, 0.82);
-      --dock-bg: rgba(24, 24, 27, 0.92);
-      --dock-text: #a1a1aa;
-      --dock-active-bg: #ffffff;
-      --dock-active-text: #18181b;
-      --font-serif: "Fraunces", Georgia, serif;
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-      --radius-xl: 26px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --surface-subtle: #f8fafc;
+      --surface-pill: #eef2f5;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #0891b2;
+      --accent-soft: rgba(8, 145, 178, 0.12);
+      --accent-border: rgba(8, 145, 178, 0.35);
+      --dot-people: #0891b2;
+      --dot-pets: #f59e0b;
+      --dot-special: #8b5cf6;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
     }
 
     html.dark {
       --bg: #000000;
-      --bg-mesh: radial-gradient(at 20% 0%, rgba(30, 30, 34, 0.45) 0px, transparent 55%);
-      --surface: #0e0e10;
-      --surface-elevated: #141417;
-      --surface-subtle: #18181c;
-      --surface-pill: #202026;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text: #fafafa;
-      --text-secondary: #d4d4d8;
-      --text-muted: #8e8e98;
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.6);
-      --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.85);
-      --glass: rgba(0, 0, 0, 0.82);
-      --dock-bg: rgba(22, 22, 26, 0.94);
-      --dock-text: #8e8e98;
-      --dock-active-bg: #27272e;
-      --dock-active-text: #ffffff;
+      --surface: #111315;
+      --surface-subtle: #181b1e;
+      --surface-pill: #1e2226;
+      --border: #262b30;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
     }
 
     * {
@@ -75,39 +46,25 @@
       max-width: 100%;
       overflow-x: hidden;
       overscroll-behavior-x: none;
-      background-color: var(--bg);
-      background-image: var(--bg-mesh);
-      background-attachment: fixed;
+      background: var(--bg);
       color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.45;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.4;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
-      padding-bottom: 108px;
+      padding-bottom: 92px;
     }
 
-    /* Confetti & Streamers Canvas Overlay */
-    #celebrationCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 9999;
-    }
-
-    /* Editorial Top Header */
+    /* Header */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -118,7 +75,7 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
     }
 
@@ -141,7 +98,7 @@
       height: 10px;
       border-radius: 9999px;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      box-shadow: 0 0 8px var(--accent);
       animation: daycountCorePulse 3.6s ease-in-out infinite;
     }
 
@@ -150,7 +107,7 @@
       position: absolute;
       inset: 0;
       border-radius: 9999px;
-      border: 1.5px solid var(--accent);
+      border: 2px solid var(--accent);
       opacity: 0;
       animation: daycountRingPulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
@@ -161,8 +118,8 @@
         opacity: 1;
       }
       22% {
-        transform: scale(1.26);
-        opacity: 0.9;
+        transform: scale(1.24);
+        opacity: 0.88;
       }
     }
 
@@ -172,7 +129,7 @@
         opacity: 0.85;
       }
       38%, 100% {
-        transform: scale(1.45);
+        transform: scale(1.42);
         opacity: 0;
       }
     }
@@ -181,13 +138,11 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      font-family: var(--font-serif);
-      font-size: 23px;
-      font-weight: 700;
-      font-variation-settings: "opsz" 32, "SOFT" 50;
-      letter-spacing: -0.03em;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin: 0;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 10px;
       animation: daycountTitlePulse 3.6s ease-in-out infinite;
     }
@@ -197,7 +152,7 @@
       position: absolute;
       inset: -2px;
       border-radius: 12px;
-      border: 1.5px solid var(--accent);
+      border: 2px solid var(--accent);
       opacity: 0;
       pointer-events: none;
       animation: daycountTitleRingPulse 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
@@ -209,8 +164,8 @@
         text-shadow: 0 0 0 transparent;
       }
       68% {
-        transform: scale(1.05);
-        text-shadow: 0 0 14px var(--accent-border);
+        transform: scale(1.06);
+        text-shadow: 0 0 12px var(--accent-border);
       }
     }
 
@@ -224,7 +179,7 @@
         opacity: 0.85;
       }
       85%, 100% {
-        transform: scale(1.14, 1.28);
+        transform: scale(1.16, 1.32);
         opacity: 0;
       }
     }
@@ -240,38 +195,35 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 36px;
+      height: 38px;
       padding: 0 13px;
       border-radius: 9999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
     }
 
     .btn-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 9999px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text-secondary);
+      color: var(--text-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       padding: 0;
       flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
     }
 
     .btn-icon svg {
-      width: 17px;
-      height: 17px;
+      width: 19px;
+      height: 19px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.9;
@@ -279,62 +231,70 @@
       stroke-linejoin: round;
     }
 
-    .btn-icon:active, .btn-pill:active {
-      transform: scale(0.96);
+    .btn-icon:hover {
+      background: var(--surface-pill);
+      color: var(--text);
     }
 
     .container {
       width: 100%;
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 16px 16px 24px;
+      padding: 14px 14px 20px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      padding: 18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
       margin-bottom: 14px;
       min-width: 0;
     }
 
-    /* Editorial Spotlight Hero Card */
+    /* Hero Card — Distinct Spotlight Design */
     .hero-card {
       position: relative;
       overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      padding: 22px 20px 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-md);
+      background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 72%, #090d16) 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 22px;
+      padding: 20px 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px -8px color-mix(in srgb, var(--accent) 55%, transparent),
+                  0 4px 10px -2px rgba(15, 23, 42, 0.12);
       cursor: pointer;
-      transition: transform 0.15s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .hero-card:active {
+      transform: scale(0.99);
     }
 
     .hero-card::before {
       content: "";
       position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 95% 15%, var(--accent-soft) 0%, transparent 62%);
+      top: -48px;
+      right: -36px;
+      width: 170px;
+      height: 170px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
       pointer-events: none;
     }
 
     .hero-card::after {
       content: "";
       position: absolute;
-      left: 0;
-      top: 18px;
-      bottom: 18px;
-      width: 4px;
-      border-radius: 0 4px 4px 0;
-      background: var(--accent);
-    }
-
-    .hero-card:active {
-      transform: scale(0.99);
+      bottom: -60px;
+      left: -30px;
+      width: 150px;
+      height: 150px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
     }
 
     .hero-top {
@@ -344,7 +304,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding-left: 6px;
     }
 
     .hero-left {
@@ -356,30 +315,32 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px 9px;
+      border-radius: 9999px;
+      margin-bottom: 10px;
     }
 
     .hero-kicker-dot {
       width: 6px;
       height: 6px;
       border-radius: 9999px;
-      background: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 6px #ffffff;
     }
 
     .hero-name {
-      font-family: var(--font-serif);
-      font-size: 30px;
-      font-weight: 700;
-      font-variation-settings: "opsz" 48, "SOFT" 40;
+      font-size: 26px;
+      font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.1;
-      color: var(--text);
+      line-height: 1.15;
+      color: #ffffff;
       margin: 0;
       word-break: break-word;
     }
@@ -388,23 +349,33 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 13px;
+      gap: 6px;
+      font-size: 13.5px;
       font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 6px;
+    }
+
+    .hero-date-row svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      opacity: 0.9;
     }
 
     .hero-milestone-pill {
       display: inline-flex;
       align-items: center;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 9999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 11px;
+      background: rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -415,62 +386,57 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 88px;
-      padding: 14px 14px;
-      border-radius: 20px;
-      background: var(--accent);
-      color: #ffffff;
+      min-width: 82px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       text-align: center;
       flex-shrink: 0;
-      box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--accent) 65%, transparent);
     }
 
     .hero-countdown-num {
-      font-family: var(--font-serif);
-      font-size: 34px;
-      font-weight: 800;
-      line-height: 0.95;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
       letter-spacing: -0.03em;
       color: #ffffff;
     }
 
     .hero-countdown-num.is-today {
-      font-family: var(--font-sans);
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      font-size: 18px;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
     }
 
     .hero-countdown-unit {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: rgba(255, 255, 255, 0.9);
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .hero-empty {
       background: var(--surface);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-xl);
-      padding: 22px;
-      margin-bottom: 16px;
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
       text-align: center;
       color: var(--text-muted);
     }
 
     /* Alert Banner */
     .alert-banner {
-      background: var(--surface);
+      background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius-lg);
-      padding: 13px 15px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
     }
 
     .alert-header {
@@ -484,30 +450,29 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13.5px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--accent);
     }
 
     .alert-title svg {
-      width: 16px;
-      height: 16px;
+      width: 17px;
+      height: 17px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2.1;
+      stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
     .btn-xs {
-      padding: 5px 11px;
-      border-radius: 9999px;
+      padding: 4px 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface-subtle);
+      background: var(--surface);
       color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
     }
 
@@ -518,7 +483,7 @@
       gap: 10px;
       padding-top: 10px;
       margin-top: 10px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--accent-border);
     }
 
     .alert-item-info {
@@ -532,8 +497,6 @@
 
     .alert-item-name span {
       color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 12px;
     }
 
     .alert-item-date {
@@ -546,10 +509,9 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      background: var(--surface-pill);
       padding: 4px;
-      border-radius: 16px;
+      border-radius: 14px;
       margin-bottom: 12px;
     }
 
@@ -557,22 +519,21 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       padding: 8px 4px;
-      border-radius: 12px;
+      border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: all 0.15s ease;
     }
 
     .seg-btn.active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: var(--shadow-sm);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
     }
 
     /* Search & Sort */
@@ -580,50 +541,37 @@
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       min-width: 0;
     }
 
     .input, .select {
       width: 100%;
       min-width: 0;
-      padding: 10px 14px;
-      border-radius: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14px;
       outline: none;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .input:focus, .select:focus {
-      border-color: var(--accent);
     }
 
     .select {
       width: auto;
-      min-width: 116px;
-      font-weight: 600;
+      min-width: 112px;
     }
 
-    /* Editorial Entry Cards */
+    /* Entry Card */
     .entry-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      padding: 15px 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
       margin-bottom: 10px;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-
-    .entry-card.is-bday-today {
-      border-color: var(--accent-border);
-      background: linear-gradient(135deg, var(--surface) 60%, var(--accent-soft) 100%);
+      transition: transform 0.1s ease;
     }
 
     .entry-card:active {
@@ -633,29 +581,28 @@
     .entry-main {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
       min-width: 0;
     }
 
     .entry-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
       color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-serif);
-      font-size: 19px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       flex-shrink: 0;
     }
 
     .entry-avatar svg {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.85;
@@ -669,9 +616,8 @@
     }
 
     .entry-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: -0.015em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -692,11 +638,9 @@
     }
 
     .entry-days {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       color: var(--accent);
-      line-height: 1.15;
     }
 
     .entry-days.neutral {
@@ -704,11 +648,9 @@
     }
 
     .entry-meta-right {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .entry-footer {
@@ -716,23 +658,21 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 11px;
-      padding-top: 9px;
-      border-top: 1px dashed var(--border);
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
       font-size: 12px;
       color: var(--text-muted);
     }
 
     .entry-age-right {
       text-align: right;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 1.4;
+      line-height: 1.35;
       flex-shrink: 0;
     }
 
     .entry-age-total {
-      font-size: 10.5px;
+      font-size: 11px;
       opacity: 0.85;
     }
 
@@ -742,15 +682,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .cal-legend {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 12px;
-      font-weight: 600;
       color: var(--text-muted);
       flex-wrap: wrap;
     }
@@ -769,7 +708,7 @@
     }
 
     .cal-scroll {
-      height: calc(100vh - 216px);
+      height: calc(100vh - 210px);
       min-height: 420px;
       overflow-y: auto;
       padding-right: 2px;
@@ -779,45 +718,43 @@
     .cal-month-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px;
+      border-radius: var(--radius);
+      padding: 12px;
       margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow);
     }
 
     .cal-month-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .cal-month-title {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
     }
 
     .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       text-align: center;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 3px;
     }
 
     .cal-cell {
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
+      border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text);
@@ -828,9 +765,8 @@
       gap: 3px;
       padding: 2px;
       cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
     }
 
     .cal-cell.empty {
@@ -839,37 +775,31 @@
 
     .cal-cell.today {
       border-color: var(--accent);
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
     }
 
-    .cal-cell.today .dot {
-      background: #ffffff !important;
-    }
-
-    .cal-cell.has-events:not(.today) {
+    .cal-cell.has-events {
       background: var(--surface-subtle);
-      border-color: var(--border);
-      font-weight: 700;
     }
 
     .cal-dots {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 2.5px;
+      gap: 2px;
       height: 6px;
     }
 
-    /* Tactile Calculator Check Tab */
+    /* Calculator Check Tab */
     .calc-shell {
       background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-md);
-      padding: 16px;
-      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      margin-bottom: 14px;
     }
 
     .calc-header {
@@ -877,13 +807,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .calc-title {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       margin: 0;
     }
 
@@ -891,80 +820,75 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 4px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      background: var(--surface-pill);
       padding: 4px;
-      border-radius: 14px;
-      margin-bottom: 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
     }
 
     .calc-mode-btn {
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-family: var(--font-sans);
       font-size: 12.5px;
       font-weight: 700;
-      padding: 8px 6px;
-      border-radius: 10px;
+      padding: 7px 6px;
+      border-radius: 9px;
       cursor: pointer;
     }
 
     .calc-mode-btn.active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
     }
 
     .calc-ac-btn {
       padding: 6px 12px;
-      border-radius: 9999px;
-      border: 1px solid rgba(220, 38, 38, 0.3);
-      background: rgba(220, 38, 38, 0.08);
-      color: #dc2626;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
       cursor: pointer;
     }
 
     .calc-ac-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
 
     .calc-display {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 14px;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
     }
 
     .calc-display-kicker {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .calc-display-main {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-weight: 700;
+      font-size: 21px;
+      font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
-      line-height: 1.2;
+      line-height: 1.25;
       word-break: break-word;
     }
 
     .calc-display-sub {
       font-size: 13px;
       color: var(--text-muted);
-      margin-top: 5px;
+      margin-top: 4px;
       font-weight: 600;
     }
 
@@ -972,23 +896,22 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
     .calc-metric-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 6px;
+      border-radius: 10px;
+      padding: 7px 8px;
       text-align: center;
     }
 
     .calc-metric-val {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 800;
       color: var(--text);
     }
 
@@ -996,7 +919,7 @@
       font-size: 10.5px;
       color: var(--text-muted);
       font-weight: 600;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .calc-vs-grid {
@@ -1004,20 +927,20 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
     }
 
     .calc-vs-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 11px;
+      border-radius: 12px;
+      padding: 9px 10px;
       min-width: 0;
     }
 
     .calc-vs-name {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--text);
       white-space: nowrap;
@@ -1032,11 +955,10 @@
     }
 
     .calc-vs-age {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--accent);
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     .calc-field-row {
@@ -1047,13 +969,12 @@
     }
 
     .calc-clear-field {
-      height: 41px;
-      padding: 0 12px;
-      border-radius: 14px;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface-subtle);
+      background: var(--surface-pill);
       color: var(--text-muted);
-      font-family: var(--font-sans);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -1067,78 +988,58 @@
     .calc-keypad {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-top: 12px;
+      gap: 6px;
+      margin-top: 10px;
     }
 
     .calc-key {
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
-      border-radius: 13px;
-      padding: 11px 4px;
-      font-family: var(--font-mono);
-      font-size: 12px;
+      border-radius: 12px;
+      padding: 10px 4px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-      transition: transform 0.1s ease;
     }
 
     .calc-key:active {
-      transform: scale(0.96);
+      transform: scale(0.97);
     }
 
     .calc-key.accent {
       background: var(--accent-soft);
       border-color: var(--accent-border);
       color: var(--accent);
-      font-family: var(--font-sans);
-      font-size: 13px;
     }
 
     .calc-key.danger {
-      background: rgba(220, 38, 38, 0.08);
-      border-color: rgba(220, 38, 38, 0.3);
-      color: #dc2626;
-      font-family: var(--font-sans);
-      font-size: 13px;
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #ef4444;
     }
 
-    /* Floating Pill Bottom Dock */
-    .bottom-nav-wrap {
+    /* Bottom Navigation */
+    .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 40;
-      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
-      pointer-events: none;
-      display: flex;
-      justify-content: center;
-    }
-
-    .bottom-nav {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 480px;
-      background: var(--dock-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 26px;
-      padding: 6px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.35);
+      gap: 8px;
     }
 
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 3px;
+      gap: 4px;
       flex: 1;
       min-width: 0;
     }
@@ -1147,25 +1048,23 @@
       position: relative;
       border: none;
       background: transparent;
-      color: var(--dock-text);
-      border-radius: 18px;
+      color: var(--text-muted);
+      border-radius: 12px;
       padding: 7px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      font-family: var(--font-sans);
-      font-size: 10.5px;
+      gap: 4px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       min-width: 0;
-      transition: all 0.15s ease;
     }
 
     .nav-btn svg {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       stroke: currentColor;
       fill: none;
       stroke-width: 1.9;
@@ -1174,24 +1073,23 @@
     }
 
     .nav-btn.active {
-      background: var(--dock-active-bg);
-      color: var(--dock-active-text);
+      background: var(--surface-pill);
+      color: var(--text);
       font-weight: 700;
     }
 
     .nav-badge {
       position: absolute;
       top: 4px;
-      right: 20%;
+      right: 22%;
       min-width: 16px;
       height: 16px;
       padding: 0 4px;
       border-radius: 9999px;
       background: var(--accent);
       color: #ffffff;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1200,7 +1098,7 @@
     .fab-add {
       width: 48px;
       height: 48px;
-      border-radius: 20px;
+      border-radius: 14px;
       border: none;
       background: var(--accent);
       color: #ffffff;
@@ -1209,11 +1107,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--accent) 75%, transparent);
-    }
-
-    .fab-add:active {
-      transform: scale(0.94);
+      box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3);
     }
 
     .fab-add svg {
@@ -1221,7 +1115,7 @@
       height: 22px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2.4;
+      stroke-width: 2.3;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -1231,9 +1125,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(9, 9, 11, 0.6);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1256,72 +1148,67 @@
       max-height: 88vh;
       overflow-y: auto;
       background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 26px;
-      padding: 20px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-title {
-      font-family: var(--font-serif);
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 800;
       margin: 0;
     }
 
     .form-group {
-      margin-bottom: 13px;
+      margin-bottom: 12px;
     }
 
     .label {
       display: block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.02em;
       color: var(--text-muted);
       margin-bottom: 5px;
     }
 
     .btn-primary {
       width: 100%;
-      padding: 12px 16px;
-      border-radius: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
       border: none;
       background: var(--accent);
       color: #ffffff;
-      font-family: var(--font-sans);
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .btn-secondary {
-      padding: 9px 13px;
-      border-radius: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
     }
 
     .btn-danger {
-      padding: 10px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(220, 38, 38, 0.35);
-      background: rgba(220, 38, 38, 0.1);
-      color: #dc2626;
-      font-family: var(--font-sans);
-      font-size: 13.5px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -1333,8 +1220,8 @@
     }
 
     .swatch {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 9999px;
       border: 3px solid transparent;
       cursor: pointer;
@@ -1350,20 +1237,19 @@
 
     .toast {
       position: fixed;
-      top: 72px;
+      top: 68px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 80;
       background: var(--text);
       color: var(--surface);
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 9999px;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      box-shadow: var(--shadow-md);
     }
 
     .toast.show {
@@ -1372,8 +1258,6 @@
   </style>
 </head>
 <body>
-  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
-
   <header class="topbar">
     <div class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
@@ -1381,7 +1265,7 @@
     </div>
     <div class="topbar-actions">
       <button type="button" class="btn-pill" id="btnOpenBackup">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M7 10l5-5 5 5"></path>
           <path d="M12 5v14"></path>
           <path d="M17 14l-5 5-5-5" opacity="0.45"></path>
@@ -1411,4 +1295,2344 @@
       <div id="alertBannerContainer"></div>
 
       <div class="seg-bar" id="categoryTabs">
-        <button type="button" class="seg-btn active" data-
+        <button type="button" class="seg-btn active" data-cat="all">All (0)</button>
+        <button type="button" class="seg-btn" data-cat="person">People</button>
+        <button type="button" class="seg-btn" data-cat="pet">Pets</button>
+        <button type="button" class="seg-btn" data-cat="special">Special</button>
+      </div>
+
+      <div class="filter-row">
+        <input type="search" class="input" id="searchInput" placeholder="Search..." />
+        <select class="select" id="sortSelect">
+          <option value="soonest">Soonest</option>
+          <option value="name">Name A–Z</option>
+          <option value="age">Oldest First</option>
+        </select>
+      </div>
+
+      <div id="directoryList"></div>
+    </section>
+
+    <!-- CALENDAR VIEW -->
+    <section id="viewCalendar" class="hidden">
+      <div class="cal-toolbar">
+        <div class="cal-legend">
+          <span class="legend-item"><span class="dot" style="background: var(--dot-people)"></span>People</span>
+          <span class="legend-item"><span class="dot" style="background: var(--dot-pets)"></span>Pets</span>
+          <span class="legend-item"><span class="dot" style="background: var(--dot-special)"></span>Special</span>
+        </div>
+        <button type="button" class="btn-xs" id="btnCalToday">Today</button>
+      </div>
+      <div class="cal-scroll" id="calScrollContainer"></div>
+    </section>
+
+    <!-- ALERTS VIEW -->
+    <section id="viewAlerts" class="hidden">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <h2 style="margin:0;font-size:17px;font-weight:800;">Upcoming Alerts</h2>
+          <button type="button" class="btn-xs" id="btnResetDismissed">Reset Dismissed</button>
+        </div>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--text-muted);">
+          Showing events within your configured alert window (<span id="alertWindowLabel">7</span> days).
+        </p>
+        <div id="alertsList"></div>
+      </div>
+    </section>
+
+    <!-- CHECK VIEW (DATE & AGE CALCULATOR) -->
+    <section id="viewCheck" class="hidden">
+      <div class="calc-shell">
+        <div class="calc-header">
+          <h2 class="calc-title">Date & Age Calculator</h2>
+          <button type="button" class="calc-ac-btn" id="btnCalcClearAll" title="Clear All Fields">AC · Clear</button>
+        </div>
+
+        <div class="calc-mode-bar" id="calcModeTabs">
+          <button type="button" class="calc-mode-btn active" data-calc-mode="date">Date & Age Check</button>
+          <button type="button" class="calc-mode-btn" data-calc-mode="compare">Compare Two People</button>
+        </div>
+
+        <div id="checkDisplayScreen" class="calc-display"></div>
+
+        <!-- MODE 1: DATE & AGE CHECK -->
+        <div id="calcSingleModeFields">
+          <div class="form-group">
+            <label class="label" for="checkPersonSelect">1. Person / Pet / Event (Optional)</label>
+            <div class="calc-field-row">
+              <select class="input" id="checkPersonSelect">
+                <option value="">— None (Compare Any Two Dates) —</option>
+              </select>
+              <button type="button" class="calc-clear-field" id="btnClearPerson" title="Clear Person">Clear</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="label" for="checkSearchInput">Or Filter / Search Name</label>
+            <div class="calc-field-row">
+              <input type="text" class="input" id="checkSearchInput" placeholder="Type name to filter..." />
+              <button type="button" class="calc-clear-field" id="btnClearSearch" title="Clear Search">Clear</button>
+            </div>
+          </div>
+
+          <div class="form-group" id="checkFromDateGroup">
+            <label class="label" for="checkFromDateInput">2. Start / Birth Date</label>
+            <div class="calc-field-row">
+              <input type="date" class="input" id="checkFromDateInput" />
+              <button type="button" class="calc-clear-field" id="btnClearFromDate" title="Clear Start Date">Clear</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="label" for="checkDateInput">3. Target Date (Past or Future)</label>
+            <div class="calc-field-row">
+              <input type="date" class="input" id="checkDateInput" />
+              <button type="button" class="calc-clear-field" id="btnClearTargetDate" title="Clear Target Date">Clear</button>
+            </div>
+          </div>
+
+          <div class="calc-keypad">
+            <button type="button" class="calc-key" data-calc-step="-365">-1 Yr</button>
+            <button type="button" class="calc-key" data-calc-step="-30">-30d</button>
+            <button type="button" class="calc-key" data-calc-step="-7">-7d</button>
+            <button type="button" class="calc-key" data-calc-step="-1">-1d</button>
+            <button type="button" class="calc-key" data-calc-step="1">+1d</button>
+            <button type="button" class="calc-key" data-calc-step="7">+7d</button>
+            <button type="button" class="calc-key" data-calc-step="30">+30d</button>
+            <button type="button" class="calc-key" data-calc-step="365">+1 Yr</button>
+            <button type="button" class="calc-key accent" id="btnCalcToday" style="grid-column: span 2;">Today</button>
+            <button type="button" class="calc-key danger" id="btnCalcKeypadClear" style="grid-column: span 2;">Clear All (AC)</button>
+          </div>
+        </div>
+
+        <!-- MODE 2: COMPARE TWO PEOPLE -->
+        <div id="calcCompareModeFields" class="hidden">
+          <div class="form-group">
+            <label class="label" for="checkComparePersonA">1. First Person / Pet</label>
+            <div class="calc-field-row">
+              <select class="input" id="checkComparePersonA">
+                <option value="">— Select First Person or Pet —</option>
+              </select>
+              <button type="button" class="calc-clear-field" id="btnClearCompareA" title="Clear First Person">Clear</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="label" for="checkComparePersonB">2. Second Person / Pet</label>
+            <div class="calc-field-row">
+              <select class="input" id="checkComparePersonB">
+                <option value="">— Select Second Person or Pet —</option>
+              </select>
+              <button type="button" class="calc-clear-field" id="btnClearCompareB" title="Clear Second Person">Clear</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="label" for="checkCompareRefDate">3. Reference Date (Optional — Defaults to Today)</label>
+            <div class="calc-field-row">
+              <input type="date" class="input" id="checkCompareRefDate" />
+              <button type="button" class="calc-clear-field" id="btnClearCompareRefDate" title="Clear Reference Date">Clear</button>
+            </div>
+          </div>
+
+          <div class="calc-keypad">
+            <button type="button" class="calc-key accent" id="btnSwapComparePeople" style="grid-column: span 2;">⇅ Swap People</button>
+            <button type="button" class="calc-key danger" id="btnClearCompareAll" style="grid-column: span 2;">Clear All (AC)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="checkDirectoryCard">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="font-size:13px;font-weight:800;" id="checkListHeader">Directory Ages on Target Date</div>
+        </div>
+        <div id="checkResultsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <div class="nav-tabs">
+      <button type="button" class="nav-btn active" data-tab="directory">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>Directory</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="calendar">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Calendar</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="alerts">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span class="nav-badge hidden" id="navAlertBadge">0</span>
+        <span>Alerts</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="check">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+          <line x1="8" y1="6" x2="16" y2="6"></line>
+          <line x1="8" y1="10" x2="10" y2="10"></line>
+          <line x1="14" y1="10" x2="16" y2="10"></line>
+          <line x1="8" y1="14" x2="10" y2="14"></line>
+          <line x1="14" y1="14" x2="16" y2="14"></line>
+          <line x1="8" y1="18" x2="10" y2="18"></line>
+          <line x1="14" y1="18" x2="16" y2="18"></line>
+        </svg>
+        <span>Check</span>
+      </button>
+    </div>
+    <button type="button" class="fab-add" id="btnOpenAdd" aria-label="Add Entry">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+  </nav>
+
+  <!-- ADD / EDIT MODAL -->
+  <div class="modal-backdrop" id="entryModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="entryModalTitle">Add Entry</h3>
+        <button type="button" class="btn-icon" data-close="entryModalBackdrop" aria-label="Close">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="entryForm">
+        <input type="hidden" id="entryId" />
+        <div class="form-group">
+          <label class="label" for="entryName">Name / Event Title</label>
+          <input type="text" class="input" id="entryName" required placeholder="e.g. Mia Jessica or Labour Day" />
+        </div>
+        <div class="form-group">
+          <label class="label" for="entryCategory">Category</label>
+          <select class="input" id="entryCategory">
+            <option value="person">Person (Birthday / Age)</option>
+            <option value="pet">Pet (Birthday / Age)</option>
+            <option value="special">Special / Holiday / Event</option>
+          </select>
+        </div>
+        <div id="petOptionsGroup" class="form-group hidden">
+          <label class="label" for="entryPetType">Pet Type</label>
+          <select class="input" id="entryPetType">
+            <option value="other">Other Pet</option>
+            <option value="dog">Dog (Show Dog Years)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label" for="entryRuleType">Date Rule</label>
+          <select class="input" id="entryRuleType">
+            <option value="fixed">Fixed Calendar Date</option>
+            <option value="nth_weekday">Floating: Nth Weekday of Month</option>
+            <option value="easter_offset">Floating: Easter-Relative Offset</option>
+          </select>
+        </div>
+
+        <div id="ruleFixedFields" class="form-group">
+          <label class="label" for="entryDate">Date (Birth Date or Event Date)</label>
+          <input type="date" class="input" id="entryDate" />
+          <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;">
+            <input type="checkbox" id="entryHasBirthYear" checked />
+            <span>Track age / years elapsed (uncheck for annual recurring holiday)</span>
+          </label>
+        </div>
+
+        <div id="ruleNthFields" class="hidden">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;" class="form-group">
+            <div>
+              <label class="label" for="entryNth">Which</label>
+              <select class="input" id="entryNth">
+                <option value="1">1st</option>
+                <option value="2">2nd</option>
+                <option value="3">3rd</option>
+                <option value="4">4th</option>
+                <option value="-1">Last</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="entryWeekday">Weekday</label>
+              <select class="input" id="entryWeekday">
+                <option value="0">Sunday</option>
+                <option value="1">Monday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+                <option value="6">Saturday</option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="entryMonth">Month</label>
+              <select class="input" id="entryMonth">
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="ruleEasterFields" class="hidden form-group">
+          <label class="label" for="entryEasterOffset">Days Offset from Easter Sunday (e.g. -2 for Good Friday, 1 for Easter Monday)</label>
+          <input type="number" class="input" id="entryEasterOffset" value="0" />
+        </div>
+
+        <div class="form-group">
+          <label class="label" for="entryNotes">Notes / Subtitle (Optional)</label>
+          <input type="text" class="input" id="entryNotes" placeholder="Optional note or observance rule" />
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button type="button" class="btn-danger hidden" id="btnDeleteEntry">Delete</button>
+          <button type="submit" class="btn-primary">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DAY DETAILS DRAWER MODAL -->
+  <div class="modal-backdrop" id="dayModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="dayModalTitle">Date Details</h3>
+        <button type="button" class="btn-icon" data-close="dayModalBackdrop" aria-label="Close">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div id="dayModalList" style="margin-bottom:14px;"></div>
+      <button type="button" class="btn-primary" id="btnAddOnDay">+ Add Event on This Date</button>
+    </div>
+  </div>
+
+  <!-- BACKUP & RECOVERY MODAL -->
+  <div class="modal-backdrop" id="backupModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Backup, Import & Recovery</h3>
+        <button type="button" class="btn-icon" data-close="backupModalBackdrop" aria-label="Close">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label class="label">Export Data</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="btnExportJson">Download JSON</button>
+          <button type="button" class="btn-secondary" id="btnExportCsv">Download CSV</button>
+          <button type="button" class="btn-secondary" id="btnExportIcs">Download .ICS</button>
+          <button type="button" class="btn-secondary" id="btnCopyJson">Copy JSON</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="label">Import File (.json, .csv, .ics)</label>
+        <input type="file" class="input" id="importFileInput" accept=".json,.csv,.txt,.ics" />
+      </div>
+
+      <div class="form-group">
+        <label class="label" for="importPasteBox">Or Paste JSON / CSV / Lines (Name, YYYY-MM-DD)</label>
+        <textarea class="input" id="importPasteBox" rows="4" placeholder='Paste JSON array or lines like: Mia Jessica, 2020-12-16'></textarea>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px;">
+          <select class="select" id="importModeSelect">
+            <option value="merge">Merge (Keep Existing)</option>
+            <option value="replace">Replace All</option>
+          </select>
+          <button type="button" class="btn-primary" style="width:auto;flex:1;" id="btnRunImport">Import Data</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="border-top:1px solid var(--border);padding-top:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <label class="label" style="margin:0;">Browser Storage Recovery Scanner</label>
+          <button type="button" class="btn-xs" id="btnScanStorage">Scan Storage</button>
+        </div>
+        <div id="storageScanResults" style="font-size:12.5px;color:var(--text-muted);">
+          Tap Scan Storage to inspect all saved browser keys on this domain.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settingsModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Settings</h3>
+        <button type="button" class="btn-icon" data-close="settingsModalBackdrop" aria-label="Close">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label class="label">Accent Colour</label>
+        <div class="swatch-row" id="accentSwatches">
+          <button type="button" class="swatch" data-color="#0891b2" style="background:#0891b2;" title="Teal"></button>
+          <button type="button" class="swatch" data-color="#ff6b00" style="background:#ff6b00;" title="Orange"></button>
+          <button type="button" class="swatch" data-color="#4f46e5" style="background:#4f46e5;" title="Indigo"></button>
+          <button type="button" class="swatch" data-color="#059669" style="background:#059669;" title="Emerald"></button>
+          <button type="button" class="swatch" data-color="#e11d48" style="background:#e11d48;" title="Rose"></button>
+          <button type="button" class="swatch" data-color="#7c3aed" style="background:#7c3aed;" title="Violet"></button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="label" for="alertLeadDaysInput">Alert Window (Days Ahead)</label>
+        <input type="number" class="input" id="alertLeadDaysInput" min="0" max="60" value="7" />
+      </div>
+
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;">
+          <input type="checkbox" id="showVicHolidaysCheck" checked />
+          <span>Show Victorian (VIC) Public Holidays</span>
+        </label>
+        <button type="button" class="btn-secondary" style="margin-top:8px;width:100%;" id="btnRestoreVicHolidays">
+          Restore Missing VIC Public Holidays
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;">
+          <input type="checkbox" id="showVicTermsCheck" checked />
+          <span>Show Victorian (VIC) School Terms</span>
+        </label>
+        <button type="button" class="btn-secondary" style="margin-top:8px;width:100%;" id="btnRestoreVicTerms">
+          Restore Missing VIC School Terms
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "daycount_entries_v1";
+      const SETTINGS_KEY = "daycount_settings_v1";
+
+      const VIC_HOLIDAYS = [
+        { id: "vic_nyd", name: "New Year's Day", category: "special", ruleType: "fixed", month: 1, day: 1, observedWeekend: true, notes: "1 January" },
+        { id: "vic_aus", name: "Australia Day", category: "special", ruleType: "fixed", month: 1, day: 26, observedWeekend: true, notes: "26 January" },
+        { id: "vic_labour", name: "Labour Day", category: "special", ruleType: "nth_weekday", nth: 2, weekday: 1, month: 3, notes: "2nd Monday in March" },
+        { id: "vic_gf", name: "Good Friday", category: "special", ruleType: "easter_offset", offset: -2, notes: "Friday before Easter Sunday" },
+        { id: "vic_esat", name: "Saturday before Easter Sunday", category: "special", ruleType: "easter_offset", offset: -1, notes: "Easter Saturday" },
+        { id: "vic_esun", name: "Easter Sunday", category: "special", ruleType: "easter_offset", offset: 0, notes: "Easter Sunday" },
+        { id: "vic_emon", name: "Easter Monday", category: "special", ruleType: "easter_offset", offset: 1, notes: "Monday after Easter Sunday" },
+        { id: "vic_anzac", name: "ANZAC Day", category: "special", ruleType: "fixed", month: 4, day: 25, observedWeekend: false, notes: "25 April" },
+        { id: "vic_kings", name: "King's Birthday", category: "special", ruleType: "nth_weekday", nth: 2, weekday: 1, month: 6, notes: "2nd Monday in June" },
+        { id: "vic_afl", name: "Friday before the AFL Grand Final", category: "special", ruleType: "nth_weekday", nth: -1, weekday: 5, month: 9, notes: "Last Friday in September" },
+        { id: "vic_cup", name: "Melbourne Cup Day", category: "special", ruleType: "nth_weekday", nth: 1, weekday: 2, month: 11, notes: "1st Tuesday in November" },
+        { id: "vic_xmas", name: "Christmas Day", category: "special", ruleType: "fixed", month: 12, day: 25, observedWeekend: false, notes: "25 December" },
+        { id: "vic_boxing", name: "Boxing Day", category: "special", ruleType: "fixed", month: 12, day: 26, observedWeekend: true, notes: "26 Dec (observed Mon/Tue if weekend)" }
+      ];
+
+      // Official Victorian Government school term dates (2025–2030)
+      const VIC_SCHOOL_TERM_DATES = {
+        2025: {
+          t1_start: "2025-01-28", t1_end: "2025-04-04",
+          t2_start: "2025-04-22", t2_end: "2025-07-04",
+          t3_start: "2025-07-21", t3_end: "2025-09-19",
+          t4_start: "2025-10-06", t4_end: "2025-12-19"
+        },
+        2026: {
+          t1_start: "2026-01-27", t1_end: "2026-04-02",
+          t2_start: "2026-04-20", t2_end: "2026-06-26",
+          t3_start: "2026-07-13", t3_end: "2026-09-18",
+          t4_start: "2026-10-05", t4_end: "2026-12-18"
+        },
+        2027: {
+          t1_start: "2027-01-27", t1_end: "2027-03-25",
+          t2_start: "2027-04-12", t2_end: "2027-06-25",
+          t3_start: "2027-07-12", t3_end: "2027-09-17",
+          t4_start: "2027-10-04", t4_end: "2027-12-17"
+        },
+        2028: {
+          t1_start: "2028-01-27", t1_end: "2028-03-31",
+          t2_start: "2028-04-18", t2_end: "2028-06-30",
+          t3_start: "2028-07-17", t3_end: "2028-09-22",
+          t4_start: "2028-10-09", t4_end: "2028-12-21"
+        },
+        2029: {
+          t1_start: "2029-01-29", t1_end: "2029-03-29",
+          t2_start: "2029-04-16", t2_end: "2029-06-29",
+          t3_start: "2029-07-16", t3_end: "2029-09-21",
+          t4_start: "2029-10-08", t4_end: "2029-12-21"
+        },
+        2030: {
+          t1_start: "2030-01-29", t1_end: "2030-04-05",
+          t2_start: "2030-04-23", t2_end: "2030-06-28",
+          t3_start: "2030-07-15", t3_end: "2030-09-20",
+          t4_start: "2030-10-07", t4_end: "2030-12-20"
+        }
+      };
+
+      const VIC_SCHOOL_TERMS = [
+        { id: "vic_term_1_start", name: "Term 1 Starts (VIC)", category: "special", ruleType: "vic_term", termKey: "t1_start", notes: "VIC Government Schools · Term 1 begins" },
+        { id: "vic_term_1_end", name: "Term 1 Ends (VIC)", category: "special", ruleType: "vic_term", termKey: "t1_end", notes: "VIC Government Schools · Autumn holidays begin" },
+        { id: "vic_term_2_start", name: "Term 2 Starts (VIC)", category: "special", ruleType: "vic_term", termKey: "t2_start", notes: "VIC Government Schools · Term 2 begins" },
+        { id: "vic_term_2_end", name: "Term 2 Ends (VIC)", category: "special", ruleType: "vic_term", termKey: "t2_end", notes: "VIC Government Schools · Winter holidays begin" },
+        { id: "vic_term_3_start", name: "Term 3 Starts (VIC)", category: "special", ruleType: "vic_term", termKey: "t3_start", notes: "VIC Government Schools · Term 3 begins" },
+        { id: "vic_term_3_end", name: "Term 3 Ends (VIC)", category: "special", ruleType: "vic_term", termKey: "t3_end", notes: "VIC Government Schools · Spring holidays begin" },
+        { id: "vic_term_4_start", name: "Term 4 Starts (VIC)", category: "special", ruleType: "vic_term", termKey: "t4_start", notes: "VIC Government Schools · Term 4 begins" },
+        { id: "vic_term_4_end", name: "Term 4 Ends (VIC)", category: "special", ruleType: "vic_term", termKey: "t4_end", notes: "VIC Government Schools · Summer holidays begin" }
+      ];
+
+      const ICON_STAR = `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`;
+      const ICON_PAW = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="4" r="2"></circle><circle cx="18" cy="8" r="2"></circle><circle cx="20" cy="16" r="2"></circle><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"></path></svg>`;
+      const ICON_BELL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>`;
+      const ICON_MOON = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+      const ICON_SUN = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+
+      const EVENT_ICONS = {
+        christmas_tree: `<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 6 9 10 9 5 15 9 15 4 20 20 20 15 15 19 15 14 9 18 9 12 2"></polygon><line x1="12" y1="20" x2="12" y2="23"></line></svg>`,
+        present: `<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5" rx="1"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>`,
+        fireworks: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="1.2"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="13" x2="12" y2="16"></line><line x1="5" y1="9" x2="8" y2="9"></line><line x1="16" y1="9" x2="19" y2="9"></line><line x1="7.1" y1="4.1" x2="9.2" y2="6.2"></line><line x1="14.8" y1="11.8" x2="16.9" y2="13.9"></line><line x1="16.9" y1="4.1" x2="14.8" y2="6.2"></line><line x1="9.2" y1="11.8" x2="7.1" y2="13.9"></line><path d="M12 16c0 3-1.5 5-3 6"></path></svg>`,
+        australia_map: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l3-4 4 1 3-3 4 2 3 4-1 5-3 2-3-1-3 2-4-2-3-3z"></path><polygon points="18 19 19 21 17 21 18 19"></polygon></svg>`,
+        wrench: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>`,
+        cross: `<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"></line><line x1="7" y1="8" x2="17" y2="8"></line></svg>`,
+        easter_egg: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C8 3 5 9 5 14a7 7 0 0 0 14 0c0-5-3-11-7-11z"></path><polyline points="6 13 9 11 12 13 15 11 18 13"></polyline></svg>`,
+        bunny: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"></path><path d="M13 11V4a2 2 0 0 1 4 0v8"></path><circle cx="12" cy="15" r="5"></circle><circle cx="10.5" cy="14" r="0.6"></circle><circle cx="13.5" cy="14" r="0.6"></circle></svg>`,
+        sunrise: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 18a5 5 0 0 0-10 0"></path><line x1="12" y1="9" x2="12" y2="5"></line><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"></line><line x1="1" y1="18" x2="3" y2="18"></line><line x1="21" y1="18" x2="23" y2="18"></line><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"></line><line x1="2" y1="21" x2="22" y2="21"></line></svg>`,
+        poppy: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="2.2"></circle><path d="M12 4a3.5 3.5 0 0 1 3.2 4.9A3.5 3.5 0 0 1 13.8 15 3.5 3.5 0 0 1 10.2 15a3.5 3.5 0 0 1-1.4-6.1A3.5 3.5 0 0 1 12 4z"></path><line x1="12" y1="15.5" x2="12" y2="22"></line></svg>`,
+        crown: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l2-10 5 4 2-6 2 6 5-4 2 10H3z"></path><line x1="3" y1="20" x2="21" y2="20"></line></svg>`,
+        football: `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-35 12 12)"></ellipse><line x1="9.5" y1="13.5" x2="14.5" y2="10.5"></line><line x1="10.5" y1="11.5" x2="11.5" y2="13"></line><line x1="12.5" y1="10.5" x2="13.5" y2="12"></line></svg>`,
+        trophy: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"></path><path d="M6 6H3v2a3 3 0 0 0 3 3"></path><path d="M18 6h3v2a3 3 0 0 1-3 3"></path><line x1="12" y1="15" x2="12" y2="19"></line><line x1="8" y1="19" x2="16" y2="19"></line></svg>`,
+        school_bell: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path><line x1="12" y1="2" x2="12" y2="4"></line></svg>`,
+        backpack: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9z"></path><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"></path><rect x="9" y="13" width="6" height="5" rx="1"></rect></svg>`,
+        sun_umbrella: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13a9 9 0 0 1 18 0H3z"></path><path d="M12 13v6a2 2 0 0 1-4 0"></path><line x1="2" y1="21" x2="22" y2="21"></line></svg>`,
+        heart: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`,
+        cake: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h16v6H4z"></path><path d="M6 10h12v4H6z"></path><line x1="12" y1="6" x2="12" y2="10"></line><circle cx="12" cy="4.5" r="1"></circle></svg>`,
+        plane: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>`,
+        ghost: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10h.01"></path><path d="M15 10h.01"></path><path d="M12 2a8 8 0 0 0-8 8v11l3-2 2.5 2 2.5-2 2.5 2 2.5-2 3 2V10a8 8 0 0 0-8-8z"></path></svg>`,
+        flower: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="2.5"></circle><path d="M12 3a3 3 0 0 1 2.6 4.5A3 3 0 0 1 16 12a3 3 0 0 1-4 2.8A3 3 0 0 1 8 12a3 3 0 0 1 1.4-4.5A3 3 0 0 1 12 3z"></path><line x1="12" y1="15" x2="12" y2="21"></line></svg>`,
+        calendar_event: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><circle cx="12" cy="15" r="1.5"></circle></svg>`
+      };
+
+      function getEventLineIcon(entry) {
+        const id = (entry.id || "").toLowerCase();
+        const name = (entry.name || "").toLowerCase();
+
+        if (id === "vic_xmas" || name.includes("christmas")) return EVENT_ICONS.christmas_tree;
+        if (id === "vic_boxing" || name.includes("boxing day")) return EVENT_ICONS.present;
+        if (id === "vic_nyd" || name.includes("new year")) return EVENT_ICONS.fireworks;
+        if (id === "vic_aus" || name.includes("australia day")) return EVENT_ICONS.australia_map;
+        if (id === "vic_labour" || name.includes("labour day")) return EVENT_ICONS.wrench;
+        if (id === "vic_gf" || name.includes("good friday")) return EVENT_ICONS.cross;
+        if (id === "vic_esat" || name.includes("saturday before easter")) return EVENT_ICONS.easter_egg;
+        if (id === "vic_esun" || name === "easter sunday") return EVENT_ICONS.bunny;
+        if (id === "vic_emon" || name.includes("easter monday")) return EVENT_ICONS.sunrise;
+        if (id === "vic_anzac" || name.includes("anzac")) return EVENT_ICONS.poppy;
+        if (id === "vic_kings" || name.includes("king's birthday") || name.includes("queen's birthday")) return EVENT_ICONS.crown;
+        if (id === "vic_afl" || name.includes("afl") || name.includes("grand final") || name.includes("footy")) return EVENT_ICONS.football;
+        if (id === "vic_cup" || name.includes("melbourne cup") || name.includes("cup day")) return EVENT_ICONS.trophy;
+
+        if (id.startsWith("vic_term_") || name.includes("term ")) {
+          if (name.includes("ends")) return EVENT_ICONS.sun_umbrella;
+          return EVENT_ICONS.backpack;
+        }
+
+        if (name.includes("anniversary") || name.includes("wedding") || name.includes("valentine")) return EVENT_ICONS.heart;
+        if (name.includes("mother") || name.includes("father")) return EVENT_ICONS.flower;
+        if (name.includes("halloween")) return EVENT_ICONS.ghost;
+        if (name.includes("holiday") || name.includes("trip") || name.includes("flight") || name.includes("vacation")) return EVENT_ICONS.plane;
+        if (name.includes("birthday") || name.includes("party")) return EVENT_ICONS.cake;
+        if (name.includes("school")) return EVENT_ICONS.school_bell;
+
+        return EVENT_ICONS.calendar_event;
+      }
+
+      let state = {
+        entries: [],
+        settings: {
+          theme: "light",
+          accent: "#0891b2",
+          alertLeadDays: 7,
+          showVicHolidays: true,
+          showVicTerms: true,
+          dismissedAlerts: {}
+        },
+        activeTab: "directory",
+        activeCategory: "all",
+        searchQuery: "",
+        sortBy: "soonest",
+        alertBannerHidden: false,
+        selectedDayIso: null,
+        checkMode: "date",
+        checkSelectedId: "",
+        checkSearchQuery: "",
+        checkCompareIdA: "",
+        checkCompareIdB: ""
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      function startOfDay(d) {
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      }
+
+      function toIsoDate(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function parseIsoDate(str) {
+        if (!str || typeof str !== "string") return null;
+        const m = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return null;
+        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      }
+
+      function formatDaysLabel(days) {
+        if (days === 0) return "Today";
+        if (days === 1) return "1 day";
+        if (days === -1) return "1 day ago";
+        if (days < 0) return `${Math.abs(days)} days ago`;
+        return `${days} days`;
+      }
+
+      function formatFullDate(d) {
+        return d.toLocaleDateString("en-AU", {
+          weekday: "long",
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function formatShortDate(d) {
+        return d.toLocaleDateString("en-AU", {
+          day: "numeric",
+          month: "short"
+        });
+      }
+
+      function calculateDateSpan(fromDate, toDate) {
+        const d1 = startOfDay(fromDate);
+        const d2 = startOfDay(toDate);
+        const msPerDay = 86400000;
+        const totalDays = Math.round((d2 - d1) / msPerDay);
+        const absDays = Math.abs(totalDays);
+        const start = totalDays >= 0 ? d1 : d2;
+        const end = totalDays >= 0 ? d2 : d1;
+
+        let yrs = end.getFullYear() - start.getFullYear();
+        let mos = end.getMonth() - start.getMonth();
+        let dys = end.getDate() - start.getDate();
+
+        if (dys < 0) {
+          mos--;
+          const daysInPrevMonth = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+          dys += daysInPrevMonth;
+        }
+        if (mos < 0) {
+          yrs--;
+          mos += 12;
+        }
+
+        const weeks = Math.floor(absDays / 7);
+        const remDays = absDays % 7;
+
+        return {
+          totalDays,
+          absDays,
+          yrs,
+          mos,
+          dys,
+          weeks,
+          remDays,
+          breakdown: `${yrs}y • ${mos}m • ${dys === 1 ? "1 day" : `${dys} days`}`
+        };
+      }
+
+      function getEasterSunday(year) {
+        const a = year % 19;
+        const b = Math.floor(year / 100);
+        const c = year % 100;
+        const d = Math.floor(b / 4);
+        const e = b % 4;
+        const f = Math.floor((b + 8) / 25);
+        const g = Math.floor((b - f + 1) / 3);
+        const h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4);
+        const k = c % 4;
+        const l = (32 + 2 * e + 2 * i - h - k) % 7;
+        const m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const month = Math.floor((h + l - 7 * m + 114) / 31);
+        const day = ((h + l - 7 * m + 114) % 31) + 1;
+        return new Date(year, month - 1, day);
+      }
+
+      function getNthWeekdayOfMonth(year, month1Based, weekday, nth) {
+        if (nth > 0) {
+          const first = new Date(year, month1Based - 1, 1);
+          const diff = (weekday - first.getDay() + 7) % 7;
+          const day = 1 + diff + (nth - 1) * 7;
+          return new Date(year, month1Based - 1, day);
+        } else {
+          const last = new Date(year, month1Based, 0);
+          const diff = (last.getDay() - weekday + 7) % 7;
+          const day = last.getDate() - diff;
+          return new Date(year, month1Based - 1, day);
+        }
+      }
+
+      function resolveOccurrenceForYear(entry, year) {
+        if (entry.ruleType === "vic_term" && entry.termKey) {
+          const yrTable = VIC_SCHOOL_TERM_DATES[year] || VIC_SCHOOL_TERM_DATES[2026];
+          const iso = yrTable && yrTable[entry.termKey];
+          if (iso) {
+            const parsed = parseIsoDate(iso);
+            if (parsed) {
+              return new Date(year, parsed.getMonth(), parsed.getDate());
+            }
+          }
+        }
+        if (entry.ruleType === "nth_weekday") {
+          return getNthWeekdayOfMonth(year, Number(entry.month), Number(entry.weekday), Number(entry.nth));
+        }
+        if (entry.ruleType === "easter_offset") {
+          const easter = getEasterSunday(year);
+          return new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() + Number(entry.offset || 0));
+        }
+        let m = Number(entry.month);
+        let d = Number(entry.day);
+        if ((!m || !d) && entry.date) {
+          const parsed = parseIsoDate(entry.date);
+          if (parsed) {
+            m = parsed.getMonth() + 1;
+            d = parsed.getDate();
+          }
+        }
+        if (!m || !d) return new Date(year, 0, 1);
+        const dt = new Date(year, m - 1, d);
+        if (entry.observedWeekend) {
+          const dow = dt.getDay();
+          if (dow === 6) dt.setDate(dt.getDate() + 2);
+          else if (dow === 0) dt.setDate(dt.getDate() + 1);
+        }
+        return dt;
+      }
+
+      function computeDogYears(exactCalendarYears) {
+        if (exactCalendarYears <= 0) return 0;
+        if (exactCalendarYears <= 1) return exactCalendarYears * 15;
+        if (exactCalendarYears <= 2) return 15 + (exactCalendarYears - 1) * 9;
+        return 24 + (exactCalendarYears - 2) * 5;
+      }
+
+      function computeEntryMetrics(entry, refDate) {
+        const today = startOfDay(refDate || new Date());
+        const year = today.getFullYear();
+        let nextDate = resolveOccurrenceForYear(entry, year);
+        let prevDate = resolveOccurrenceForYear(entry, year - 1);
+
+        if (nextDate < today) {
+          prevDate = nextDate;
+          nextDate = resolveOccurrenceForYear(entry, year + 1);
+        }
+
+        const msPerDay = 86400000;
+        const daysUntil = Math.round((nextDate - today) / msPerDay);
+        const totalSpan = Math.max(1, Math.round((nextDate - prevDate) / msPerDay));
+        const elapsedSpan = Math.max(0, Math.round((today - prevDate) / msPerDay));
+        const progressPct = daysUntil === 0 ? 100 : Math.min(99, Math.max(1, Math.round((elapsedSpan / totalSpan) * 100)));
+
+        let turningAge = null;
+        let currentAgeText = "";
+        let exactAgeBreakdown = "";
+        let totalDaysAlive = null;
+        let dogYearsText = "";
+        let isBeforeBirth = false;
+        const birthDate = entry.hasBirthYear && entry.date ? parseIsoDate(entry.date) : null;
+
+        if (birthDate) {
+          turningAge = nextDate.getFullYear() - birthDate.getFullYear();
+          if (today >= birthDate) {
+            totalDaysAlive = Math.round((today - birthDate) / msPerDay);
+
+            let yrs = today.getFullYear() - birthDate.getFullYear();
+            let mos = today.getMonth() - birthDate.getMonth();
+            let dys = today.getDate() - birthDate.getDate();
+
+            if (dys < 0) {
+              mos--;
+              const daysInPrevMonth = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+              dys += daysInPrevMonth;
+            }
+            if (mos < 0) {
+              yrs--;
+              mos += 12;
+            }
+
+            currentAgeText = `${yrs}y ${mos}m`;
+            exactAgeBreakdown = `${yrs}y • ${mos}m • ${formatDaysLabel(dys)}`;
+
+            if (entry.category === "pet" && entry.petType === "dog") {
+              const exactCalYears = totalDaysAlive / 365.2425;
+              const dogYrs = Math.round(computeDogYears(exactCalYears));
+              dogYearsText = `${dogYrs} dog years`;
+              currentAgeText = `${yrs}y ${mos}m · ${dogYrs} dog yrs`;
+            }
+          } else {
+            isBeforeBirth = true;
+            const daysBeforeBirth = Math.round((birthDate - today) / msPerDay);
+            currentAgeText = `Not yet born (${formatDaysLabel(daysBeforeBirth)} before birth)`;
+          }
+        }
+
+        return {
+          nextDate,
+          daysUntil,
+          progressPct,
+          turningAge,
+          currentAgeText,
+          exactAgeBreakdown,
+          totalDaysAlive,
+          dogYearsText,
+          birthDate,
+          isBeforeBirth
+        };
+      }
+
+      function normalizeEntry(raw, idx) {
+        if (!raw || typeof raw !== "object") return null;
+        const name = String(raw.name || raw.title || raw.label || "").trim();
+        if (!name) return null;
+
+        const catRaw = String(raw.category || raw.type || raw.group || "person").toLowerCase();
+        let category = "person";
+        if (catRaw.includes("pet") || catRaw.includes("dog") || catRaw.includes("cat")) category = "pet";
+        else if (catRaw.includes("spec") || catRaw.includes("hol") || catRaw.includes("event")) category = "special";
+
+        const petType = raw.petType || (catRaw.includes("dog") ? "dog" : "other");
+        const ruleType = raw.ruleType || (raw.termKey ? "vic_term" : (raw.nth !== undefined ? "nth_weekday" : (raw.offset !== undefined ? "easter_offset" : "fixed")));
+        const dateStr = raw.date || raw.dob || raw.birthDate || raw.targetDate || "";
+        const parsed = parseIsoDate(dateStr);
+
+        return {
+          id: String(raw.id || `entry_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`),
+          name,
+          category,
+          petType: category === "pet" ? petType : "other",
+          ruleType,
+          termKey: raw.termKey || "",
+          date: parsed ? toIsoDate(parsed) : "",
+          month: raw.month || (parsed ? parsed.getMonth() + 1 : 1),
+          day: raw.day || (parsed ? parsed.getDate() : 1),
+          nth: raw.nth !== undefined ? Number(raw.nth) : 1,
+          weekday: raw.weekday !== undefined ? Number(raw.weekday) : 1,
+          offset: raw.offset !== undefined ? Number(raw.offset) : 0,
+          observedWeekend: Boolean(raw.observedWeekend),
+          hasBirthYear: raw.hasBirthYear !== undefined ? Boolean(raw.hasBirthYear) : (Boolean(parsed) && category !== "special"),
+          notes: String(raw.notes || raw.subtitle || "")
+        };
+      }
+
+      function extractEntriesFromUnknownData(parsed) {
+        let arr = null;
+        if (Array.isArray(parsed)) arr = parsed;
+        else if (parsed && typeof parsed === "object") {
+          for (const k of ["entries", "items", "events", "dates", "people", "records", "data"]) {
+            if (Array.isArray(parsed[k])) {
+              arr = parsed[k];
+              break;
+            }
+          }
+        }
+        if (!arr) return [];
+        return arr.map((item, i) => normalizeEntry(item, i)).filter(Boolean);
+      }
+
+      function loadState() {
+        try {
+          const savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+          if (savedSettings && typeof savedSettings === "object") {
+            state.settings = { ...state.settings, ...savedSettings };
+          }
+        } catch (e) {}
+
+        let loaded = [];
+        try {
+          const rawPrimary = localStorage.getItem(STORAGE_KEY);
+          if (rawPrimary) {
+            loaded = extractEntriesFromUnknownData(JSON.parse(rawPrimary));
+          }
+        } catch (e) {}
+
+        if (loaded.length === 0) {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k || k === STORAGE_KEY || k === SETTINGS_KEY) continue;
+            try {
+              const candidate = extractEntriesFromUnknownData(JSON.parse(localStorage.getItem(k)));
+              if (candidate.length > loaded.length) {
+                loaded = candidate;
+              }
+            } catch (e) {}
+          }
+        }
+
+        const hasAnyHoliday = loaded.some((e) => e.id && e.id.startsWith("vic_") && !e.id.startsWith("vic_term_"));
+        if (!hasAnyHoliday) {
+          const existingNames = new Set(loaded.map((e) => e.name.toLowerCase()));
+          VIC_HOLIDAYS.forEach((h) => {
+            if (!existingNames.has(h.name.toLowerCase())) {
+              loaded.push({ ...h, hasBirthYear: false });
+            }
+          });
+        }
+
+        const hasAnyTerm = loaded.some((e) => e.id && e.id.startsWith("vic_term_"));
+        if (!hasAnyTerm) {
+          const existingNames = new Set(loaded.map((e) => e.name.toLowerCase()));
+          VIC_SCHOOL_TERMS.forEach((t) => {
+            if (!existingNames.has(t.name.toLowerCase())) {
+              loaded.push({ ...t, hasBirthYear: false });
+            }
+          });
+        }
+
+        state.entries = loaded;
+        saveEntries();
+      }
+
+      function saveEntries() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.entries));
+        } catch (e) {}
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+        } catch (e) {}
+      }
+
+      function applyThemeAndAccent() {
+        const isDark = state.settings.theme === "dark";
+        document.documentElement.classList.toggle("dark", isDark);
+        const themeSvg = document.getElementById("themeIconSvg");
+        if (themeSvg) {
+          themeSvg.innerHTML = isDark ? ICON_SUN : ICON_MOON;
+        }
+
+        const hex = state.settings.accent || "#0891b2";
+        document.documentElement.style.setProperty("--accent", hex);
+
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        document.documentElement.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.12)`);
+        document.documentElement.style.setProperty("--accent-border", `rgba(${r}, ${g}, ${b}, 0.35)`);
+
+        document.querySelectorAll("#accentSwatches .swatch").forEach((sw) => {
+          sw.classList.toggle("active", sw.dataset.color.toLowerCase() === hex.toLowerCase());
+        });
+      }
+
+      function getVisibleEntries() {
+        return state.entries.filter((e) => {
+          if (e.id && e.id.startsWith("vic_term_")) {
+            return state.settings.showVicTerms !== false;
+          }
+          if (e.id && e.id.startsWith("vic_")) {
+            return state.settings.showVicHolidays !== false;
+          }
+          return true;
+        });
+      }
+
+      function getEnrichedEntries() {
+        const today = new Date();
+        return getVisibleEntries().map((entry) => ({
+          entry,
+          metrics: computeEntryMetrics(entry, today)
+        }));
+      }
+
+      function renderDirectory() {
+        const enriched = getEnrichedEntries();
+        const sortedSoonest = [...enriched].sort((a, b) => a.metrics.daysUntil - b.metrics.daysUntil);
+
+        const heroEl = document.getElementById("heroCard");
+        const nextUp = sortedSoonest[0];
+
+        if (nextUp) {
+          const isToday = nextUp.metrics.daysUntil === 0;
+          const countNum = isToday ? "Today" : String(nextUp.metrics.daysUntil);
+          const countUnit = isToday ? "Happening" : (nextUp.metrics.daysUntil === 1 ? "Day Left" : "Days Left");
+          const turnBadge = nextUp.metrics.turningAge !== null
+            ? `<span class="hero-milestone-pill">Turns ${nextUp.metrics.turningAge}</span>`
+            : "";
+
+          heroEl.innerHTML = `
+            <div class="hero-card" data-edit-id="${escapeHtml(nextUp.entry.id)}">
+              <div class="hero-top">
+                <div class="hero-left">
+                  <div class="hero-kicker"><span class="hero-kicker-dot"></span><span>Next Up</span></div>
+                  <h2 class="hero-name">${escapeHtml(nextUp.entry.name)}</h2>
+                  <div class="hero-date-row">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>${formatFullDate(nextUp.metrics.nextDate)}</span>
+                    ${turnBadge}
+                  </div>
+                </div>
+                <div class="hero-countdown-box">
+                  <div class="hero-countdown-num ${isToday ? "is-today" : ""}">${countNum}</div>
+                  <div class="hero-countdown-unit">${countUnit}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          heroEl.innerHTML = `<div class="hero-empty">No entries yet. Tap <strong>+</strong> to add your first date.</div>`;
+        }
+
+        const leadDays = Number(state.settings.alertLeadDays ?? 7);
+        const todayIso = toIsoDate(new Date());
+        const activeAlerts = sortedSoonest.filter((x) => {
+          if (x.metrics.daysUntil > leadDays) return false;
+          const dismissKey = `${x.entry.id}_${toIsoDate(x.metrics.nextDate)}`;
+          return state.settings.dismissedAlerts[dismissKey] !== todayIso;
+        });
+
+        const badgeEl = document.getElementById("navAlertBadge");
+        if (activeAlerts.length > 0) {
+          badgeEl.textContent = String(activeAlerts.length);
+          badgeEl.classList.remove("hidden");
+        } else {
+          badgeEl.classList.add("hidden");
+        }
+
+        const bannerContainer = document.getElementById("alertBannerContainer");
+        if (activeAlerts.length > 0) {
+          const itemsHtml = state.alertBannerHidden
+            ? ""
+            : activeAlerts
+                .map((x) => {
+                  const whenText = x.metrics.daysUntil === 0 ? "Today" : `In ${formatDaysLabel(x.metrics.daysUntil)}`;
+                  return `
+                    <div class="alert-item">
+                      <div class="alert-item-info">
+                        <div class="alert-item-name">${escapeHtml(x.entry.name)} · <span>${whenText}</span></div>
+                        <div class="alert-item-date">${formatFullDate(x.metrics.nextDate)}</div>
+                      </div>
+                      <button type="button" class="btn-xs" data-dismiss-id="${escapeHtml(x.entry.id)}" data-dismiss-date="${toIsoDate(x.metrics.nextDate)}">Dismiss</button>
+                    </div>
+                  `;
+                })
+                .join("");
+
+          bannerContainer.innerHTML = `
+            <div class="alert-banner">
+              <div class="alert-header">
+                <div class="alert-title">${ICON_BELL}<span>${activeAlerts.length} ${activeAlerts.length === 1 ? "Alert" : "Alerts"}</span></div>
+                <button type="button" class="btn-xs" id="btnToggleAlertBanner">${state.alertBannerHidden ? "Show" : "Hide"}</button>
+              </div>
+              ${itemsHtml}
+            </div>
+          `;
+        } else {
+          bannerContainer.innerHTML = "";
+        }
+
+        const allBtn = document.querySelector('#categoryTabs [data-cat="all"]');
+        if (allBtn) allBtn.textContent = `All (${enriched.length})`;
+
+        const q = state.searchQuery.trim().toLowerCase();
+        let filtered = enriched.filter((x) => {
+          if (state.activeCategory !== "all" && x.entry.category !== state.activeCategory) return false;
+          if (q && !x.entry.name.toLowerCase().includes(q) && !(x.entry.notes || "").toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (state.sortBy === "name") {
+          filtered.sort((a, b) => a.entry.name.localeCompare(b.entry.name));
+        } else if (state.sortBy === "age") {
+          filtered.sort((a, b) => (b.metrics.turningAge || 0) - (a.metrics.turningAge || 0));
+        } else {
+          filtered.sort((a, b) => a.metrics.daysUntil - b.metrics.daysUntil);
+        }
+
+        const listEl = document.getElementById("directoryList");
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">No matching dates found.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map(({ entry, metrics }) => {
+            const avatarContent =
+              metrics.turningAge !== null
+                ? Math.max(0, metrics.turningAge - 1)
+                : entry.category === "pet"
+                ? ICON_PAW
+                : getEventLineIcon(entry);
+
+            const subLine = metrics.birthDate
+              ? `Born ${formatShortDate(metrics.birthDate)} ${metrics.birthDate.getFullYear()} · ${metrics.currentAgeText}`
+              : entry.notes || formatFullDate(metrics.nextDate);
+
+            const rightSub =
+              metrics.turningAge !== null
+                ? `Turns ${metrics.turningAge}`
+                : metrics.nextDate.toLocaleDateString("en-AU", { weekday: "long" });
+
+            const isPersonOrPet = entry.category === "person" || entry.category === "pet";
+            const dogLineHtml = metrics.dogYearsText
+              ? `<div class="entry-age-total">${escapeHtml(metrics.dogYearsText)}</div>`
+              : "";
+            const footerRightHtml =
+              isPersonOrPet && metrics.totalDaysAlive !== null
+                ? `<div class="entry-age-right">
+                    <div>${escapeHtml(metrics.exactAgeBreakdown)}</div>
+                    ${dogLineHtml}
+                    <div class="entry-age-total">${metrics.totalDaysAlive.toLocaleString("en-AU")} days</div>
+                  </div>`
+                : "";
+
+            return `
+              <div class="entry-card" data-edit-id="${escapeHtml(entry.id)}">
+                <div class="entry-main">
+                  <div class="entry-avatar">${avatarContent}</div>
+                  <div class="entry-body">
+                    <div class="entry-title">${escapeHtml(entry.name)}</div>
+                    <div class="entry-sub">${escapeHtml(subLine)}</div>
+                  </div>
+                  <div class="entry-right">
+                    <div class="entry-days ${metrics.daysUntil > 30 ? "neutral" : ""}">${formatDaysLabel(metrics.daysUntil)}</div>
+                    <div class="entry-meta-right">${escapeHtml(rightSub)}</div>
+                  </div>
+                </div>
+                <div class="entry-footer">
+                  <span>${formatFullDate(metrics.nextDate)}</span>
+                  ${footerRightHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function renderCalendar() {
+        const container = document.getElementById("calScrollContainer");
+        const today = startOfDay(new Date());
+        const todayIso = toIsoDate(today);
+        const visible = getVisibleEntries();
+
+        const startMonth = new Date(today.getFullYear(), today.getMonth() - 6, 1);
+        const totalMonths = 31;
+        const yearsNeeded = new Set();
+        for (let i = 0; i < totalMonths; i++) {
+          const d = new Date(startMonth.getFullYear(), startMonth.getMonth() + i, 1);
+          yearsNeeded.add(d.getFullYear());
+        }
+
+        const dateMap = {};
+        yearsNeeded.forEach((yr) => {
+          visible.forEach((entry) => {
+            const occ = resolveOccurrenceForYear(entry, yr);
+            const iso = toIsoDate(occ);
+            if (!dateMap[iso]) dateMap[iso] = [];
+            dateMap[iso].push(entry);
+          });
+        });
+
+        let html = "";
+        for (let i = 0; i < totalMonths; i++) {
+          const firstDay = new Date(startMonth.getFullYear(), startMonth.getMonth() + i, 1);
+          const yr = firstDay.getFullYear();
+          const mo = firstDay.getMonth();
+          const isCurrentMonth = yr === today.getFullYear() && mo === today.getMonth();
+          const daysInMonth = new Date(yr, mo + 1, 0).getDate();
+          const startWeekday = (firstDay.getDay() + 6) % 7;
+
+          let cellsHtml = "";
+          for (let b = 0; b < startWeekday; b++) {
+            cellsHtml += `<div class="cal-cell empty"></div>`;
+          }
+
+          for (let d = 1; d <= daysInMonth; d++) {
+            const cellDate = new Date(yr, mo, d);
+            const iso = toIsoDate(cellDate);
+            const items = dateMap[iso] || [];
+            const isToday = iso === todayIso;
+            const dotsHtml = items
+              .slice(0, 4)
+              .map((it) => {
+                const color =
+                  it.category === "pet"
+                    ? "var(--dot-pets)"
+                    : it.category === "special"
+                    ? "var(--dot-special)"
+                    : "var(--dot-people)";
+                return `<span class="dot" style="background:${color};"></span>`;
+              })
+              .join("");
+
+            cellsHtml += `
+              <button type="button" class="cal-cell ${isToday ? "today" : ""} ${items.length ? "has-events" : ""}" data-cal-iso="${iso}">
+                <span>${d}</span>
+                <span class="cal-dots">${dotsHtml}</span>
+              </button>
+            `;
+          }
+
+          const monthTitle = firstDay.toLocaleDateString("en-AU", { month: "long", year: "numeric" });
+          html += `
+            <div class="cal-month-card" ${isCurrentMonth ? 'id="calCurrentMonth"' : ""}>
+              <div class="cal-month-header">
+                <div class="cal-month-title">${monthTitle}</div>
+                ${isCurrentMonth ? `<span style="font-size:11px;font-weight:700;color:var(--accent);">Current</span>` : ""}
+              </div>
+              <div class="cal-weekdays">
+                <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+              </div>
+              <div class="cal-grid">${cellsHtml}</div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = html;
+      }
+
+      function renderAlertsView() {
+        const leadDays = Number(state.settings.alertLeadDays ?? 7);
+        document.getElementById("alertWindowLabel").textContent = String(leadDays);
+        const upcoming = getEnrichedEntries()
+          .filter((x) => x.metrics.daysUntil <= Math.max(leadDays, 30))
+          .sort((a, b) => a.metrics.daysUntil - b.metrics.daysUntil);
+
+        const list = document.getElementById("alertsList");
+        if (upcoming.length === 0) {
+          list.innerHTML = `<div style="color:var(--text-muted);font-size:13px;">No events coming up in the next 30 days.</div>`;
+          return;
+        }
+
+        list.innerHTML = upcoming
+          .map(({ entry, metrics }) => {
+            const withinWindow = metrics.daysUntil <= leadDays;
+            return `
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);gap:10px;">
+                <div style="min-width:0;">
+                  <div style="font-weight:700;font-size:14px;">${escapeHtml(entry.name)}</div>
+                  <div style="font-size:12px;color:var(--text-muted);">${formatFullDate(metrics.nextDate)}</div>
+                </div>
+                <div style="font-weight:800;font-size:13px;color:${withinWindow ? "var(--accent)" : "var(--text-muted)"};white-space:nowrap;">
+                  ${formatDaysLabel(metrics.daysUntil)}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function populateCheckDropdown() {
+        const visible = [...getVisibleEntries()].sort((a, b) => a.name.localeCompare(b.name));
+        const people = visible.filter((e) => e.category === "person");
+        const pets = visible.filter((e) => e.category === "pet");
+        const specials = visible.filter((e) => e.category === "special");
+
+        const sel = document.getElementById("checkPersonSelect");
+        if (sel) {
+          let opts = `<option value="">— None (Compare Any Two Dates) —</option>`;
+          if (people.length) {
+            opts += `<optgroup label="People">` + people.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
+          }
+          if (pets.length) {
+            opts += `<optgroup label="Pets">` + pets.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
+          }
+          if (specials.length) {
+            opts += `<optgroup label="Special & Holidays">` + specials.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("") + `</optgroup>`;
+          }
+          sel.innerHTML = opts;
+          if (state.checkSelectedId && visible.some((e) => e.id === state.checkSelectedId)) {
+            sel.value = state.checkSelectedId;
+          } else {
+            state.checkSelectedId = "";
+            sel.value = "";
+          }
+        }
+
+        const peopleAndPets = [...people, ...pets].sort((a, b) => a.name.localeCompare(b.name));
+        const buildPeopleOptions = (placeholder) => {
+          let html = `<option value="">${placeholder}</option>`;
+          const pList = peopleAndPets.filter((e) => e.category === "person");
+          const petList = peopleAndPets.filter((e) => e.category === "pet");
+          if (pList.length) {
+            html += `<optgroup label="People">` + pList.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
+          }
+          if (petList.length) {
+            html += `<optgroup label="Pets">` + petList.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("") + `</optgroup>`;
+          }
+          return html;
+        };
+
+        const selA = document.getElementById("checkComparePersonA");
+        const selB = document.getElementById("checkComparePersonB");
+        if (selA) {
+          selA.innerHTML = buildPeopleOptions("— Select First Person or Pet —");
+          if (state.checkCompareIdA && peopleAndPets.some((e) => e.id === state.checkCompareIdA)) {
+            selA.value = state.checkCompareIdA;
+          } else {
+            state.checkCompareIdA = "";
+            selA.value = "";
+          }
+        }
+        if (selB) {
+          selB.innerHTML = buildPeopleOptions("— Select Second Person or Pet —");
+          if (state.checkCompareIdB && peopleAndPets.some((e) => e.id === state.checkCompareIdB)) {
+            selB.value = state.checkCompareIdB;
+          } else {
+            state.checkCompareIdB = "";
+            selB.value = "";
+          }
+        }
+      }
+
+      function renderComparePeopleDisplay() {
+        const displayEl = document.getElementById("checkDisplayScreen");
+        const dirCard = document.getElementById("checkDirectoryCard");
+        dirCard.classList.add("hidden");
+
+        const visible = getVisibleEntries();
+        const personA = state.checkCompareIdA ? visible.find((e) => e.id === state.checkCompareIdA) : null;
+        const personB = state.checkCompareIdB ? visible.find((e) => e.id === state.checkCompareIdB) : null;
+        const refInput = document.getElementById("checkCompareRefDate");
+        const refDate = parseIsoDate(refInput.value) || startOfDay(new Date());
+
+        if (!personA && !personB) {
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">COMPARE TWO PEOPLE · READY</div>
+            <div class="calc-display-main">0y • 0m • 0 days</div>
+            <div class="calc-display-sub">Select two people or pets below to see their exact age gap</div>
+          `;
+          return;
+        }
+
+        if (!personA || !personB) {
+          const chosen = personA || personB;
+          const m = computeEntryMetrics(chosen, refDate);
+          const dobStr = m.birthDate ? `${formatShortDate(m.birthDate)} ${m.birthDate.getFullYear()}` : "No birth year";
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">1 OF 2 SELECTED · ${escapeHtml(chosen.name)}</div>
+            <div class="calc-display-main">${m.birthDate ? escapeHtml(m.exactAgeBreakdown || m.currentAgeText) : dobStr}</div>
+            <div class="calc-display-sub">Born ${dobStr} · Select a second person or pet to compare</div>
+          `;
+          return;
+        }
+
+        const dobA = personA.hasBirthYear && personA.date ? parseIsoDate(personA.date) : null;
+        const dobB = personB.hasBirthYear && personB.date ? parseIsoDate(personB.date) : null;
+
+        if (!dobA || !dobB) {
+          const missingName = !dobA ? personA.name : personB.name;
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">${escapeHtml(personA.name)} vs ${escapeHtml(personB.name)}</div>
+            <div class="calc-display-main">Birth year needed</div>
+            <div class="calc-display-sub">${escapeHtml(missingName)} does not have a birth year recorded</div>
+          `;
+          return;
+        }
+
+        const span = calculateDateSpan(dobA, dobB);
+        const mA = computeEntryMetrics(personA, refDate);
+        const mB = computeEntryMetrics(personB, refDate);
+
+        let gapSummary = "";
+        if (span.totalDays === 0) {
+          gapSummary = `${personA.name} and ${personB.name} were born on the exact same day`;
+        } else if (span.totalDays > 0) {
+          gapSummary = `${personA.name} is older than ${personB.name}`;
+        } else {
+          gapSummary = `${personB.name} is older than ${personA.name}`;
+        }
+
+        const ageTextA = mA.isBeforeBirth
+          ? "Not yet born"
+          : `${Math.max(0, (mA.turningAge || 1) - 1)}y (${mA.exactAgeBreakdown})`;
+        const ageTextB = mB.isBeforeBirth
+          ? "Not yet born"
+          : `${Math.max(0, (mB.turningAge || 1) - 1)}y (${mB.exactAgeBreakdown})`;
+
+        displayEl.innerHTML = `
+          <div class="calc-display-kicker">${escapeHtml(personA.name)} VS ${escapeHtml(personB.name)}</div>
+          <div class="calc-display-main">${escapeHtml(span.breakdown)}</div>
+          <div class="calc-display-sub">${escapeHtml(gapSummary)}</div>
+          <div class="calc-display-metrics">
+            <div class="calc-metric-item">
+              <div class="calc-metric-val">${span.absDays.toLocaleString("en-AU")}</div>
+              <div class="calc-metric-lbl">Days Apart</div>
+            </div>
+            <div class="calc-metric-item">
+              <div class="calc-metric-val">${span.weeks.toLocaleString("en-AU")}w ${span.remDays}d</div>
+              <div class="calc-metric-lbl">Weeks Apart</div>
+            </div>
+            <div class="calc-metric-item">
+              <div class="calc-metric-val">${(span.yrs * 12 + span.mos).toLocaleString("en-AU")}m ${span.dys}d</div>
+              <div class="calc-metric-lbl">Months Apart</div>
+            </div>
+          </div>
+          <div class="calc-vs-grid">
+            <div class="calc-vs-card">
+              <div class="calc-vs-name">${escapeHtml(personA.name)}</div>
+              <div class="calc-vs-dob">Born ${formatShortDate(dobA)} ${dobA.getFullYear()}</div>
+              <div class="calc-vs-age">${escapeHtml(ageTextA)}</div>
+            </div>
+            <div class="calc-vs-card">
+              <div class="calc-vs-name">${escapeHtml(personB.name)}</div>
+              <div class="calc-vs-dob">Born ${formatShortDate(dobB)} ${dobB.getFullYear()}</div>
+              <div class="calc-vs-age">${escapeHtml(ageTextB)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCheckView() {
+        populateCheckDropdown();
+
+        const isCompareMode = state.checkMode === "compare";
+        document.querySelectorAll("#calcModeTabs .calc-mode-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.calcMode === state.checkMode);
+        });
+        document.getElementById("calcSingleModeFields").classList.toggle("hidden", isCompareMode);
+        document.getElementById("calcCompareModeFields").classList.toggle("hidden", !isCompareMode);
+
+        if (isCompareMode) {
+          renderComparePeopleDisplay();
+          return;
+        }
+
+        const fromInput = document.getElementById("checkFromDateInput");
+        const targetInput = document.getElementById("checkDateInput");
+        const displayEl = document.getElementById("checkDisplayScreen");
+        const dirCard = document.getElementById("checkDirectoryCard");
+        const listEl = document.getElementById("checkResultsList");
+        const listHeader = document.getElementById("checkListHeader");
+
+        const selectedEntry = state.checkSelectedId
+          ? getVisibleEntries().find((e) => e.id === state.checkSelectedId)
+          : null;
+
+        if (selectedEntry) {
+          if (selectedEntry.date) {
+            fromInput.value = selectedEntry.date;
+          } else {
+            const occ = resolveOccurrenceForYear(selectedEntry, new Date().getFullYear());
+            fromInput.value = toIsoDate(occ);
+          }
+        }
+
+        const fromDate = parseIsoDate(fromInput.value);
+        const targetDate = parseIsoDate(targetInput.value);
+
+        if (selectedEntry && targetDate) {
+          const m = computeEntryMetrics(selectedEntry, targetDate);
+          const isPersonOrPet = selectedEntry.category === "person" || selectedEntry.category === "pet";
+          if (isPersonOrPet && m.birthDate) {
+            if (m.isBeforeBirth) {
+              const daysBefore = Math.round((m.birthDate - targetDate) / 86400000);
+              displayEl.innerHTML = `
+                <div class="calc-display-kicker">${escapeHtml(selectedEntry.name)} · TARGET: ${formatShortDate(targetDate)} ${targetDate.getFullYear()}</div>
+                <div class="calc-display-main">Not yet born</div>
+                <div class="calc-display-sub">${formatDaysLabel(daysBefore)} before birth (${formatFullDate(m.birthDate)})</div>
+              `;
+            } else {
+              const ageOnDate = Math.max(0, (m.turningAge || 1) - 1);
+              const dogHtml = m.dogYearsText ? ` · ${escapeHtml(m.dogYearsText)}` : "";
+              displayEl.innerHTML = `
+                <div class="calc-display-kicker">${escapeHtml(selectedEntry.name)} · ON ${formatShortDate(targetDate).toUpperCase()} ${targetDate.getFullYear()}</div>
+                <div class="calc-display-main">${escapeHtml(m.exactAgeBreakdown)}</div>
+                <div class="calc-display-sub">Age ${ageOnDate}${dogHtml} · ${m.daysUntil === 0 ? `Turns ${m.turningAge} on this date!` : `${formatDaysLabel(m.daysUntil)} until turns ${m.turningAge}`}</div>
+                <div class="calc-display-metrics">
+                  <div class="calc-metric-item">
+                    <div class="calc-metric-val">${m.totalDaysAlive.toLocaleString("en-AU")}</div>
+                    <div class="calc-metric-lbl">Total Days</div>
+                  </div>
+                  <div class="calc-metric-item">
+                    <div class="calc-metric-val">${Math.floor(m.totalDaysAlive / 7).toLocaleString("en-AU")}w ${m.totalDaysAlive % 7}d</div>
+                    <div class="calc-metric-lbl">Weeks</div>
+                  </div>
+                  <div class="calc-metric-item">
+                    <div class="calc-metric-val">${m.turningAge}</div>
+                    <div class="calc-metric-lbl">Next Milestone</div>
+                  </div>
+                </div>
+              `;
+            }
+          } else {
+            displayEl.innerHTML = `
+              <div class="calc-display-kicker">${escapeHtml(selectedEntry.name)} · FROM ${formatShortDate(targetDate).toUpperCase()} ${targetDate.getFullYear()}</div>
+              <div class="calc-display-main">${m.daysUntil === 0 ? "Happens on this date!" : formatDaysLabel(m.daysUntil)}</div>
+              <div class="calc-display-sub">${formatFullDate(m.nextDate)}</div>
+            `;
+          }
+        } else if (fromDate && targetDate) {
+          const span = calculateDateSpan(fromDate, targetDate);
+          const dirLabel =
+            span.totalDays === 0
+              ? "Same date (0 days)"
+              : span.totalDays > 0
+              ? `${span.absDays.toLocaleString("en-AU")} days later`
+              : `${span.absDays.toLocaleString("en-AU")} days earlier`;
+
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">${formatShortDate(fromDate)} ${fromDate.getFullYear()} → ${formatShortDate(targetDate)} ${targetDate.getFullYear()}</div>
+            <div class="calc-display-main">${escapeHtml(span.breakdown)}</div>
+            <div class="calc-display-sub">${dirLabel}</div>
+            <div class="calc-display-metrics">
+              <div class="calc-metric-item">
+                <div class="calc-metric-val">${span.absDays.toLocaleString("en-AU")}</div>
+                <div class="calc-metric-lbl">Total Days</div>
+              </div>
+              <div class="calc-metric-item">
+                <div class="calc-metric-val">${span.weeks.toLocaleString("en-AU")}w ${span.remDays}d</div>
+                <div class="calc-metric-lbl">Weeks</div>
+              </div>
+              <div class="calc-metric-item">
+                <div class="calc-metric-val">${(span.yrs * 12 + span.mos).toLocaleString("en-AU")}m ${span.dys}d</div>
+                <div class="calc-metric-lbl">Months</div>
+              </div>
+            </div>
+          `;
+        } else if (targetDate) {
+          const today = startOfDay(new Date());
+          const span = calculateDateSpan(today, targetDate);
+          const relLabel =
+            span.totalDays === 0
+              ? "Today"
+              : span.totalDays > 0
+              ? `${span.absDays.toLocaleString("en-AU")} days in the future`
+              : `${span.absDays.toLocaleString("en-AU")} days in the past`;
+
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">TARGET DATE SELECTED</div>
+            <div class="calc-display-main">${formatFullDate(targetDate)}</div>
+            <div class="calc-display-sub">${relLabel} · Choose a person or start date above to calculate exact age</div>
+          `;
+        } else {
+          displayEl.innerHTML = `
+            <div class="calc-display-kicker">READY · ALL FIELDS CLEARED</div>
+            <div class="calc-display-main">0y • 0m • 0 days</div>
+            <div class="calc-display-sub">Pick a person, start date, or target date below to calculate</div>
+          `;
+        }
+
+        const q = (state.checkSearchQuery || "").trim().toLowerCase();
+        if (!targetDate && !q && !selectedEntry) {
+          dirCard.classList.add("hidden");
+          return;
+        }
+
+        dirCard.classList.remove("hidden");
+        const refForList = targetDate || startOfDay(new Date());
+        listHeader.textContent = targetDate
+          ? `Directory Ages on ${formatShortDate(targetDate)} ${targetDate.getFullYear()}`
+          : "Matching Directory Entries";
+
+        let entriesToShow = getVisibleEntries();
+        if (selectedEntry) {
+          entriesToShow = [selectedEntry];
+        } else if (q) {
+          entriesToShow = entriesToShow.filter((e) => e.name.toLowerCase().includes(q) || (e.notes || "").toLowerCase().includes(q));
+        }
+
+        const enriched = entriesToShow
+          .map((entry) => ({
+            entry,
+            metrics: computeEntryMetrics(entry, refForList)
+          }))
+          .sort((a, b) => a.metrics.daysUntil - b.metrics.daysUntil);
+
+        if (enriched.length === 0) {
+          listEl.innerHTML = `<div style="color:var(--text-muted);font-size:13px;padding:12px 0;text-align:center;">No matching person, pet, or event found.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = enriched
+          .map(({ entry, metrics }) => {
+            const isPersonOrPet = entry.category === "person" || entry.category === "pet";
+            let detailLine = "";
+            let rightTop = formatDaysLabel(metrics.daysUntil);
+            let rightBottom = `Next: ${formatShortDate(metrics.nextDate)} ${metrics.nextDate.getFullYear()}`;
+
+            if (isPersonOrPet && metrics.birthDate) {
+              if (metrics.isBeforeBirth) {
+                detailLine = `Born ${formatShortDate(metrics.birthDate)} ${metrics.birthDate.getFullYear()} · ${metrics.currentAgeText}`;
+                rightTop = `Born in ${formatDaysLabel(Math.round((metrics.birthDate - refForList) / 86400000))}`;
+                rightBottom = "";
+              } else {
+                const ageOnDate = Math.max(0, (metrics.turningAge || 1) - 1);
+                const exactStr = metrics.exactAgeBreakdown ? ` (${metrics.exactAgeBreakdown})` : "";
+                const dogStr = metrics.dogYearsText ? ` · ${metrics.dogYearsText}` : "";
+                detailLine = `Age on date: ${ageOnDate}y${exactStr}${dogStr}`;
+                rightTop = metrics.daysUntil === 0 ? `Turns ${metrics.turningAge} today!` : `${formatDaysLabel(metrics.daysUntil)} to ${metrics.turningAge}`;
+                rightBottom = `${metrics.totalDaysAlive.toLocaleString("en-AU")} days old`;
+              }
+            } else {
+              detailLine = `${formatFullDate(metrics.nextDate)}`;
+              rightTop = metrics.daysUntil === 0 ? "On this date!" : formatDaysLabel(metrics.daysUntil);
+              rightBottom = entry.notes || "";
+            }
+
+            return `
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);gap:10px;cursor:pointer;" data-pick-check-id="${escapeHtml(entry.id)}">
+                <div style="min-width:0;">
+                  <div style="font-weight:700;font-size:14.5px;">${escapeHtml(entry.name)}</div>
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(detailLine)}</div>
+                </div>
+                <div style="text-align:right;flex-shrink:0;">
+                  <div style="font-weight:800;font-size:13px;color:var(--accent);white-space:nowrap;">${escapeHtml(rightTop)}</div>
+                  ${rightBottom ? `<div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${escapeHtml(rightBottom)}</div>` : ""}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function clearAllCheckFields() {
+        state.checkSelectedId = "";
+        state.checkSearchQuery = "";
+        state.checkCompareIdA = "";
+        state.checkCompareIdB = "";
+        document.getElementById("checkPersonSelect").value = "";
+        document.getElementById("checkSearchInput").value = "";
+        document.getElementById("checkFromDateInput").value = "";
+        document.getElementById("checkDateInput").value = "";
+        document.getElementById("checkComparePersonA").value = "";
+        document.getElementById("checkComparePersonB").value = "";
+        document.getElementById("checkCompareRefDate").value = "";
+        renderCheckView();
+      }
+
+      function renderAll() {
+        applyThemeAndAccent();
+        renderDirectory();
+        renderAlertsView();
+        renderCheckView();
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll(".nav-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === tab);
+        });
+        document.getElementById("viewDirectory").classList.toggle("hidden", tab !== "directory");
+        document.getElementById("viewCalendar").classList.toggle("hidden", tab !== "calendar");
+        document.getElementById("viewAlerts").classList.toggle("hidden", tab !== "alerts");
+        document.getElementById("viewCheck").classList.toggle("hidden", tab !== "check");
+
+        if (tab === "calendar") {
+          renderCalendar();
+          requestAnimationFrame(() => {
+            const cur = document.getElementById("calCurrentMonth");
+            if (cur) cur.scrollIntoView({ block: "start" });
+          });
+        } else if (tab === "check") {
+          renderCheckView();
+        }
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      function updatePetOptionsVisibility() {
+        const cat = document.getElementById("entryCategory").value;
+        document.getElementById("petOptionsGroup").classList.toggle("hidden", cat !== "pet");
+      }
+
+      function updateRuleFieldsVisibility() {
+        const rule = document.getElementById("entryRuleType").value;
+        document.getElementById("ruleFixedFields").classList.toggle("hidden", rule !== "fixed");
+        document.getElementById("ruleNthFields").classList.toggle("hidden", rule !== "nth_weekday");
+        document.getElementById("ruleEasterFields").classList.toggle("hidden", rule !== "easter_offset");
+      }
+
+      function openEntryModal(entry, presetDateIso) {
+        const form = document.getElementById("entryForm");
+        form.reset();
+        const delBtn = document.getElementById("btnDeleteEntry");
+
+        if (entry) {
+          document.getElementById("entryModalTitle").textContent = "Edit Entry";
+          document.getElementById("entryId").value = entry.id;
+          document.getElementById("entryName").value = entry.name;
+          document.getElementById("entryCategory").value = entry.category;
+          document.getElementById("entryPetType").value = entry.petType || "other";
+          document.getElementById("entryRuleType").value = entry.ruleType === "vic_term" ? "fixed" : (entry.ruleType || "fixed");
+          const resolvedDate = entry.ruleType === "vic_term"
+            ? toIsoDate(resolveOccurrenceForYear(entry, new Date().getFullYear()))
+            : (entry.date || `${new Date().getFullYear()}-${String(entry.month || 1).padStart(2, "0")}-${String(entry.day || 1).padStart(2, "0")}`);
+          document.getElementById("entryDate").value = resolvedDate;
+          document.getElementById("entryHasBirthYear").checked = Boolean(entry.hasBirthYear);
+          document.getElementById("entryNth").value = String(entry.nth ?? 1);
+          document.getElementById("entryWeekday").value = String(entry.weekday ?? 1);
+          document.getElementById("entryMonth").value = String(entry.month ?? 1);
+          document.getElementById("entryEasterOffset").value = String(entry.offset ?? 0);
+          document.getElementById("entryNotes").value = entry.notes || "";
+          delBtn.classList.remove("hidden");
+        } else {
+          document.getElementById("entryModalTitle").textContent = "Add Entry";
+          document.getElementById("entryId").value = "";
+          document.getElementById("entryCategory").value = "person";
+          document.getElementById("entryPetType").value = "other";
+          document.getElementById("entryRuleType").value = "fixed";
+          document.getElementById("entryDate").value = presetDateIso || toIsoDate(new Date());
+          document.getElementById("entryHasBirthYear").checked = !presetDateIso;
+          delBtn.classList.add("hidden");
+        }
+
+        updatePetOptionsVisibility();
+        updateRuleFieldsVisibility();
+        openModal("entryModalBackdrop");
+      }
+
+      function openDayModal(iso) {
+        state.selectedDayIso = iso;
+        const d = parseIsoDate(iso) || new Date();
+        document.getElementById("dayModalTitle").textContent = formatFullDate(d);
+        const yr = d.getFullYear();
+
+        const matches = getVisibleEntries().filter((e) => toIsoDate(resolveOccurrenceForYear(e, yr)) === iso);
+        const listEl = document.getElementById("dayModalList");
+
+        if (matches.length === 0) {
+          listEl.innerHTML = `<div style="color:var(--text-muted);font-size:13.5px;padding:8px 0;">No events scheduled on this date.</div>`;
+        } else {
+          listEl.innerHTML = matches
+            .map((e) => {
+              const m = computeEntryMetrics(e, d);
+              const sub = m.turningAge !== null ? `Turns ${m.turningAge}` : e.notes || e.category;
+              return `
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;">
+                  <div>
+                    <div style="font-weight:700;font-size:14px;">${escapeHtml(e.name)}</div>
+                    <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(sub)}</div>
+                  </div>
+                  <button type="button" class="btn-xs" data-day-edit-id="${escapeHtml(e.id)}">Edit</button>
+                </div>
+              `;
+            })
+            .join("");
+        }
+
+        openModal("dayModalBackdrop");
+      }
+
+      function scanLocalStorageKeys() {
+        const box = document.getElementById("storageScanResults");
+        const found = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k) continue;
+          const raw = localStorage.getItem(k);
+          let count = 0;
+          try {
+            const extracted = extractEntriesFromUnknownData(JSON.parse(raw));
+            count = extracted.length;
+          } catch (e) {}
+          found.push({ key: k, size: (raw || "").length, count });
+        }
+
+        if (found.length === 0) {
+          box.innerHTML = "No localStorage keys found on this domain.";
+          return;
+        }
+
+        box.innerHTML = found
+          .map(
+            (item) => `
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);gap:8px;">
+              <div style="min-width:0;overflow:hidden;text-overflow:ellipsis;">
+                <strong style="color:var(--text);">${escapeHtml(item.key)}</strong> (${item.count} items · ${item.size}B)
+              </div>
+              ${
+                item.count > 0
+                  ? `<button type="button" class="btn-xs" data-recover-key="${escapeHtml(item.key)}">Merge</button>`
+                  : ""
+              }
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      function parseImportText(text) {
+        const trimmed = text.trim();
+        if (!trimmed) return [];
+
+        if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            const items = extractEntriesFromUnknownData(parsed);
+            if (items.length > 0) return items;
+          } catch (e) {}
+        }
+
+        if (trimmed.includes("BEGIN:VCALENDAR") || trimmed.includes("BEGIN:VEVENT")) {
+          const events = [];
+          const blocks = trimmed.split("BEGIN:VEVENT").slice(1);
+          blocks.forEach((b, idx) => {
+            const sumMatch = b.match(/SUMMARY:(.+)/);
+            const dtMatch = b.match(/DTSTART(?:;[^:]*)?:(\d{4})(\d{2})(\d{2})/);
+            if (sumMatch && dtMatch) {
+              events.push(
+                normalizeEntry(
+                  {
+                    name: sumMatch[1].trim(),
+                    category: "special",
+                    ruleType: "fixed",
+                    date: `${dtMatch[1]}-${dtMatch[2]}-${dtMatch[3]}`,
+                    hasBirthYear: false
+                  },
+                  idx
+                )
+              );
+            }
+          });
+          return events.filter(Boolean);
+        }
+
+        const lines = trimmed.split(/\r?\n/).filter(Boolean);
+        const results = [];
+        lines.forEach((line, idx) => {
+          if (idx === 0 && /^name\s*,/i.test(line)) return;
+          const parts = line.split(",").map((s) => s.trim().replace(/^"|"$/g, ""));
+          if (parts.length >= 2) {
+            const d = parseIsoDate(parts[1]);
+            if (d) {
+              results.push(
+                normalizeEntry(
+                  {
+                    name: parts[0],
+                    date: toIsoDate(d),
+                    category: parts[2] || "person",
+                    hasBirthYear: true
+                  },
+                  idx
+                )
+              );
+            }
+          }
+        });
+        return results.filter(Boolean);
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      document.addEventListener("click", (e) => {
+        const closeTarget = e.target.closest("[data-close]");
+        if (closeTarget) {
+          closeModal(closeTarget.dataset.close);
+          return;
+        }
+
+        if (e.target.classList.contains("modal-backdrop")) {
+          e.target.classList.remove("open");
+          return;
+        }
+
+        const navBtn = e.target.closest(".nav-btn");
+        if (navBtn) {
+          switchTab(navBtn.dataset.tab);
+          return;
+        }
+
+        const catBtn = e.target.closest("#categoryTabs .seg-btn");
+        if (catBtn) {
+          state.activeCategory = catBtn.dataset.cat;
+          document.querySelectorAll("#categoryTabs .seg-btn").forEach((b) => b.classList.remove("active"));
+          catBtn.classList.add("active");
+          renderDirectory();
+          return;
+        }
+
+        const calcModeBtn = e.target.closest("#calcModeTabs .calc-mode-btn");
+        if (calcModeBtn) {
+          state.checkMode = calcModeBtn.dataset.calcMode;
+          renderCheckView();
+          return;
+        }
+
+        const entryCard = e.target.closest("[data-edit-id]");
+        if (entryCard) {
+          const found = state.entries.find((x) => x.id === entryCard.dataset.editId);
+          if (found) openEntryModal(found);
+          return;
+        }
+
+        const calCell = e.target.closest("[data-cal-iso]");
+        if (calCell) {
+          openDayModal(calCell.dataset.calIso);
+          return;
+        }
+
+        const dayEditBtn = e.target.closest("[data-day-edit-id]");
+        if (dayEditBtn) {
+          closeModal("dayModalBackdrop");
+          const found = state.entries.find((x) => x.id === dayEditBtn.dataset.dayEditId);
+          if (found) openEntryModal(found);
+          return;
+        }
+
+        const dismissBtn = e.target.closest("[data-dismiss-id]");
+        if (dismissBtn) {
+          const key = `${dismissBtn.dataset.dismissId}_${dismissBtn.dataset.dismissDate}`;
+          state.settings.dismissedAlerts[key] = toIsoDate(new Date());
+          saveSettings();
+          renderDirectory();
+          return;
+        }
+
+        if (e.target.id === "btnToggleAlertBanner") {
+          state.alertBannerHidden = !state.alertBannerHidden;
+          renderDirectory();
+          return;
+        }
+
+        const swatch = e.target.closest("#accentSwatches .swatch");
+        if (swatch) {
+          state.settings.accent = swatch.dataset.color;
+          saveSettings();
+          renderAll();
+          return;
+        }
+
+        const calcStepBtn = e.target.closest("[data-calc-step]");
+        if (calcStepBtn) {
+          const input = document.getElementById("checkDateInput");
+          const base = parseIsoDate(input.value) || startOfDay(new Date());
+          const stepDays = Number(calcStepBtn.dataset.calcStep || 0);
+          const next = new Date(base.getFullYear(), base.getMonth(), base.getDate() + stepDays);
+          input.value = toIsoDate(next);
+          renderCheckView();
+          return;
+        }
+
+        const pickCheckRow = e.target.closest("[data-pick-check-id]");
+        if (pickCheckRow) {
+          state.checkSelectedId = pickCheckRow.dataset.pickCheckId;
+          state.checkSearchQuery = "";
+          document.getElementById("checkSearchInput").value = "";
+          renderCheckView();
+          return;
+        }
+
+        const recoverBtn = e.target.closest("[data-recover-key]");
+        if (recoverBtn) {
+          try {
+            const items = extractEntriesFromUnknownData(JSON.parse(localStorage.getItem(recoverBtn.dataset.recoverKey)));
+            const existingNames = new Set(state.entries.map((x) => x.name.toLowerCase()));
+            let added = 0;
+            items.forEach((it) => {
+              if (!existingNames.has(it.name.toLowerCase())) {
+                state.entries.push(it);
+                existingNames.add(it.name.toLowerCase());
+                added++;
+              }
+            });
+            saveEntries();
+            renderAll();
+            showToast(`Merged ${added} recovered items`);
+          } catch (err) {
+            showToast("Could not parse key");
+          }
+        }
+      });
+
+      document.getElementById("btnToggleTheme").addEventListener("click", () => {
+        state.settings.theme = state.settings.theme === "dark" ? "light" : "dark";
+        saveSettings();
+        applyThemeAndAccent();
+      });
+
+      document.getElementById("btnOpenAdd").addEventListener("click", () => openEntryModal(null));
+      document.getElementById("btnAddOnDay").addEventListener("click", () => {
+        closeModal("dayModalBackdrop");
+        openEntryModal(null, state.selectedDayIso);
+      });
+
+      document.getElementById("btnOpenBackup").addEventListener("click", () => {
+        scanLocalStorageKeys();
+        openModal("backupModalBackdrop");
+      });
+
+      document.getElementById("btnOpenSettings").addEventListener("click", () => {
+        document.getElementById("alertLeadDaysInput").value = String(state.settings.alertLeadDays ?? 7);
+        document.getElementById("showVicHolidaysCheck").checked = state.settings.showVicHolidays !== false;
+        document.getElementById("showVicTermsCheck").checked = state.settings.showVicTerms !== false;
+        openModal("settingsModalBackdrop");
+      });
+
+      document.getElementById("entryCategory").addEventListener("change", updatePetOptionsVisibility);
+      document.getElementById("entryRuleType").addEventListener("change", updateRuleFieldsVisibility);
+
+      document.getElementById("entryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("entryId").value;
+        const category = document.getElementById("entryCategory").value;
+        const petType = category === "pet" ? document.getElementById("entryPetType").value : "other";
+        const ruleType = document.getElementById("entryRuleType").value;
+        const dateVal = document.getElementById("entryDate").value;
+        const parsedDate = parseIsoDate(dateVal);
+
+        const payload = {
+          id: id || `entry_${Date.now()}`,
+          name: document.getElementById("entryName").value.trim(),
+          category,
+          petType,
+          ruleType,
+          date: parsedDate ? toIsoDate(parsedDate) : "",
+          month: ruleType === "nth_weekday" ? Number(document.getElementById("entryMonth").value) : parsedDate ? parsedDate.getMonth() + 1 : 1,
+          day: parsedDate ? parsedDate.getDate() : 1,
+          nth: Number(document.getElementById("entryNth").value),
+          weekday: Number(document.getElementById("entryWeekday").value),
+          offset: Number(document.getElementById("entryEasterOffset").value),
+          hasBirthYear: ruleType === "fixed" && document.getElementById("entryHasBirthYear").checked,
+          notes: document.getElementById("entryNotes").value.trim()
+        };
+
+        if (id) {
+          const idx = state.entries.findIndex((x) => x.id === id);
+          if (idx !== -1) state.entries[idx] = { ...state.entries[idx], ...payload };
+        } else {
+          state.entries.push(payload);
+        }
+
+        saveEntries();
+        closeModal("entryModalBackdrop");
+        renderAll();
+        if (state.activeTab === "calendar") renderCalendar();
+        showToast("Saved");
+      });
+
+      document.getElementById("btnDeleteEntry").addEventListener("click", () => {
+        const id = document.getElementById("entryId").value;
+        state.entries = state.entries.filter((x) => x.id !== id);
+        saveEntries();
+        closeModal("entryModalBackdrop");
+        renderAll();
+        if (state.activeTab === "calendar") renderCalendar();
+        showToast("Deleted");
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderDirectory();
+      });
+
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
+        renderDirectory();
+      });
+
+      document.getElementById("btnCalToday").addEventListener("click", () => {
+        const cur = document.getElementById("calCurrentMonth");
+        if (cur) cur.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("btnResetDismissed").addEventListener("click", () => {
+        state.settings.dismissedAlerts = {};
+        saveSettings();
+        renderAll();
+        showToast("Alerts reset");
+      });
+
+      // Calculator Check Tab Listeners
+      document.getElementById("checkDateInput").addEventListener("change", renderCheckView);
+      document.getElementById("checkDateInput").addEventListener("input", renderCheckView);
+
+      document.getElementById("checkFromDateInput").addEventListener("change", () => {
+        state.checkSelectedId = "";
+        document.getElementById("checkPersonSelect").value = "";
+        renderCheckView();
+      });
+      document.getElementById("checkFromDateInput").addEventListener("input", () => {
+        state.checkSelectedId = "";
+        document.getElementById("checkPersonSelect").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnCalcToday").addEventListener("click", () => {
+        document.getElementById("checkDateInput").value = toIsoDate(new Date());
+        renderCheckView();
+      });
+
+      document.getElementById("btnCalcClearAll").addEventListener("click", () => {
+        clearAllCheckFields();
+        showToast("Calculator cleared");
+      });
+
+      document.getElementById("btnCalcKeypadClear").addEventListener("click", () => {
+        clearAllCheckFields();
+        showToast("Calculator cleared");
+      });
+
+      document.getElementById("btnClearPerson").addEventListener("click", () => {
+        state.checkSelectedId = "";
+        document.getElementById("checkPersonSelect").value = "";
+        document.getElementById("checkFromDateInput").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearSearch").addEventListener("click", () => {
+        state.checkSearchQuery = "";
+        document.getElementById("checkSearchInput").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearFromDate").addEventListener("click", () => {
+        state.checkSelectedId = "";
+        document.getElementById("checkPersonSelect").value = "";
+        document.getElementById("checkFromDateInput").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearTargetDate").addEventListener("click", () => {
+        document.getElementById("checkDateInput").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("checkPersonSelect").addEventListener("change", (e) => {
+        state.checkSelectedId = e.target.value;
+        if (state.checkSelectedId) {
+          state.checkSearchQuery = "";
+          document.getElementById("checkSearchInput").value = "";
+        } else {
+          document.getElementById("checkFromDateInput").value = "";
+        }
+        renderCheckView();
+      });
+
+      document.getElementById("checkSearchInput").addEventListener("input", (e) => {
+        state.checkSearchQuery = e.target.value;
+        if (state.checkSearchQuery) {
+          state.checkSelectedId = "";
+          document.getElementById("checkPersonSelect").value = "";
+        }
+        renderCheckView();
+      });
+
+      // Compare Two People Listeners
+      document.getElementById("checkComparePersonA").addEventListener("change", (e) => {
+        state.checkCompareIdA = e.target.value;
+        renderCheckView();
+      });
+
+      document.getElementById("checkComparePersonB").addEventListener("change", (e) => {
+        state.checkCompareIdB = e.target.value;
+        renderCheckView();
+      });
+
+      document.getElementById("checkCompareRefDate").addEventListener("change", renderCheckView);
+      document.getElementById("checkCompareRefDate").addEventListener("input", renderCheckView);
+
+      document.getElementById("btnClearCompareA").addEventListener("click", () => {
+        state.checkCompareIdA = "";
+        document.getElementById("checkComparePersonA").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearCompareB").addEventListener("click", () => {
+        state.checkCompareIdB = "";
+        document.getElementById("checkComparePersonB").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearCompareRefDate").addEventListener("click", () => {
+        document.getElementById("checkCompareRefDate").value = "";
+        renderCheckView();
+      });
+
+      document.getElementById("btnSwapComparePeople").addEventListener("click", () => {
+        const tmp = state.checkCompareIdA;
+        state.checkCompareIdA = state.checkCompareIdB;
+        state.checkCompareIdB = tmp;
+        renderCheckView();
+      });
+
+      document.getElementById("btnClearCompareAll").addEventListener("click", () => {
+        clearAllCheckFields();
+        showToast("Calculator cleared");
+      });
+
+      document.getElementById("alertLeadDaysInput").addEventListener("change", (e) => {
+        state.settings.alertLeadDays = Math.max(0, Number(e.target.value || 7));
+        saveSettings();
+        renderAll();
+      });
+
+      document.getElementById("showVicHolidaysCheck").addEventListener("change", (e) => {
+        state.settings.showVicHolidays = e.target.checked;
+        saveSettings();
+        renderAll();
+        if (state.activeTab === "calendar") renderCalendar();
+      });
+
+      document.getElementById("btnRestoreVicHolidays").addEventListener("click", () => {
+        const existingIds = new Set(state.entries.map((x) => x.id));
+        const existingNames = new Set(state.entries.map((x) => x.name.toLowerCase()));
+        let added = 0;
+        VIC_HOLIDAYS.forEach((h) => {
+          if (!existingIds.has(h.id) && !existingNames.has(h.name.toLowerCase())) {
+            state.entries.push({ ...h, hasBirthYear: false });
+            added++;
+          }
+        });
+        saveEntries();
+        renderAll();
+        showToast(added ? `Restored ${added} VIC holidays` : "All VIC holidays already present");
+      });
+
+      document.getElementById("showVicTermsCheck").addEventListener("change", (e) => {
+        state.settings.showVicTerms = e.target.checked;
+        saveSettings();
+        renderAll();
+        if (state.activeTab === "calendar") renderCalendar();
+      });
+
+      document.getElementById("btnRestoreVicTerms").addEventListener("click", () => {
+        const existingIds = new Set(state.entries.map((x) => x.id));
+        const existingNames = new Set(state.entries.map((x) => x.name.toLowerCase()));
+        let added = 0;
+        VIC_SCHOOL_TERMS.forEach((t) => {
+          if (!existingIds.has(t.id) && !existingNames.has(t.name.toLowerCase())) {
+            state.entries.push({ ...t, hasBirthYear: false });
+            added++;
+          }
+        });
+        saveEntries();
+        renderAll();
+        if (state.activeTab === "calendar") renderCalendar();
+        showToast(added ? `Restored ${added} VIC school terms` : "All VIC school terms already present");
+      });
+
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        downloadFile(`daycount-backup-${toIsoDate(new Date())}.json`, JSON.stringify(state.entries, null, 2), "application/json");
+      });
+
+      document.getElementById("btnCopyJson").addEventListener("click", () => {
+        navigator.clipboard.writeText(JSON.stringify(state.entries, null, 2)).then(() => showToast("Copied JSON to clipboard"));
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", () => {
+        const rows = [["Name", "Date", "Category", "RuleType", "Notes"]];
+        state.entries.forEach((e) => {
+          rows.push([e.name, e.date || `${e.month}-${e.day}`, e.category, e.ruleType, e.notes || ""]);
+        });
+        const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+        downloadFile(`daycount-${toIsoDate(new Date())}.csv`, csv, "text/csv");
+      });
+
+      document.getElementById("btnExportIcs").addEventListener("click", () => {
+        const yr = new Date().getFullYear();
+        let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Daycount//EN\n";
+        getVisibleEntries().forEach((e) => {
+          const occ = resolveOccurrenceForYear(e, yr);
+          const dt = toIsoDate(occ).replace(/-/g, "");
+          ics += `BEGIN:VEVENT\nUID:${e.id}@daycount\nDTSTART;VALUE=DATE:${dt}\nSUMMARY:${e.name}\nEND:VEVENT\n`;
+        });
+        ics += "END:VCALENDAR";
+        downloadFile(`daycount-${yr}.ics`, ics, "text/calendar");
+      });
+
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById("importPasteBox").value = String(reader.result || "");
+          showToast("File loaded — tap Import Data");
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btnRunImport").addEventListener("click", () => {
+        const rawText = document.getElementById("importPasteBox").value;
+        const imported = parseImportText(rawText);
+        if (imported.length === 0) {
+          showToast("No valid entries found to import");
+          return;
+        }
+        const mode = document.getElementById("importModeSelect").value;
+        if (mode === "replace") {
+          state.entries = imported;
+        } else {
+          const existingNames = new Set(state.entries.map((x) => x.name.toLowerCase()));
+          imported.forEach((it) => {
+            if (!existingNames.has(it.name.toLowerCase())) {
+              state.entries.push(it);
+              existingNames.add(it.name.toLowerCase());
+            }
+          });
+        }
+        saveEntries();
+        renderAll();
+        closeModal("backupModalBackdrop");
+        showToast(`Imported ${imported.length} items`);
+      });
+
+      document.getElementById("btnScanStorage").addEventListener("click", scanLocalStorageKeys);
+
+      loadState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
