@@ -2,8 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daycount</title>
+  <meta name="description" content="Birthdays, pets, special dates, VIC public holidays and school terms — with countdowns, a calendar and age checks." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" id="themeColorMeta" content="#0891b2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Daycount" />
   <style>
     :root {
       --bg: #f3f5f7;
@@ -550,7 +559,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 14px;
+      font-size: 16px;
       outline: none;
     }
 
@@ -1257,6 +1266,31 @@
     .toast.show {
       opacity: 1;
     }
+
+    .hero-progress {
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--surface-pill);
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .hero-progress-bar {
+      height: 100%;
+      border-radius: 9999px;
+      background: var(--accent);
+    }
+    :focus-visible {
+      outline: 3px solid var(--accent-border);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1268,6 +1302,7 @@
       <h1 class="brand-title">Daycount</h1>
     </div>
     <div class="topbar-actions">
+      <button type="button" class="btn-pill hidden" id="btnInstallApp">Install</button>
       <button type="button" class="btn-pill" id="btnOpenBackup">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M7 10l5-5 5 5"></path>
@@ -1290,7 +1325,7 @@
     </div>
   </header>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <main class="container">
     <!-- DIRECTORY VIEW -->
@@ -1306,8 +1341,8 @@
       </div>
 
       <div class="filter-row">
-        <input type="search" class="input" id="searchInput" placeholder="Search..." />
-        <select class="select" id="sortSelect">
+        <input type="search" class="input" id="searchInput" placeholder="Search..." aria-label="Search entries" />
+        <select class="select" id="sortSelect" aria-label="Sort entries">
           <option value="soonest">Soonest</option>
           <option value="name">Name A–Z</option>
           <option value="age">Oldest First</option>
@@ -1338,7 +1373,7 @@
           <button type="button" class="btn-xs" id="btnResetDismissed">Reset Dismissed</button>
         </div>
         <p style="margin:0 0 12px;font-size:13px;color:var(--text-muted);">
-          Showing events within your configured alert window (<span id="alertWindowLabel">7</span> days).
+          Events within your alert window (<span id="alertWindowLabel">7</span> days) are highlighted. Showing the next 30 days, or your alert window if it is longer.
         </p>
         <div id="alertsList"></div>
       </div>
@@ -1692,18 +1727,38 @@
       <div class="form-group">
         <label class="label">Accent Colour</label>
         <div class="swatch-row" id="accentSwatches">
-          <button type="button" class="swatch" data-color="#0891b2" style="background:#0891b2;" title="Teal"></button>
-          <button type="button" class="swatch" data-color="#ff6b00" style="background:#ff6b00;" title="Orange"></button>
-          <button type="button" class="swatch" data-color="#4f46e5" style="background:#4f46e5;" title="Indigo"></button>
-          <button type="button" class="swatch" data-color="#059669" style="background:#059669;" title="Emerald"></button>
-          <button type="button" class="swatch" data-color="#e11d48" style="background:#e11d48;" title="Rose"></button>
-          <button type="button" class="swatch" data-color="#7c3aed" style="background:#7c3aed;" title="Violet"></button>
+          <button type="button" class="swatch" data-color="#0891b2" style="background:#0891b2;" title="Teal" aria-label="Teal accent colour"></button>
+          <button type="button" class="swatch" data-color="#ff6b00" style="background:#ff6b00;" title="Orange" aria-label="Orange accent colour"></button>
+          <button type="button" class="swatch" data-color="#4f46e5" style="background:#4f46e5;" title="Indigo" aria-label="Indigo accent colour"></button>
+          <button type="button" class="swatch" data-color="#059669" style="background:#059669;" title="Emerald" aria-label="Emerald accent colour"></button>
+          <button type="button" class="swatch" data-color="#e11d48" style="background:#e11d48;" title="Rose" aria-label="Rose accent colour"></button>
+          <button type="button" class="swatch" data-color="#7c3aed" style="background:#7c3aed;" title="Violet" aria-label="Violet accent colour"></button>
         </div>
       </div>
 
       <div class="form-group">
         <label class="label" for="alertLeadDaysInput">Alert Window (Days Ahead)</label>
         <input type="number" class="input" id="alertLeadDaysInput" min="0" max="60" value="7" />
+      </div>
+
+      <div class="form-group" style="border-top:1px solid var(--border);padding-top:12px;">
+        <label class="label">Notifications</label>
+        <p id="notificationStatus" style="margin:0 0 8px;font-size:13px;color:var(--text-muted);">Checking notification support…</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" id="btnEnableNotifications">Enable notifications</button>
+          <button type="button" class="btn-secondary hidden" id="btnTestNotification">Send test</button>
+        </div>
+        <p style="margin:8px 0 0;font-size:12px;color:var(--text-muted);">
+          Reminders are scheduled for 9:00am on your alert-window day, the day before, and the day itself.
+          They fire when Daycount is opened or wakes in the background — a static site can't guarantee
+          delivery while the app is fully closed (that needs a push server).
+        </p>
+      </div>
+
+      <div class="form-group" style="border-top:1px solid var(--border);padding-top:12px;">
+        <label class="label">Install Daycount</label>
+        <p id="installStatus" style="margin:0 0 8px;font-size:13px;color:var(--text-muted);">Install it to your home screen for offline use and notifications.</p>
+        <button type="button" class="btn-secondary hidden" id="btnInstallAppSettings">Install app</button>
       </div>
 
       <div class="form-group">
@@ -1882,6 +1937,7 @@
           alertLeadDays: 7,
           showVicHolidays: true,
           showVicTerms: true,
+          notificationsEnabled: false,
           dismissedAlerts: {}
         },
         activeTab: "directory",
@@ -1899,6 +1955,7 @@
       };
 
       function launchBirthdayCelebration() {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const canvas = document.getElementById("celebrationCanvas");
         if (!canvas) return;
         const ctx = canvas.getContext("2d");
@@ -2100,7 +2157,8 @@
         const y = Number(m[1]);
         const mo = Number(m[2]);
         const d = Number(m[3]);
-        return makeSafeLocalDate(y, mo, d);
+        if (mo < 1 || mo > 12 || d < 1 || d > getDaysInMonth(y, mo)) return null;
+        return new Date(y, mo - 1, d);
       }
 
       function formatDaysLabel(days) {
@@ -2127,6 +2185,14 @@
         });
       }
 
+      function addMonthsClamped(date, months) {
+        const targetMonthIndex = date.getMonth() + months;
+        const year = date.getFullYear() + Math.floor(targetMonthIndex / 12);
+        const month = ((targetMonthIndex % 12) + 12) % 12;
+        const day = Math.min(date.getDate(), getDaysInMonth(year, month + 1));
+        return new Date(year, month, day);
+      }
+
       function calculateDateSpan(fromDate, toDate) {
         const d1 = startOfDay(fromDate);
         const d2 = startOfDay(toDate);
@@ -2137,18 +2203,15 @@
         const end = totalDays >= 0 ? d2 : d1;
 
         let yrs = end.getFullYear() - start.getFullYear();
-        let mos = end.getMonth() - start.getMonth();
-        let dys = end.getDate() - start.getDate();
-
-        if (dys < 0) {
-          mos--;
-          const daysInPrevMonth = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
-          dys += daysInPrevMonth;
-        }
-        if (mos < 0) {
+        let anchor = addMonthsClamped(start, yrs * 12);
+        if (anchor > end) {
           yrs--;
-          mos += 12;
+          anchor = addMonthsClamped(start, yrs * 12);
         }
+        let mos = 0;
+        while (mos < 11 && addMonthsClamped(anchor, mos + 1) <= end) mos++;
+        anchor = addMonthsClamped(anchor, mos);
+        const dys = Math.round((end - anchor) / msPerDay);
 
         const weeks = Math.floor(absDays / 7);
         const remDays = absDays % 7;
@@ -2285,19 +2348,10 @@
           if (today >= birthDate) {
             totalDaysAlive = Math.round((today - birthDate) / msPerDay);
 
-            let yrs = today.getFullYear() - birthDate.getFullYear();
-            let mos = today.getMonth() - birthDate.getMonth();
-            let dys = today.getDate() - birthDate.getDate();
-
-            if (dys < 0) {
-              mos--;
-              const daysInPrevMonth = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
-              dys += daysInPrevMonth;
-            }
-            if (mos < 0) {
-              yrs--;
-              mos += 12;
-            }
+            const ageSpan = calculateDateSpan(birthDate, today);
+            const yrs = ageSpan.yrs;
+            const mos = ageSpan.mos;
+            const dys = ageSpan.dys;
 
             currentAgeText = `${yrs}y ${mos}m`;
             exactAgeBreakdown = `${yrs}y • ${mos}m • ${formatDaysLabel(dys)}`;
@@ -2340,11 +2394,20 @@
         if (catRaw.includes("pet") || catRaw.includes("dog") || catRaw.includes("cat")) category = "pet";
         else if (catRaw.includes("spec") || catRaw.includes("hol") || catRaw.includes("event")) category = "special";
 
-        const petType = raw.petType || (catRaw.includes("dog") ? "dog" : "other");
+        const petType = (raw.petType === "dog" || catRaw.includes("dog")) ? "dog" : "other";
         const ruleType = raw.ruleType || (raw.termKey ? "vic_term" : (raw.nth !== undefined ? "nth_weekday" : (raw.offset !== undefined ? "easter_offset" : "fixed")));
         const dateStr = raw.date || raw.dob || raw.birthDate || raw.targetDate || "";
         const rawMatch = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
         const parsed = parseIsoDate(dateStr);
+        if (dateStr && rawMatch && !parsed) return null; // reject impossible dates like 2023-02-31
+        const clampInt = (value, min, max, fallback) => {
+          const n = Number(value);
+          return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.trunc(n))) : fallback;
+        };
+        let nthValue = clampInt(raw.nth, -1, 4, 1);
+        if (nthValue === 0) nthValue = 1;
+        const observed = raw.observedWeekend === true || raw.observedWeekend === "additional" || raw.observedWeekend === "boxing"
+          ? raw.observedWeekend : false;
 
         return {
           id: String(raw.id || `entry_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`),
@@ -2354,15 +2417,33 @@
           ruleType,
           termKey: raw.termKey || "",
           date: parsed ? toIsoDate(parsed) : "",
-          month: raw.month || (rawMatch ? Number(rawMatch[2]) : (parsed ? parsed.getMonth() + 1 : 1)),
-          day: raw.day || (rawMatch ? Number(rawMatch[3]) : (parsed ? parsed.getDate() : 1)),
-          nth: raw.nth !== undefined ? Number(raw.nth) : 1,
-          weekday: raw.weekday !== undefined ? Number(raw.weekday) : 1,
-          offset: raw.offset !== undefined ? Number(raw.offset) : 0,
-          observedWeekend: raw.observedWeekend !== undefined ? raw.observedWeekend : false,
+          month: clampInt(raw.month || (rawMatch ? Number(rawMatch[2]) : (parsed ? parsed.getMonth() + 1 : 1)), 1, 12, 1),
+          day: clampInt(raw.day || (rawMatch ? Number(rawMatch[3]) : (parsed ? parsed.getDate() : 1)), 1, 31, 1),
+          nth: nthValue,
+          weekday: clampInt(raw.weekday, 0, 6, 1),
+          offset: clampInt(raw.offset, -70, 70, 0),
+          observedWeekend: observed,
+          customised: Boolean(raw.customised),
           hasBirthYear: raw.hasBirthYear !== undefined ? Boolean(raw.hasBirthYear) : (Boolean(parsed) && category !== "special"),
           notes: String(raw.notes || raw.subtitle || "")
         };
+      }
+
+      function ensureUniqueIds(entries) {
+        const seen = new Set();
+        entries.forEach((entry, i) => {
+          if (!entry.id || seen.has(entry.id)) {
+            entry.id = `entry_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 8)}`;
+          }
+          seen.add(entry.id);
+        });
+        return entries;
+      }
+
+      function entryIdentity(entry) {
+        return [entry.name.toLowerCase(), entry.category, entry.ruleType, entry.date || "",
+          entry.month || "", entry.day || "", entry.nth || "", entry.weekday ?? "",
+          entry.offset || "", entry.termKey || ""].join("|");
       }
 
       function extractEntriesFromUnknownData(parsed) {
@@ -2377,10 +2458,10 @@
           }
         }
         if (!arr) return [];
-        return arr.map((item, i) => normalizeEntry(item, i)).filter(Boolean);
+        return ensureUniqueIds(arr.map((item, i) => normalizeEntry(item, i)).filter(Boolean));
       }
 
-      function syncCanonicalVicPublicHolidaysAndTerms(entriesList) {
+      function syncCanonicalVicPublicHolidaysAndTerms(entriesList, addMissing = false) {
         const byId = new Map();
         entriesList.forEach((e) => {
           if (e.id) byId.set(e.id, e);
@@ -2389,10 +2470,10 @@
         VIC_HOLIDAYS.forEach((h) => {
           if (byId.has(h.id)) {
             const idx = entriesList.findIndex((x) => x.id === h.id);
-            if (idx !== -1) {
+            if (idx !== -1 && !entriesList[idx].customised) {
               entriesList[idx] = { ...entriesList[idx], ...h, hasBirthYear: false };
             }
-          } else {
+          } else if (addMissing) {
             const existingByName = entriesList.some((x) => x.name.toLowerCase() === h.name.toLowerCase());
             if (!existingByName) {
               entriesList.push({ ...h, hasBirthYear: false });
@@ -2403,10 +2484,10 @@
         VIC_SCHOOL_TERMS.forEach((t) => {
           if (byId.has(t.id)) {
             const idx = entriesList.findIndex((x) => x.id === t.id);
-            if (idx !== -1) {
+            if (idx !== -1 && !entriesList[idx].customised) {
               entriesList[idx] = { ...entriesList[idx], ...t, hasBirthYear: false };
             }
-          } else {
+          } else if (addMissing) {
             const existingByName = entriesList.some((x) => x.name.toLowerCase() === t.name.toLowerCase());
             if (!existingByName) {
               entriesList.push({ ...t, hasBirthYear: false });
@@ -2418,50 +2499,70 @@
       }
 
       function loadState() {
+        let hadSavedSettings = false;
         try {
           const savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
           if (savedSettings && typeof savedSettings === "object") {
             state.settings = { ...state.settings, ...savedSettings };
+            hadSavedSettings = true;
           }
         } catch (e) {}
+        if (!hadSavedSettings && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          state.settings.theme = "dark";
+        }
+        if (!state.settings.dismissedAlerts || typeof state.settings.dismissedAlerts !== "object") {
+          state.settings.dismissedAlerts = {};
+        }
+        const todayIso = toIsoDate(new Date());
+        Object.keys(state.settings.dismissedAlerts).forEach((key) => {
+          const occurrenceIso = key.slice(-10);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(occurrenceIso) && occurrenceIso < todayIso) {
+            delete state.settings.dismissedAlerts[key];
+          }
+        });
 
         let loaded = [];
+        let hadPrimary = false;
         try {
           const rawPrimary = localStorage.getItem(STORAGE_KEY);
+          hadPrimary = rawPrimary !== null;
           if (rawPrimary) {
             loaded = extractEntriesFromUnknownData(JSON.parse(rawPrimary));
           }
         } catch (e) {}
 
-        if (loaded.length === 0) {
-          for (let i = 0; i < localStorage.length; i++) {
-            const k = localStorage.key(i);
-            if (!k || k === STORAGE_KEY || k === SETTINGS_KEY) continue;
-            try {
-              const candidate = extractEntriesFromUnknownData(JSON.parse(localStorage.getItem(k)));
-              if (candidate.length > loaded.length) {
-                loaded = candidate;
-              }
-            } catch (e) {}
-          }
-        }
+        // Only seed VIC holidays/terms on the very first run. After that,
+        // deleting one must stick (Restore buttons can bring them back).
+        // Deliberately no auto-scan of other localStorage keys: that could
+        // resurrect deleted data or import another app's data on this origin.
+        // Manual recovery is still available in Backup.
+        loaded = syncCanonicalVicPublicHolidaysAndTerms(loaded, !hadPrimary);
 
-        loaded = syncCanonicalVicPublicHolidaysAndTerms(loaded);
-
-        state.entries = loaded;
+        state.entries = ensureUniqueIds(loaded);
         saveEntries();
+        saveSettings();
       }
 
       function saveEntries() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state.entries));
-        } catch (e) {}
+          scheduleNotificationSync();
+          return true;
+        } catch (e) {
+          showToast("Couldn't save — browser storage may be full. Export a backup.");
+          return false;
+        }
       }
 
       function saveSettings() {
         try {
           localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
-        } catch (e) {}
+          scheduleNotificationSync();
+          return true;
+        } catch (e) {
+          showToast("Couldn't save settings — browser storage may be full.");
+          return false;
+        }
       }
 
       function applyThemeAndAccent() {
@@ -2480,6 +2581,9 @@
         const b = parseInt(hex.slice(5, 7), 16);
         document.documentElement.style.setProperty("--accent-soft", `rgba(${r}, ${g}, ${b}, 0.12)`);
         document.documentElement.style.setProperty("--accent-border", `rgba(${r}, ${g}, ${b}, 0.35)`);
+
+        const themeMeta = document.getElementById("themeColorMeta");
+        if (themeMeta) themeMeta.setAttribute("content", isDark ? "#000000" : hex);
 
         document.querySelectorAll("#accentSwatches .swatch").forEach((sw) => {
           sw.classList.toggle("active", sw.dataset.color.toLowerCase() === hex.toLowerCase());
@@ -2523,7 +2627,7 @@
             : "";
 
           heroEl.innerHTML = `
-            <div class="hero-card" data-edit-id="${escapeHtml(nextUp.entry.id)}">
+            <div class="hero-card" data-edit-id="${escapeHtml(nextUp.entry.id)}" role="button" tabindex="0" aria-label="Edit ${escapeHtml(nextUp.entry.name)}">
               <div class="hero-top">
                 <div class="hero-left">
                   <div class="hero-kicker"><span class="hero-kicker-dot"></span><span>${isBirthdayToday ? "Happy Birthday" : "Next Up"}</span></div>
@@ -2544,6 +2648,7 @@
                   ${countUnit ? `<div class="hero-countdown-unit">${countUnit}</div>` : ""}
                 </div>
               </div>
+              <div class="hero-progress" aria-hidden="true"><div class="hero-progress-bar" style="width:${nextUp.metrics.progressPct}%"></div></div>
             </div>
           `;
         } else {
@@ -2555,7 +2660,7 @@
         const activeAlerts = sortedSoonest.filter((x) => {
           if (x.metrics.daysUntil > leadDays) return false;
           const dismissKey = `${x.entry.id}_${toIsoDate(x.metrics.nextDate)}`;
-          return state.settings.dismissedAlerts[dismissKey] !== todayIso;
+          return !state.settings.dismissedAlerts[dismissKey];
         });
 
         const badgeEl = document.getElementById("navAlertBadge");
@@ -2604,14 +2709,14 @@
         const q = state.searchQuery.trim().toLowerCase();
         let filtered = enriched.filter((x) => {
           if (state.activeCategory !== "all" && x.entry.category !== state.activeCategory) return false;
-          if (q && !x.entry.name.toLowerCase().includes(q) && !(x.entry.notes || "").toLowerCase().includes(q)) return false;
+          if (q && !x.entry.name.toLowerCase().includes(q) && !(x.entry.notes || "").toLowerCase().includes(q) && !x.entry.category.includes(q)) return false;
           return true;
         });
 
         if (state.sortBy === "name") {
           filtered.sort((a, b) => a.entry.name.localeCompare(b.entry.name));
         } else if (state.sortBy === "age") {
-          filtered.sort((a, b) => (b.metrics.turningAge || 0) - (a.metrics.turningAge || 0));
+          filtered.sort((a, b) => (b.metrics.turningAge ?? -Infinity) - (a.metrics.turningAge ?? -Infinity));
         } else {
           filtered.sort((a, b) => a.metrics.daysUntil - b.metrics.daysUntil);
         }
@@ -2631,6 +2736,8 @@
                 ? (metrics.daysUntil === 0 ? metrics.turningAge : Math.max(0, metrics.turningAge - 1))
                 : entry.category === "pet"
                 ? ICON_PAW
+                : entry.category === "person"
+                ? escapeHtml(entry.name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase())
                 : getEventLineIcon(entry);
 
             const leapTag = metrics.isLeapDayBaby && !isLeapYear(metrics.nextDate.getFullYear())
@@ -2659,7 +2766,7 @@
                 : "";
 
             return `
-              <div class="entry-card ${isBirthdayToday ? "is-birthday-today" : ""}" data-edit-id="${escapeHtml(entry.id)}">
+              <div class="entry-card ${isBirthdayToday ? "is-birthday-today" : ""}" data-edit-id="${escapeHtml(entry.id)}" role="button" tabindex="0" aria-label="Edit ${escapeHtml(entry.name)}">
                 <div class="entry-main">
                   <div class="entry-avatar">${avatarContent}</div>
                   <div class="entry-body">
@@ -2737,8 +2844,9 @@
               })
               .join("");
 
+            const cellLabel = formatFullDate(cellDate) + (items.length ? `: ${items.map((it) => it.name).join(", ")}` : "");
             cellsHtml += `
-              <button type="button" class="cal-cell ${isToday ? "today" : ""} ${items.length ? "has-events" : ""}" data-cal-iso="${iso}">
+              <button type="button" class="cal-cell ${isToday ? "today" : ""} ${items.length ? "has-events" : ""}" data-cal-iso="${iso}" aria-label="${escapeHtml(cellLabel)}">
                 <span>${d}</span>
                 <span class="cal-dots">${dotsHtml}</span>
               </button>
@@ -2772,7 +2880,7 @@
 
         const list = document.getElementById("alertsList");
         if (upcoming.length === 0) {
-          list.innerHTML = `<div style="color:var(--text-muted);font-size:13px;">No events coming up in the next 30 days.</div>`;
+          list.innerHTML = `<div style="color:var(--text-muted);font-size:13px;">No events coming up in the next ${Math.max(leadDays, 30)} days.</div>`;
           return;
         }
 
@@ -2915,12 +3023,13 @@
           gapSummary = `${personB.name} is older than ${personA.name}`;
         }
 
+        const ageOnRef = (m) => m.daysUntil === 0 ? m.turningAge : Math.max(0, (m.turningAge || 1) - 1);
         const ageTextA = mA.isBeforeBirth
           ? "Not yet born"
-          : `${Math.max(0, (mA.turningAge || 1) - 1)}y (${mA.exactAgeBreakdown})`;
+          : `${ageOnRef(mA)}y (${mA.exactAgeBreakdown})`;
         const ageTextB = mB.isBeforeBirth
           ? "Not yet born"
-          : `${Math.max(0, (mB.turningAge || 1) - 1)}y (${mB.exactAgeBreakdown})`;
+          : `${ageOnRef(mB)}y (${mB.exactAgeBreakdown})`;
 
         displayEl.innerHTML = `
           <div class="calc-display-kicker">${escapeHtml(personA.name)} VS ${escapeHtml(personB.name)}</div>
@@ -3143,7 +3252,7 @@
             }
 
             return `
-              <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);gap:10px;cursor:pointer;" data-pick-check-id="${escapeHtml(entry.id)}">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);gap:10px;cursor:pointer;" data-pick-check-id="${escapeHtml(entry.id)}" role="button" tabindex="0" aria-label="Select ${escapeHtml(entry.name)}">
                 <div style="min-width:0;">
                   <div style="font-weight:700;font-size:14.5px;">${escapeHtml(entry.name)}</div>
                   <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(detailLine)}</div>
@@ -3366,29 +3475,76 @@
           return events.filter(Boolean);
         }
 
-        const lines = trimmed.split(/\r?\n/).filter(Boolean);
-        const results = [];
-        lines.forEach((line, idx) => {
-          if (idx === 0 && /^name\s*,/i.test(line)) return;
-          const parts = line.split(",").map((s) => s.trim().replace(/^"|"$/g, ""));
-          if (parts.length >= 2) {
-            const d = parseIsoDate(parts[1]);
-            if (d) {
-              results.push(
-                normalizeEntry(
-                  {
-                    name: parts[0],
-                    date: toIsoDate(d),
-                    category: parts[2] || "person",
-                    hasBirthYear: true
-                  },
-                  idx
-                )
-              );
-            }
+        const rows = parseCsvRows(trimmed).filter((r) => r.some((c) => String(c).trim() !== ""));
+        if (rows.length === 0) return [];
+        const header = rows[0].map((c) => String(c).trim().toLowerCase());
+        const hasHeader = header.includes("name");
+        const col = (names) => {
+          for (const n of names) {
+            const i = header.indexOf(n);
+            if (i !== -1) return i;
           }
+          return -1;
+        };
+        const idx = hasHeader ? {
+          name: col(["name", "title"]), date: col(["date", "dob", "birthdate"]),
+          category: col(["category", "type"]), petType: col(["pettype"]),
+          ruleType: col(["ruletype"]), month: col(["month"]), day: col(["day"]),
+          nth: col(["nth"]), weekday: col(["weekday"]), offset: col(["offset"]),
+          hasBirthYear: col(["hasbirthyear"]), notes: col(["notes", "subtitle"]), id: col(["id"])
+        } : { name: 0, date: 1, category: 2, petType: -1, ruleType: -1, month: -1, day: -1,
+              nth: -1, weekday: -1, offset: -1, hasBirthYear: -1, notes: -1, id: -1 };
+        const get = (row, i) => i >= 0 && row[i] !== undefined ? String(row[i]).trim() : "";
+        const results = [];
+        rows.slice(hasHeader ? 1 : 0).forEach((row, i) => {
+          const name = get(row, idx.name);
+          if (!name) return;
+          const dateVal = get(row, idx.date);
+          const ruleType = get(row, idx.ruleType) || "fixed";
+          if (ruleType === "fixed" && dateVal && !parseIsoDate(dateVal)) return;
+          const hasBirthRaw = get(row, idx.hasBirthYear).toLowerCase();
+          results.push(normalizeEntry({
+            id: get(row, idx.id) || undefined,
+            name,
+            date: dateVal,
+            category: get(row, idx.category) || "person",
+            petType: get(row, idx.petType) || undefined,
+            ruleType,
+            month: get(row, idx.month) ? Number(get(row, idx.month)) : undefined,
+            day: get(row, idx.day) ? Number(get(row, idx.day)) : undefined,
+            nth: get(row, idx.nth) ? Number(get(row, idx.nth)) : undefined,
+            weekday: get(row, idx.weekday) ? Number(get(row, idx.weekday)) : undefined,
+            offset: get(row, idx.offset) ? Number(get(row, idx.offset)) : undefined,
+            hasBirthYear: hasBirthRaw ? hasBirthRaw === "true" : Boolean(dateVal),
+            notes: get(row, idx.notes)
+          }, i));
         });
-        return results.filter(Boolean);
+        return ensureUniqueIds(results.filter(Boolean));
+      }
+
+      function parseCsvRows(text) {
+        const rows = [];
+        let row = [], field = "", inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (text[i + 1] === '"') { field += '"'; i++; }
+              else inQuotes = false;
+            } else field += ch;
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field); field = "";
+          } else if (ch === "\n" || ch === "\r") {
+            if (ch === "\r" && text[i + 1] === "\n") i++;
+            row.push(field); field = "";
+            rows.push(row); row = [];
+          } else field += ch;
+        }
+        row.push(field);
+        rows.push(row);
+        return rows;
       }
 
       function downloadFile(filename, content, mime) {
@@ -3408,7 +3564,8 @@
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
       document.addEventListener("click", (e) => {
@@ -3513,15 +3670,16 @@
         if (recoverBtn) {
           try {
             const items = extractEntriesFromUnknownData(JSON.parse(localStorage.getItem(recoverBtn.dataset.recoverKey)));
-            const existingNames = new Set(state.entries.map((x) => x.name.toLowerCase()));
+            const existingKeys = new Set(state.entries.map(entryIdentity));
             let added = 0;
             items.forEach((it) => {
-              if (!existingNames.has(it.name.toLowerCase())) {
+              if (!existingKeys.has(entryIdentity(it))) {
                 state.entries.push(it);
-                existingNames.add(it.name.toLowerCase());
+                existingKeys.add(entryIdentity(it));
                 added++;
               }
             });
+            ensureUniqueIds(state.entries);
             saveEntries();
             renderAll();
             showToast(`Merged ${added} recovered items`);
@@ -3552,6 +3710,8 @@
         document.getElementById("alertLeadDaysInput").value = String(state.settings.alertLeadDays ?? 7);
         document.getElementById("showVicHolidaysCheck").checked = state.settings.showVicHolidays !== false;
         document.getElementById("showVicTermsCheck").checked = state.settings.showVicTerms !== false;
+        updateNotificationUi();
+        updateInstallUi();
         openModal("settingsModalBackdrop");
       });
 
@@ -3568,6 +3728,17 @@
         const rawMatch = String(dateVal).match(/^(\d{4})-(\d{2})-(\d{2})/);
         const parsedDate = parseIsoDate(dateVal);
 
+        if (ruleType === "fixed" && !parsedDate) {
+          showToast("Pick a valid date first");
+          document.getElementById("entryDate").focus();
+          return;
+        }
+        if (!document.getElementById("entryName").value.trim()) {
+          showToast("Give it a name first");
+          document.getElementById("entryName").focus();
+          return;
+        }
+
         const payload = {
           id: id || `entry_${Date.now()}`,
           name: document.getElementById("entryName").value.trim(),
@@ -3579,9 +3750,10 @@
           day: rawMatch ? Number(rawMatch[3]) : (parsedDate ? parsedDate.getDate() : 1),
           nth: Number(document.getElementById("entryNth").value),
           weekday: Number(document.getElementById("entryWeekday").value),
-          offset: Number(document.getElementById("entryEasterOffset").value),
+          offset: Math.min(70, Math.max(-70, Number(document.getElementById("entryEasterOffset").value) || 0)),
           hasBirthYear: ruleType === "fixed" && document.getElementById("entryHasBirthYear").checked,
-          notes: document.getElementById("entryNotes").value.trim()
+          notes: document.getElementById("entryNotes").value.trim(),
+          customised: Boolean(id && id.startsWith("vic_"))
         };
 
         if (id) {
@@ -3607,6 +3779,8 @@
 
       document.getElementById("btnDeleteEntry").addEventListener("click", () => {
         const id = document.getElementById("entryId").value;
+        const victim = state.entries.find((x) => x.id === id);
+        if (victim && !window.confirm(`Delete "${victim.name}"? This can't be undone.`)) return;
         state.entries = state.entries.filter((x) => x.id !== id);
         saveEntries();
         closeModal("entryModalBackdrop");
@@ -3756,7 +3930,8 @@
       });
 
       document.getElementById("alertLeadDaysInput").addEventListener("change", (e) => {
-        state.settings.alertLeadDays = Math.max(0, Number(e.target.value || 7));
+        state.settings.alertLeadDays = Math.min(60, Math.max(0, Number(e.target.value) || 0));
+        e.target.value = String(state.settings.alertLeadDays);
         saveSettings();
         renderAll();
       });
@@ -3806,18 +3981,36 @@
         showToast(added ? `Restored ${added} VIC school terms` : "All VIC school terms already present");
       });
 
+      function buildBackup() {
+        return {
+          app: "Daycount",
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          entries: state.entries,
+          settings: state.settings
+        };
+      }
+
       document.getElementById("btnExportJson").addEventListener("click", () => {
-        downloadFile(`daycount-backup-${toIsoDate(new Date())}.json`, JSON.stringify(state.entries, null, 2), "application/json");
+        downloadFile(`daycount-backup-${toIsoDate(new Date())}.json`, JSON.stringify(buildBackup(), null, 2), "application/json");
       });
 
-      document.getElementById("btnCopyJson").addEventListener("click", () => {
-        navigator.clipboard.writeText(JSON.stringify(state.entries, null, 2)).then(() => showToast("Copied JSON to clipboard"));
+      document.getElementById("btnCopyJson").addEventListener("click", async () => {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+          await navigator.clipboard.writeText(JSON.stringify(buildBackup(), null, 2));
+          showToast("Copied JSON to clipboard");
+        } catch (e) {
+          showToast("Copy failed here — use Download JSON instead");
+        }
       });
 
       document.getElementById("btnExportCsv").addEventListener("click", () => {
-        const rows = [["Name", "Date", "Category", "RuleType", "Notes"]];
+        const rows = [["Name", "Date", "Category", "PetType", "RuleType", "Month", "Day", "Nth", "Weekday", "Offset", "HasBirthYear", "Notes", "Id"]];
         state.entries.forEach((e) => {
-          rows.push([e.name, e.date || `${e.month}-${e.day}`, e.category, e.ruleType, e.notes || ""]);
+          rows.push([e.name, e.date || "", e.category, e.petType || "", e.ruleType,
+            e.month ?? "", e.day ?? "", e.nth ?? "", e.weekday ?? "", e.offset ?? "",
+            e.hasBirthYear ? "true" : "false", e.notes || "", e.id]);
         });
         const csv = rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
         downloadFile(`daycount-${toIsoDate(new Date())}.csv`, csv, "text/csv");
@@ -3825,13 +4018,18 @@
 
       document.getElementById("btnExportIcs").addEventListener("click", () => {
         const yr = new Date().getFullYear();
-        let ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Daycount//EN\n";
+        const icsEscape = (v) => String(v).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+        const stamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+        let ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Daycount//EN\r\n";
         getVisibleEntries().forEach((e) => {
           const occ = resolveOccurrenceForYear(e, yr);
           const dt = toIsoDate(occ).replace(/-/g, "");
-          ics += `BEGIN:VEVENT\nUID:${e.id}@daycount\nDTSTART;VALUE=DATE:${dt}\nSUMMARY:${e.name}\nEND:VEVENT\n`;
+          const nextDay = new Date(occ.getFullYear(), occ.getMonth(), occ.getDate() + 1);
+          const dtEnd = toIsoDate(nextDay).replace(/-/g, "");
+          const uid = String(e.id).replace(/[^A-Za-z0-9._-]/g, "-");
+          ics += `BEGIN:VEVENT\r\nUID:${uid}@daycount\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${dt}\r\nDTEND;VALUE=DATE:${dtEnd}\r\nSUMMARY:${icsEscape(e.name)}\r\nEND:VEVENT\r\n`;
         });
-        ics += "END:VCALENDAR";
+        ics += "END:VCALENDAR\r\n";
         downloadFile(`daycount-${yr}.ics`, ics, "text/calendar");
       });
 
@@ -3854,28 +4052,319 @@
           return;
         }
         const mode = document.getElementById("importModeSelect").value;
+        let added = 0;
         if (mode === "replace") {
-          state.entries = syncCanonicalVicPublicHolidaysAndTerms(imported);
+          state.entries = ensureUniqueIds(imported);
+          added = imported.length;
+          try {
+            const parsed = JSON.parse(rawText);
+            if (parsed && parsed.settings && typeof parsed.settings === "object") {
+              const { dismissedAlerts, ...rest } = parsed.settings;
+              state.settings = { ...state.settings, ...rest, dismissedAlerts: state.settings.dismissedAlerts };
+              saveSettings();
+            }
+          } catch (e) {}
         } else {
-          const existingNames = new Set(state.entries.map((x) => x.name.toLowerCase()));
+          const existingKeys = new Set(state.entries.map(entryIdentity));
           imported.forEach((it) => {
-            if (!existingNames.has(it.name.toLowerCase())) {
+            if (!existingKeys.has(entryIdentity(it))) {
               state.entries.push(it);
-              existingNames.add(it.name.toLowerCase());
+              existingKeys.add(entryIdentity(it));
+              added++;
             }
           });
+          ensureUniqueIds(state.entries);
         }
         saveEntries();
         renderAll();
+        if (state.activeTab === "calendar") renderCalendar();
         closeModal("backupModalBackdrop");
-        showToast(`Imported ${imported.length} items`);
+        showToast(added ? `Imported ${added} new item${added === 1 ? "" : "s"}` : "Nothing new to import — all duplicates");
       });
 
       document.getElementById("btnScanStorage").addEventListener("click", scanLocalStorageKeys);
 
+
+      /* ---------- PWA: install, service worker, notifications ---------- */
+      let deferredInstallPrompt = null;
+      let swRegistration = null;
+      let notificationSyncTimer = null;
+
+      function isStandalone() {
+        return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      }
+      function isIos() {
+        return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      }
+
+      function updateInstallUi() {
+        const status = document.getElementById("installStatus");
+        const btn = document.getElementById("btnInstallAppSettings");
+        const topBtn = document.getElementById("btnInstallApp");
+        if (!status) return;
+        if (isStandalone()) {
+          status.textContent = "Daycount is installed and running as an app. It works offline.";
+          btn.classList.add("hidden");
+          topBtn.classList.add("hidden");
+        } else if (deferredInstallPrompt) {
+          status.textContent = "Install it to your home screen for offline use and notifications.";
+          btn.classList.remove("hidden");
+          topBtn.classList.remove("hidden");
+        } else if (isIos()) {
+          status.textContent = "On iPhone/iPad: tap Share, then “Add to Home Screen”. Notifications need iOS 16.4 or later and only work from the installed app.";
+          btn.classList.add("hidden");
+          topBtn.classList.add("hidden");
+        } else if (location.protocol === "file:") {
+          status.textContent = "Installation needs Daycount served over HTTPS (or localhost) — it can't install from a local file.";
+          btn.classList.add("hidden");
+          topBtn.classList.add("hidden");
+        } else {
+          status.textContent = "If no Install button appears, use your browser menu: “Install app” or “Add to Home Screen”.";
+          btn.classList.add("hidden");
+          topBtn.classList.add("hidden");
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallUi();
+      });
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        updateInstallUi();
+        showToast("Daycount installed");
+      });
+
+      async function promptInstall() {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch (e) {}
+        deferredInstallPrompt = null;
+        updateInstallUi();
+      }
+      document.getElementById("btnInstallApp").addEventListener("click", promptInstall);
+      document.getElementById("btnInstallAppSettings").addEventListener("click", promptInstall);
+
+      /* IndexedDB mirror: the service worker can't read localStorage, so the
+         pre-computed notification schedule lives here for it to fire. */
+      function openDaycountDb() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open("daycount-db", 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains("kv")) req.result.createObjectStore("kv");
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      async function idbSetValue(key, value) {
+        const db = await openDaycountDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction("kv", "readwrite");
+          tx.objectStore("kv").put(value, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function buildNotificationSchedule() {
+        if (!state.settings.notificationsEnabled) return [];
+        const leadDays = Math.min(60, Math.max(0, Number(state.settings.alertLeadDays ?? 7)));
+        const thresholds = [...new Set([leadDays, 1, 0])].sort((a, b) => b - a);
+        const today = startOfDay(new Date());
+        const items = [];
+        getVisibleEntries().forEach((entry) => {
+          const metrics = computeEntryMetrics(entry, today);
+          const occurrenceIso = toIsoDate(metrics.nextDate);
+          const dismissKey = `${entry.id}_${occurrenceIso}`;
+          if (state.settings.dismissedAlerts[dismissKey]) return;
+          thresholds.forEach((threshold) => {
+            const notifyDate = new Date(
+              metrics.nextDate.getFullYear(), metrics.nextDate.getMonth(),
+              metrics.nextDate.getDate() - threshold, 9, 0, 0, 0
+            );
+            const when = threshold === 0 ? "today"
+              : threshold === 1 ? "tomorrow"
+              : `in ${threshold} days`;
+            const turns = metrics.turningAge !== null && (entry.category === "person" || entry.category === "pet")
+              ? ` — turns ${metrics.turningAge}` : "";
+            items.push({
+              key: `${entry.id}_${occurrenceIso}_${threshold}`,
+              entryId: entry.id,
+              occurrenceIso,
+              threshold,
+              notifyAt: notifyDate.getTime(),
+              title: threshold === 0 ? `${entry.name} — today` : `${entry.name} ${when}`,
+              body: `${formatFullDate(metrics.nextDate)}${turns}`
+            });
+          });
+        });
+        return items.sort((a, b) => a.notifyAt - b.notifyAt);
+      }
+
+      function scheduleNotificationSync() {
+        clearTimeout(notificationSyncTimer);
+        notificationSyncTimer = setTimeout(syncNotificationSchedule, 250);
+      }
+
+      async function syncNotificationSchedule() {
+        try {
+          await idbSetValue("notificationSchedule", buildNotificationSchedule());
+        } catch (e) { /* IndexedDB unavailable (private mode etc.) */ }
+        askServiceWorkerToCheck();
+      }
+
+      function askServiceWorkerToCheck() {
+        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage({ type: "CHECK_NOTIFICATIONS" });
+        }
+      }
+
+      function notificationSupport() {
+        if (!("Notification" in window)) return "unsupported";
+        if (location.protocol === "file:") return "file";
+        return Notification.permission; // "granted" | "denied" | "default"
+      }
+
+      function updateNotificationUi() {
+        const status = document.getElementById("notificationStatus");
+        const enableBtn = document.getElementById("btnEnableNotifications");
+        const testBtn = document.getElementById("btnTestNotification");
+        if (!status) return;
+        const support = notificationSupport();
+        if (support === "unsupported") {
+          status.textContent = isIos() && !isStandalone()
+            ? "Notifications aren't available in the browser tab on iOS — install Daycount to your home screen first (iOS 16.4+)."
+            : "This browser doesn't support notifications.";
+          enableBtn.classList.add("hidden");
+          testBtn.classList.add("hidden");
+        } else if (support === "file") {
+          status.textContent = "Notifications need Daycount served over HTTPS (or localhost), not opened as a local file.";
+          enableBtn.classList.add("hidden");
+          testBtn.classList.add("hidden");
+        } else if (support === "denied") {
+          status.textContent = "Notifications are blocked for this site. Allow them in your browser's site settings, then come back here.";
+          enableBtn.classList.add("hidden");
+          testBtn.classList.add("hidden");
+        } else if (support === "granted" && state.settings.notificationsEnabled) {
+          status.textContent = "Notifications are on. Reminders fire at 9:00am on your alert-window day, the day before, and the day itself.";
+          enableBtn.textContent = "Turn off notifications";
+          enableBtn.classList.remove("hidden");
+          testBtn.classList.remove("hidden");
+        } else {
+          status.textContent = "Notifications are off.";
+          enableBtn.textContent = "Enable notifications";
+          enableBtn.classList.remove("hidden");
+          testBtn.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("btnEnableNotifications").addEventListener("click", async () => {
+        if (state.settings.notificationsEnabled && Notification.permission === "granted") {
+          state.settings.notificationsEnabled = false;
+          saveSettings();
+          updateNotificationUi();
+          showToast("Notifications off");
+          return;
+        }
+        let permission = Notification.permission;
+        if (permission === "default") {
+          try { permission = await Notification.requestPermission(); } catch (e) {}
+        }
+        if (permission === "granted") {
+          state.settings.notificationsEnabled = true;
+          saveSettings();
+          await registerPeriodicSync();
+          await syncNotificationSchedule();
+          showToast("Notifications on");
+        } else {
+          showToast("Notifications not allowed");
+        }
+        updateNotificationUi();
+      });
+
+      document.getElementById("btnTestNotification").addEventListener("click", async () => {
+        const title = "Daycount test";
+        const options = {
+          body: "Notifications are working. This is what a reminder looks like.",
+          icon: "icons/icon-192.png",
+          badge: "icons/favicon-32.png",
+          tag: "daycount-test",
+          data: { url: "./?tab=alerts" }
+        };
+        try {
+          if (swRegistration && swRegistration.showNotification) {
+            await swRegistration.showNotification(title, options);
+          } else {
+            new Notification(title, options);
+          }
+        } catch (e) {
+          showToast("Couldn't show a test notification");
+        }
+      });
+
+      async function registerPeriodicSync() {
+        try {
+          if (swRegistration && "periodicSync" in swRegistration) {
+            const status = await navigator.permissions.query({ name: "periodic-background-sync" });
+            if (status.state === "granted") {
+              await swRegistration.periodicSync.register("daycount-notifications", {
+                minInterval: 12 * 60 * 60 * 1000
+              });
+            }
+          }
+        } catch (e) { /* not supported / not installed yet */ }
+      }
+
+      async function registerServiceWorker() {
+        if (!("serviceWorker" in navigator)) return;
+        if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+        try {
+          swRegistration = await navigator.serviceWorker.register("./service-worker.js");
+          swRegistration.addEventListener("updatefound", () => {
+            const worker = swRegistration.installing;
+            if (!worker) return;
+            worker.addEventListener("statechange", () => {
+              if (worker.state === "installed" && navigator.serviceWorker.controller) {
+                showToast("Update ready — reopen Daycount to apply it");
+              }
+            });
+          });
+          await navigator.serviceWorker.ready;
+          await syncNotificationSchedule();
+          await registerPeriodicSync();
+        } catch (e) { /* offline support unavailable; app still works */ }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+          syncNotificationSchedule();
+        }
+      });
+      setInterval(syncNotificationSchedule, 60 * 60 * 1000);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+          return;
+        }
+        if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-edit-id], [data-pick-check-id]")) {
+          e.preventDefault();
+          e.target.click();
+        }
+      });
+
       loadState();
       renderAll();
       checkAndTriggerBirthdayCelebration();
+      registerServiceWorker();
+      updateInstallUi();
+      try {
+        const startTab = new URLSearchParams(location.search).get("tab");
+        if (["directory", "calendar", "alerts", "check"].includes(startTab)) switchTab(startTab);
+      } catch (e) {}
     })();
   </script>
 </body>
