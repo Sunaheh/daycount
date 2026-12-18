@@ -32,5 +32,5 @@
   "scope": "./",
   "short_name": "Daycount",
   "start_url": "./?source=pwa",
-  "theme_color": "#ffffff"
+  "theme_color": "#111315"
 }
